@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """모든 쪽의 머리(메뉴)와 꼬리를 한곳에서 관리합니다.
 메뉴를 바꿀 때는 이 파일의 MENU만 고치고  python3 tools/shell.py  를 실행하세요."""
-import re, pathlib
+import re, pathlib, hashlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 MENU = [
  ('about', '연구회', '연구회', '--g', [('about','연구회 소개'),('greet','원장 인사말'),('walk','백의종군로 탐방'),('prog','프로그램'),('hist','걸어온 길'),('smat','SMAT 소개')]),
@@ -24,6 +24,14 @@ def foot(p):
             '경남 하동군 옥종면 옥종중앙길 132 (옥종관 1층) · <a href="tel:010-2786-7822">전화 문의</a> · <a href="mailto:phyunhoo@naver.com">phyunhoo@naver.com</a></p></div>'
             '<div class="fl"><a href="library.html#ask">문의하기</a><a href="mypage.html">회원 가입</a><a href="library.html#credit">그림과 사진 출처</a></div></div></footer>'
             f'<nav id="tb" aria-label="아래 메뉴"><a href="index.html"{cur("home")} style="--m:var(--ink)">처음</a>{tb}</nav><div id="t" role="status"></div>')
+def stamp(root=ROOT):
+    """스크립트와 모양 파일 주소에 내용으로 만든 판 번호를 붙입니다. 파일이 바뀌면 번호도 바뀌어, 전에 저장된 옛 파일이 새 화면과 섞이지 않습니다.
+    assets 안의 파일을 고친 뒤에도  python3 tools/shell.py  를 실행하세요."""
+    ver = lambda f: hashlib.sha256((root / 'assets' / f).read_bytes()).hexdigest()[:8]
+    for q in root.glob('*.html'):
+        s = q.read_text(encoding='utf-8')
+        n = re.sub(r'((?:src|href)="assets/)([\w-]+\.(?:js|css))(?:\?v=\w+)?"', lambda m: f'{m[1]}{m[2]}?v={ver(m[2])}"' if m[2][:9] != 'highlight' else m[0], s)
+        if n != s: q.write_text(n, encoding='utf-8')
 def run(root=ROOT):
     for f, p in PAGES.items():
         q = root / f'{f}.html'
@@ -33,4 +41,4 @@ def run(root=ROOT):
             s, n = re.subn(rf'<!--{tag}-->.*?<!--/{tag}-->', lambda _: f'<!--{tag}-->{new}<!--/{tag}-->', s, flags=re.S)
             assert n == 1, f'{f}.html 에 {tag} 표시가 {n}개 있습니다'
         q.write_text(s, encoding='utf-8')
-if __name__ == '__main__': run(); print('머리와 꼬리를 모든 쪽에 넣었습니다.')
+if __name__ == '__main__': run(); stamp(); print('머리와 꼬리를 모든 쪽에 넣었습니다.')

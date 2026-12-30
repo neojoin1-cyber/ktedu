@@ -23,7 +23,7 @@
     #summary-content .b-gi{display:inline-block;background:#2d7a4f;color:#fff;font-size:.72rem;padding:2px 7px;border-radius:8px;margin-right:5px;font-weight:700;vertical-align:middle}#summary-content .b-law{display:inline-block;background:#17803f;color:#fff;font-size:.72rem;padding:2px 7px;border-radius:8px;margin-right:5px;font-weight:700;vertical-align:middle}
     .question-solution{margin-top:16px;border:1px solid var(--border);border-radius:9px;background:#fafafa}.question-solution summary{padding:11px 14px;cursor:pointer;font-weight:700;color:var(--primary)}.question-solution .solution{margin:0;border-radius:0 0 9px 9px}
   </style>
-<link rel="stylesheet" href="assets/app.css">
+<link rel="stylesheet" href="assets/app.css?v=0dece917">
 </head>
 <body data-p="library">
   
@@ -65,6 +65,6 @@
     function toast(message){const el=document.getElementById('toast');el.textContent=message;el.classList.add('show');clearTimeout(el._timer);el._timer=setTimeout(()=>el.classList.remove('show'),2200)}
     const baseShowQuestion=showQuestion;showQuestion=function(index){baseShowQuestion(index);const item=examState.examData.body.items[index],actions=document.querySelector('.question-actions');actions?.insertAdjacentHTML('beforebegin',`<details class="question-solution"><summary>정답·해설 보기</summary><div class="solution"><strong>정답: ${['①','②','③','④','⑤'][item.answer-1]||item.answer}</strong>\n${esc(item.solution||'해설이 없습니다.')}</div></details>`)};document.querySelectorAll('.tab').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(b=>{const active=b===button;b.classList.toggle('active',active);b.setAttribute('aria-selected',active)});document.querySelectorAll('.tab-panel').forEach(p=>p.classList.toggle('active',p.id===`tab-${button.dataset.tab}`))}));checkAuth();
   </script>
-<script src="assets/shell.js"></script>
+<script src="assets/shell.js?v=d034e336"></script>
 </body>
 </html>
