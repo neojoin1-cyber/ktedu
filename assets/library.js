@@ -7,7 +7,7 @@ const D=[['news','공지사항','게시판','board.html'],['news','탐방 일정
 ['hadong','하동 관광지도','하동군 누리집','https://www.hadong.go.kr/02643/02662/02876.web'],['hadong','문화관광해설사 신청','하동군 누리집','https://www.hadong.go.kr/02643/02663/02882.web']];
 $('ch').innerHTML=C.map(c=>`<button role="tab" data-k="${c[0]}">${c[1]}</button>`).join('');
 const show=()=>{let k=location.hash.slice(1);if(!C.some(c=>c[0]===k))k='all';sel($('ch'),C.findIndex(c=>c[0]===k));$('ls').innerHTML=D.filter(d=>k==='all'||d[0]===k).map(d=>`<li><span class="k">${C.find(c=>c[0]===d[0])[1]}</span><a class="t" href="${d[3]}"${d[3].startsWith('https')?' target="_blank" rel="noopener"':''}>${d[1]}</a><span class="m">${d[2]}</span></li>`).join('')};
-$('ch').onclick=e=>{const b=e.target.closest('button');if(b){history.replaceState(null,'','#'+b.dataset.k);show()}};keys($('ch'));addEventListener('hashchange',show);show();
+$('ch').onclick=e=>{const b=e.target.closest('button');if(b){try{history.replaceState(null,'','#'+b.dataset.k)}catch(_){}show()}};keys($('ch'));addEventListener('hashchange',show);show();
 /* 문의 보내기: 예전 홈페이지와 같은 표(applications, posts)에 같은 모양으로 넣습니다. 실패하면 솔직하게 알리고, 쓴 글은 지우지 않습니다. */
 const v=i=>$(i).value.trim(),msg=s=>$('applyMsg').textContent=s;
 $('applyForm').onsubmit=async e=>{e.preventDefault();const b=$('btnApply');b.disabled=true;b.textContent='보내는 중이에요';msg('');
