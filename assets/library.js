@@ -7,14 +7,16 @@ const D=[['news','공지사항','게시판','board.html'],['news','탐방 일정
 ['hadong','하동 관광지도','하동군 누리집','https://www.hadong.go.kr/02643/02662/02876.web'],['hadong','문화관광해설사 신청','하동군 누리집','https://www.hadong.go.kr/02643/02663/02882.web']];
 $('ch').innerHTML=C.map(c=>`<button role="tab" data-k="${c[0]}">${c[1]}</button>`).join('');
 const show=()=>{let k=location.hash.slice(1);if(!C.some(c=>c[0]===k))k='all';sel($('ch'),C.findIndex(c=>c[0]===k));$('ls').innerHTML=D.filter(d=>k==='all'||d[0]===k).map(d=>`<li><span class="k">${C.find(c=>c[0]===d[0])[1]}</span><a class="t" href="${d[3]}"${d[3].startsWith('https')?' target="_blank" rel="noopener"':''}>${d[1]}</a><span class="m">${d[2]}</span></li>`).join('')};
+const view=v=>{$('dt').dataset.v=v;$('mt').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))};$('mt').onclick=e=>{const b=e.target.closest('button');if(b)view(b.dataset.v)};const hv=()=>{if(location.hash==='#ask')view('ask');else if(C.some(c=>'#'+c[0]===location.hash))view('list')};addEventListener('hashchange',hv);hv();
 $('ch').onclick=e=>{const b=e.target.closest('button');if(b){try{history.replaceState(null,'','#'+b.dataset.k)}catch(_){}show()}};keys($('ch'));addEventListener('hashchange',show);show();
-/* 문의 보내기: 예전 홈페이지와 같은 표(applications, posts)에 같은 모양으로 넣습니다. 실패하면 솔직하게 알리고, 쓴 글은 지우지 않습니다. */
+/* 문의 보내기: 원문은 applications 표에, 접수 알림은 posts 표에 넣습니다. 실패하면 솔직하게 알리고, 쓴 글은 지우지 않습니다. */
 const v=i=>$(i).value.trim(),msg=s=>$('applyMsg').textContent=s;
 $('applyForm').onsubmit=async e=>{e.preventDefault();const b=$('btnApply');b.disabled=true;b.textContent='보내는 중이에요';msg('');
 const n=new Date(),day=`${n.getFullYear()}.${String(n.getMonth()+1).padStart(2,'0')}.${String(n.getDate()).padStart(2,'0')}`,f={org:v('applyOrg'),name:v('applyName'),phone:v('applyPhone'),email:v('applyEmail'),program:v('applyProgram'),schedule:v('applySchedule'),message:v('applyMessage')};
 try{const db=supabase.createClient(SITE_DB.url,SITE_DB.key),h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode($('applyPw').value)),hash=[...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join('');
 const a=await db.from('applications').insert(f);if(a.error)throw a.error;
-const p=await db.from('posts').insert({board:'program',cat:'prog',title:`[탐방신청] ${f.org||f.name} — ${f.program||'탐방 문의'}`,body:`신청자: ${f.name}\n기관·학교: ${f.org||'-'}\n연락처: ${f.phone}\n이메일: ${f.email||'-'}\n프로그램: ${f.program||'-'}\n인원·일정: ${f.schedule||'-'}\n\n문의 내용:\n${f.message||'-'}`,extra1:day,extra2:'-',date:day,views:0,visibility:'public',author_email:f.email,author_name:f.name,post_password:hash});if(p.error)throw p.error;
+/* 게시판은 누구나 내려받을 수 있으므로 소속과 프로그램만 적습니다. 이름, 연락처, 문의 내용은 applications 표에만 있습니다. */
+const p=await db.from('posts').insert({board:'program',cat:'prog',title:`[탐방신청] ${f.org||'개인'} — ${f.program||'탐방 문의'}`,body:`신청이 접수되었습니다.\n프로그램: ${f.program||'-'}\n자세한 내용은 담당자가 확인하고 연락드립니다.`,extra1:day,extra2:'-',date:day,views:0,visibility:'public',author_email:'hidden',author_name:'신청자',post_password:hash});if(p.error)throw p.error;
 $('applyForm').reset();b.textContent='잘 받았어요';msg('곧 연락드릴게요. 탐방 일정 게시판으로 옮겨 가요.');setTimeout(()=>location.href='board.html?tab=program',1800)}
 catch(err){console.warn(err);b.disabled=false;b.textContent='다시 보내기';msg('지금은 보내지 못했어요. 쓰신 내용은 그대로 있어요. 잠시 뒤 다시 보내시거나 전화로 알려 주세요.')}};
 $('share').onclick=()=>{const d={title:'한국관광교육연구원',text:'한국관광교육연구원 탐방과 연수 문의 010-2786-7822',url:'https://ktedu.or.kr/library.html#ask'};if(navigator.share)navigator.share(d).catch(()=>{});else navigator.clipboard?.writeText(d.text+' '+d.url).then(()=>toast('연락처를 복사했어요'))};
