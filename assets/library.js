@@ -21,7 +21,7 @@ $('applyForm').onsubmit=async e=>{e.preventDefault();const b=$('btnApply');b.dis
 const n=new Date(),day=`${n.getFullYear()}.${String(n.getMonth()+1).padStart(2,'0')}.${String(n.getDate()).padStart(2,'0')}`,f={org:v('applyOrg'),name:v('applyName'),phone:v('applyPhone'),email:v('applyEmail'),program:v('applyProgram'),schedule:v('applySchedule'),message:v('applyMessage')};
 try{const db=supabase.createClient(SITE_DB.url,SITE_DB.key),h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode($('applyPw').value)),hash=[...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join('');
 const a=await db.from('applications').insert(f);if(a.error)throw a.error;
-/* 게시판은 누구나 내려받을 수 있으므로 소속과 프로그램만 적습니다. 이름, 연락처, 문의 내용은 applications 표에만 있습니다. */
+/* 게시판 글에는 소속과 프로그램만 적습니다. */
 const p=await db.from('posts').insert({board:'program',cat:'prog',title:`[탐방신청] ${f.org||'개인'} — ${f.program||'탐방 문의'}`,body:`신청이 접수되었습니다.\n프로그램: ${f.program||'-'}\n자세한 내용은 담당자가 확인하고 연락드립니다.`,extra1:day,extra2:'-',date:day,views:0,visibility:'public',author_email:'hidden',author_name:'신청자',post_password:hash});if(p.error)throw p.error;
 $('applyForm').reset();b.textContent='잘 받았어요';msg('곧 연락드릴게요. 탐방 일정 게시판으로 옮겨 가요.');setTimeout(()=>location.href='board.html?tab=program',1800)}
 catch(err){console.warn(err);b.disabled=false;b.textContent='다시 보내기';msg('지금은 보내지 못했어요. 쓰신 내용은 그대로 있어요. 잠시 뒤 다시 보내시거나 전화로 알려 주세요.')}};
