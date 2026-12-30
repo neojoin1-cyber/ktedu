@@ -3,46 +3,46 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>회원가입 · 로그인 — 한국관광교육연구원</title>
+<title>회원 | 한국관광교육연구원</title>
 <meta name="description" content="사단법인 한국관광교육연구원 회원가입 신청 및 로그인 페이지입니다.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://www.ktedu.or.kr/mypage.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&amp;display=swap">
 <style>
 /* ═══════════════════════════════════════════════════════
    한국관광교육연구원 mypage.html — 리디자인 v3 (동일 시스템)
 ═══════════════════════════════════════════════════════ */
 :root {
-  --navy:      #15202B;
-  --navy-mid:  #1F2D3D;
+  --navy:      #16241e;
+  --navy-mid:  #24382f;
   --navy-lt:   #3C4C5E;
-  --amber:     #C9920B;
-  --amber-lt:  #E0AA2E;
-  --amber-pale:#FBF1DC;
-  --ivory:     #FAFAF8;
-  --ivory-dk:  #F1EEE7;
+  --amber:     #8a5f00;
+  --amber-lt:  #ffd968;
+  --amber-pale:#fff6d8;
+  --ivory:     #ffffff;
+  --ivory-dk:  #f1f5f2;
   --white:     #FFFFFF;
-  --text-mid:  #4B525B;
-  --text-soft: #7A828C;
+  --text-mid:  #33443b;
+  --text-soft: #55645c;
   --line:      rgba(21,32,43,0.10);
   --line-lt:   rgba(21,32,43,0.06);
-  --forest:    #15202B;
-  --hadon:     #1F2D3D;
-  --gold:      #C9920B;
-  --gold-lt:   #FBF1DC;
-  --cream:     #FAFAF8;
-  --ink:       #15202B;
-  --ink-mid:   #4B525B;
-  --ink-soft:  #7A828C;
+  --forest:    #16241e;
+  --hadon:     #24382f;
+  --gold:      #8a5f00;
+  --gold-lt:   #fff6d8;
+  --cream:     #ffffff;
+  --ink:       #16241e;
+  --ink-mid:   #33443b;
+  --ink-soft:  #55645c;
   --border:    rgba(21,32,43,0.10);
   --red:       #C0392B;
   --red-lt:    rgba(192,57,43,.08);
-  --sky:       #2F7DC4;
-  --sky-deep:  #1F5C97;
-  --sky-pale:  #E8F1FA;
+  --sky:       #17803f;
+  --sky-deep:  #0f5f2e;
+  --sky-pale:  #e6f3ea;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 html{scroll-behavior:smooth;}
@@ -52,21 +52,21 @@ body{font-family:'Pretendard','Noto Sans KR',sans-serif;background:var(--ivory);
 ::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px;}
 
 /* ── NAV (공통) ── */
-nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(250,250,248,0.85);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5%;height:76px;}
-.nav-logo{display:flex;align-items:center;gap:13px;text-decoration:none;flex-shrink:0;}
-.nav-logo-emblem{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;}
-.nav-logo-emblem img{width:42px!important;height:42px!important;}
-.nav-logo-text{color:var(--navy);font-size:14.5px;font-weight:700;letter-spacing:-0.01em;line-height:1.3;white-space:nowrap;}
-.nav-logo-sub{color:var(--text-soft);font-size:9.5px;letter-spacing:.04em;margin-top:1px;white-space:nowrap;}
-.nav-links{display:flex;gap:2px;align-items:center;flex:1;justify-content:center;}
-.nav-links a{color:var(--text-mid);text-decoration:none;font-size:13.5px;font-weight:500;padding:9px 14px;border-radius:99px;transition:all .18s;white-space:nowrap;}
-.nav-links a:hover{color:var(--navy);background:var(--ivory-dk);}
-.nav-links a.active{color:#fff;background:var(--sky);font-weight:600;}
-.nav-back{color:var(--text-mid);border:1px solid var(--line);padding:8px 16px;border-radius:99px;font-size:12.5px;text-decoration:none;transition:all .2s;white-space:nowrap;flex-shrink:0;}
-.nav-back:hover{color:var(--navy);border-color:var(--navy);}
-.nav-hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;flex-shrink:0;}
-.nav-hamburger span{width:22px;height:1.5px;background:var(--navy);display:block;}
-@media(max-width:1300px){ .nav-links{display:none;} .nav-hamburger{display:flex;} }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media(max-width:1300px){  .nav-hamburger{display:flex;} }
 
 /* ── PAGE HERO ── */
 .page-hero{background:var(--navy);padding:150px 5% 60px;position:relative;overflow:hidden;}
@@ -74,87 +74,87 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(250,250,248,
 .hero-inner{max-width:1200px;margin:0 auto;position:relative;z-index:1;}
 .page-hero h1{font-family:'Pretendard',sans-serif;color:#fff;font-size:clamp(1.8rem,3vw,2.4rem);font-weight:800;letter-spacing:-0.01em;}
 .page-hero h1 em{font-style:normal;color:var(--amber-lt);}
-.hero-desc{color:rgba(255,255,255,0.55);font-size:14.5px;margin-top:12px;}
+.hero-desc{color:rgba(255,255,255,0.55);font-size:17px;margin-top:12px;}
 
 /* ── MAIN / AUTH TABS ── */
 .main{max-width:1200px;margin:0 auto;padding:48px 5% 100px;}
-.tabs{display:flex;gap:8px;max-width:480px;margin:0 auto 28px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:5px;}
-.tab{flex:1;background:none;border:none;padding:12px;border-radius:99px;font-size:14px;font-weight:600;color:var(--text-mid);cursor:pointer;font-family:'Pretendard',sans-serif;transition:all .2s;}
+.tabs{display:flex;gap:8px;max-width:480px;margin:0 auto 28px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px;}
+.tab{flex:1;background:none;border:none;padding:12px;border-radius:8px;font-size:16.5px;font-weight:600;color:var(--text-mid);cursor:pointer;font-family:'Pretendard',sans-serif;transition:all .2s;}
 .tab.active{background:var(--sky);color:#fff;}
 .panel{display:none;}
 .panel.active{display:block;}
 
-.form-card{max-width:480px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;}
+.form-card{max-width:480px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;}
 .form-card-head{padding:30px 32px 18px;text-align:center;}
 .form-card-head h2{font-size:1.3rem;font-weight:800;color:var(--navy);}
-.form-card-head p{font-size:13px;color:var(--text-soft);margin-top:8px;}
+.form-card-head p{font-size:15px;color:var(--text-soft);margin-top:8px;}
 .form-card-body{padding:8px 32px 32px;}
 .fgroup{margin-bottom:16px;}
-.flabel{display:block;font-size:12.5px;font-weight:700;color:var(--text-mid);margin-bottom:8px;}
-.finput{width:100%;padding:13px 16px;border:1.5px solid var(--line);border-radius:12px;font-size:14px;font-family:'Pretendard',sans-serif;background:var(--ivory);transition:border-color .2s;}
+.flabel{display:block;font-size:14.5px;font-weight:700;color:var(--text-mid);margin-bottom:8px;}
+.finput{width:100%;padding:13px 16px;border:1.5px solid var(--line);border-radius:8px;font-size:16.5px;font-family:'Pretendard',sans-serif;background:var(--ivory);transition:border-color .2s;}
 .finput:focus{outline:none;border-color:var(--sky);background:#fff;}
 .finput:disabled{background:var(--ivory-dk);color:var(--text-soft);}
-.ferr{display:none;color:var(--red);font-size:12px;margin-top:6px;}
+.ferr{display:none;color:var(--red);font-size:14.5px;margin-top:6px;}
 .ferr.show{display:block;}
-.fhint{font-size:11.5px;color:var(--text-soft);margin-top:6px;}
-.btn-primary{width:100%;background:var(--sky);color:#fff;border:none;padding:15px;border-radius:12px;font-size:14.5px;font-weight:700;cursor:pointer;margin-top:4px;font-family:'Pretendard',sans-serif;transition:background .2s;}
+.fhint{font-size:14.5px;color:var(--text-soft);margin-top:6px;}
+.btn-primary{width:100%;background:var(--sky);color:#fff;border:none;padding:15px;border-radius:8px;font-size:17px;font-weight:700;cursor:pointer;margin-top:4px;font-family:'Pretendard',sans-serif;transition:background .2s;}
 .btn-primary:hover{background:var(--sky-deep);}
 .form-divider{border:none;border-top:1px solid var(--line);margin:22px 0 18px;}
-.form-link{text-align:center;font-size:13px;color:var(--text-soft);}
+.form-link{text-align:center;font-size:15px;color:var(--text-soft);}
 .form-link a{color:var(--sky-deep);font-weight:700;cursor:pointer;text-decoration:underline;}
 
 /* ── 승인 대기 카드 ── */
-.status-card{max-width:480px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:22px;padding:48px 36px;text-align:center;}
+.status-card{max-width:480px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:8px;padding:48px 36px;text-align:center;}
 .status-icon{font-size:44px;margin-bottom:16px;}
 .status-title{font-family:'Pretendard',sans-serif;font-size:1.25rem;font-weight:800;color:var(--navy);margin-bottom:8px;}
-.status-desc{font-size:14px;color:var(--text-soft);line-height:1.85;margin-bottom:20px;}
-.status-badge{display:inline-block;padding:6px 18px;border-radius:99px;font-size:12.5px;font-weight:700;letter-spacing:.02em;}
+.status-desc{font-size:16.5px;color:var(--text-soft);line-height:1.85;margin-bottom:20px;}
+.status-badge{display:inline-block;padding:6px 18px;border-radius:8px;font-size:14.5px;font-weight:700;letter-spacing:.02em;}
 .badge-pending{background:var(--amber-pale);color:#8a6608;}
-.btn-outline{background:#fff;color:var(--text-mid);border:1.5px solid var(--line);padding:12px 24px;border-radius:99px;font-size:13.5px;font-weight:600;cursor:pointer;font-family:'Pretendard',sans-serif;transition:all .2s;}
+.btn-outline{background:#fff;color:var(--text-mid);border:1.5px solid var(--line);padding:12px 24px;border-radius:8px;font-size:16px;font-weight:600;cursor:pointer;font-family:'Pretendard',sans-serif;transition:all .2s;}
 .btn-outline:hover{border-color:var(--navy);color:var(--navy);}
 
 /* ── MYPAGE GRID ── */
 .mypage-grid{display:grid;grid-template-columns:240px 1fr;gap:32px;align-items:start;}
 .mypage-grid > *{min-width:0;}
 .mypage-sidebar{position:sticky;top:96px;}
-.mp-profile{background:var(--navy);border-radius:20px;padding:28px 20px;text-align:center;margin-bottom:14px;}
+.mp-profile{background:var(--navy);border-radius:8px;padding:28px 20px;text-align:center;margin-bottom:14px;}
 .mp-avatar{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 12px;}
-.mp-name{color:#fff;font-size:15.5px;font-weight:700;margin-bottom:8px;}
-.mp-role{display:inline-block;background:var(--sky);color:#fff;font-size:11px;font-weight:700;padding:3px 12px;border-radius:99px;}
-.mp-menu{background:#fff;border:1px solid var(--line);border-radius:18px;padding:8px;}
-.mp-menu-item{padding:12px 14px;border-radius:12px;font-size:13.5px;font-weight:500;color:var(--text-mid);cursor:pointer;transition:all .15s;}
+.mp-name{color:#fff;font-size:18px;font-weight:700;margin-bottom:8px;}
+.mp-role{display:inline-block;background:var(--sky);color:#fff;font-size:14.5px;font-weight:700;padding:3px 12px;border-radius:8px;}
+.mp-menu{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px;}
+.mp-menu-item{padding:12px 14px;border-radius:8px;font-size:16px;font-weight:500;color:var(--text-mid);cursor:pointer;transition:all .15s;}
 .mp-menu-item:hover{background:var(--ivory-dk);}
 .mp-menu-item.active{background:var(--sky);color:#fff;font-weight:700;}
 .mp-menu-sep{height:1px;background:var(--line);margin:6px 4px;}
 .mp-menu-logout{color:var(--red);}
 
 .mypage-content{min-width:0;}
-.mp-section{display:none;background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;}
+.mp-section{display:none;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;}
 .mp-section.active{display:block;}
 .mp-section-head{padding:28px 32px 18px;border-bottom:1px solid var(--line);}
 .mp-section-head h3{font-size:1.15rem;font-weight:800;color:var(--navy);}
-.mp-section-head p{font-size:13px;color:var(--text-soft);margin-top:6px;}
+.mp-section-head p{font-size:15px;color:var(--text-soft);margin-top:6px;}
 .mp-section-body{padding:26px 32px 32px;}
 .mp-row{margin-bottom:16px;}
 .mp-row-2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px;}
-.mp-label{display:block;font-size:12.5px;font-weight:700;color:var(--text-mid);margin-bottom:8px;}
-.mp-input{width:100%;padding:12px 15px;border:1.5px solid var(--line);border-radius:12px;font-size:14px;font-family:'Pretendard',sans-serif;background:var(--ivory);}
+.mp-label{display:block;font-size:14.5px;font-weight:700;color:var(--text-mid);margin-bottom:8px;}
+.mp-input{width:100%;padding:12px 15px;border:1.5px solid var(--line);border-radius:8px;font-size:16.5px;font-family:'Pretendard',sans-serif;background:var(--ivory);}
 .mp-input:focus{outline:none;border-color:var(--sky);background:#fff;}
 .mp-input:disabled{background:var(--ivory-dk);color:var(--text-soft);}
 .mp-footer{display:flex;justify-content:flex-end;margin-top:8px;}
-.btn-save{background:var(--sky);color:#fff;border:none;padding:13px 28px;border-radius:99px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Pretendard',sans-serif;transition:background .2s;}
+.btn-save{background:var(--sky);color:#fff;border:none;padding:13px 28px;border-radius:8px;font-size:16.5px;font-weight:700;cursor:pointer;font-family:'Pretendard',sans-serif;transition:background .2s;}
 .btn-save:hover{background:var(--sky-deep);}
 
 /* ── 회원 관리 (admin) ── */
 .mp-toolbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;margin-bottom:20px;}
-.mp-cnt{font-size:13.5px;color:var(--text-soft);}
+.mp-cnt{font-size:16px;color:var(--text-soft);}
 .mp-cnt strong{color:var(--navy);font-weight:700;}
 .filter-btns{display:flex;gap:6px;flex-wrap:wrap;}
-.filter-btn{background:var(--ivory-dk);border:none;padding:8px 16px;border-radius:99px;font-size:12.5px;font-weight:600;color:var(--text-mid);cursor:pointer;font-family:'Pretendard',sans-serif;transition:all .15s;}
+.filter-btn{background:var(--ivory-dk);border:none;padding:8px 16px;border-radius:8px;font-size:14.5px;font-weight:600;color:var(--text-mid);cursor:pointer;font-family:'Pretendard',sans-serif;transition:all .15s;}
 .filter-btn.active{background:var(--sky);color:#fff;}
-.member-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:16px;border:1px solid var(--line);}
-.member-table{width:100%;min-width:1180px;border-collapse:collapse;font-size:13px;}
-.member-table th{background:var(--navy);color:#fff;padding:12px 13px;font-size:11.5px;font-weight:700;text-align:left;white-space:nowrap;}
+.member-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:8px;border:1px solid var(--line);}
+.member-table{width:100%;min-width:1180px;border-collapse:collapse;font-size:15px;}
+.member-table th{background:var(--navy);color:#fff;padding:12px 13px;font-size:14.5px;font-weight:700;text-align:left;white-space:nowrap;}
 .member-table th.tc,.member-table td.tc{text-align:center;}
 .member-table td{padding:12px 13px;border-bottom:1px solid var(--line);color:var(--text-mid);}
 .member-table td:nth-child(1),
@@ -168,40 +168,39 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(250,250,248,
 .member-table td:nth-child(10){min-width:170px;}
 .member-table tbody tr:hover{background:var(--ivory-dk);}
 .member-table tbody tr:last-child td{border-bottom:none;}
-.status-pill{display:inline-block;font-size:11px;font-weight:700;padding:4px 12px;border-radius:99px;letter-spacing:.02em;white-space:nowrap;}
+.status-pill{display:inline-block;font-size:14.5px;font-weight:700;padding:4px 12px;border-radius:8px;letter-spacing:.02em;white-space:nowrap;}
 .sp-pending{background:var(--amber-pale);color:#8a6608;}
 .sp-member{background:#E1F5EE;color:#085041;}
 .sp-admin{background:var(--navy);color:#fff;}
 .act-btns{display:flex;gap:5px;justify-content:center;flex-wrap:wrap;}
-.btn-approve{background:var(--sky-pale);color:var(--sky-deep);border:none;padding:6px 12px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer;font-family:'Pretendard',sans-serif;transition:all .15s;}
+.btn-approve{background:var(--sky-pale);color:var(--sky-deep);border:none;padding:6px 12px;border-radius:8px;font-size:14.5px;font-weight:700;cursor:pointer;font-family:'Pretendard',sans-serif;transition:all .15s;}
 .btn-approve:hover{background:var(--sky);color:#fff;}
-.btn-reject{background:var(--red-lt);color:var(--red);border:none;padding:6px 12px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer;font-family:'Pretendard',sans-serif;transition:all .15s;}
+.btn-reject{background:var(--red-lt);color:var(--red);border:none;padding:6px 12px;border-radius:8px;font-size:14.5px;font-weight:700;cursor:pointer;font-family:'Pretendard',sans-serif;transition:all .15s;}
 .btn-reject:hover{background:var(--red);color:#fff;}
-.btn-memo{background:var(--ivory-dk);color:var(--text-mid);border:none;padding:6px 12px;border-radius:8px;font-size:11px;cursor:pointer;font-family:'Pretendard',sans-serif;transition:all .15s;}
+.btn-memo{background:var(--ivory-dk);color:var(--text-mid);border:none;padding:6px 12px;border-radius:8px;font-size:14.5px;cursor:pointer;font-family:'Pretendard',sans-serif;transition:all .15s;}
 .btn-memo:hover{background:var(--line);}
 
 /* ── MODAL (메모) ── */
-.overlay{display:none;position:fixed;inset:0;z-index:500;background:rgba(11,17,25,0.6);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:20px;}
+.overlay{display:none;position:fixed;inset:0;z-index:500;background:rgba(11,17,25,0.6);align-items:center;justify-content:center;padding:20px;}
 .overlay.open{display:flex;}
-.modal{background:#fff;border-radius:22px;max-width:440px;width:100%;box-shadow:0 40px 80px -20px rgba(0,0,0,.4);}
+.modal{background:#fff;border-radius:8px;max-width:440px;width:100%;}
 .modal-head{padding:24px 28px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;}
 .modal-head h3{font-size:1.1rem;font-weight:800;color:var(--navy);}
-.modal-close{width:34px;height:34px;border-radius:50%;background:var(--ivory-dk);border:none;cursor:pointer;font-size:15px;color:var(--navy);}
+.modal-close{width:34px;height:34px;border-radius:50%;background:var(--ivory-dk);border:none;cursor:pointer;font-size:17.5px;color:var(--navy);}
 .modal-body{padding:24px 28px;}
 .modal-footer{padding:0 28px 24px;display:flex;gap:10px;justify-content:flex-end;}
 
 /* ── MOBILE NAV / TOAST / SPIN ── */
-.mob-nav{display:none;position:fixed;inset:0;z-index:300;background:var(--navy);flex-direction:column;align-items:center;justify-content:center;gap:4px;}
-.mob-nav.open{display:flex;}
-.mob-nav a{color:rgba(255,255,255,.85);font-size:17px;font-weight:600;text-decoration:none;padding:13px 26px;border-radius:14px;}
-.mob-nav a:hover{background:rgba(255,255,255,.08);}
-.mob-close{position:absolute;top:26px;right:26px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.08);border:none;color:#fff;font-size:17px;cursor:pointer;}
-.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--navy);color:white;padding:13px 26px;border-radius:99px;font-size:13.5px;font-weight:500;z-index:999;opacity:0;transition:all .3s;pointer-events:none;white-space:nowrap;}
+
+
+
+
+
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--navy);color:white;padding:13px 26px;border-radius:8px;font-size:16px;font-weight:500;z-index:999;opacity:0;transition:all .3s;pointer-events:none;white-space:nowrap;}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
 .spin-sm{display:inline-block;width:12px;height:12px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .6s linear infinite;}
 @keyframes spin{to{transform:rotate(360deg);}}
 
-footer{background:var(--navy);padding:48px 5% 28px;margin-top:60px;}
 
 /* ── 반응형 ── */
 @media(max-width:1000px){
@@ -212,9 +211,9 @@ footer{background:var(--navy);padding:48px 5% 28px;margin-top:60px;}
   .mp-menu-sep{display:none;}
 }
 @media(max-width:700px){
-  nav{padding:0 4%;}
-  .nav-logo-sub{display:none;}
-  .nav-back{display:none;}
+
+
+
   .page-hero{padding:120px 5% 44px;}
   .mp-row-2{grid-template-columns:1fr;}
   .form-card-head,.form-card-body{padding-left:22px;padding-right:22px;}
@@ -223,8 +222,9 @@ footer{background:var(--navy);padding:48px 5% 28px;margin-top:60px;}
 }
 
 </style>
+<link rel="stylesheet" href="assets/app.css">
 </head>
-<body>
+<body data-p="my">
 
 
 
@@ -237,53 +237,10 @@ const SITE_NAME = '한국관광교육연구원';
 const ADMIN_EMAIL = 'kbe@daum.net';
 </script>
 
-<div class="mob-nav" id="mobNav">
-  <button class="mob-close" onclick="mn(false)">✕</button>
-  <a href="index.html#greeting">원장 인사말</a>
-  <a href="index.html#about">연구원 소개</a>
-  <a href="index.html#course">백의종군로</a>
-  <a href="index.html#programs">사업·프로그램</a>
-  <a href="index.html#history">연혁</a>
-  <a href="board.html">공지·자료</a>
-  <a href="smat.html">SMAT 학습</a>
-  <a href="mypage.html" class="active">가입 신청</a>
-  <a href="index.html#contact">문의·신청</a>
-</div>
+<!--shell-head--><a class="skip" href="#main">본문으로 건너뛰기</a><header id="h"><div class="w"><a class="logo" href="index.html"><img src="images/site/mark.png" alt="" width="44" height="44">한국관광교육연구원</a><nav aria-label="큰 메뉴"><div style="--m:var(--g)"><a href="about.html">연구회</a><ul><li><a href="about.html#about">연구회 소개</a></li><li><a href="about.html#greet">원장 인사말</a></li><li><a href="about.html#walk">백의종군로 탐방</a></li><li><a href="about.html#prog">프로그램</a></li><li><a href="about.html#hist">걸어온 길</a></li><li><a href="about.html#smat">SMAT 소개</a></li></ul></div><div style="--m:var(--n)"><a href="yi.html">이순신 장군</a><ul><li><a href="yi.html#day">오늘의 난중일기</a></li><li><a href="yi.html#life">생애</a></li><li><a href="yi.html#man">인간 이순신</a></li><li><a href="yi.html#way">백의종군 120일</a></li><li><a href="yi.html#war">해전 지도</a></li><li><a href="yi.html#art">전략과 전술</a></li><li><a href="yi.html#site">유적지</a></li><li><a href="yi.html#fest">행사</a></li><li><a href="yi.html#quiz">소문과 사실</a></li><li><a href="yi.html#book">근거 자료</a></li></ul></div><div style="--m:var(--p)"><a href="hadong.html">하동군</a><ul><li><a href="hadong.html#glance">한눈에 보는 하동</a></li><li><a href="hadong.html#go">꼭 가 볼 곳</a></li><li><a href="hadong.html#year">열두 달 축제와 제철</a></li><li><a href="hadong.html#eat">꼭 먹어 볼 것</a></li></ul></div><div style="--m:var(--y)"><a href="library.html">자료실·문의</a><ul><li><a href="library.html#all">자료실</a></li><li><a href="board.html">공지와 탐방 일정</a></li><li><a href="smat.html">SMAT 학습하기</a></li><li><a href="library.html#ask">문의와 탐방 신청</a></li></ul></div></nav><a class="lg" id="lg" href="mypage.html" aria-current="page">로그인</a></div></header><!--/shell-head-->
 
-<nav>
-  <a href="index.html" class="nav-logo">
-    <div class="nav-logo-emblem" style="width:56px;height:56px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:none;">
-      <img src="images/mark.png" alt="한국관광교육연구원 마크"
-           style="width:56px;height:56px;object-fit:contain;display:block;mix-blend-mode:multiply;">
-    </div>
-    <div>
-      <div class="nav-logo-text">한국관광교육연구원</div>
-      <div class="nav-logo-sub">Korea Tourism Education Research Association</div>
-    </div>
-  </a>
-  <div class="nav-links">
-    <a href="index.html#greeting">원장 인사말</a>
-    <a href="index.html#about">연구원 소개</a>
-    <a href="index.html#course">백의종군로</a>
-    <a href="index.html#programs">사업·프로그램</a>
-    <a href="index.html#history">연혁</a>
-    <a href="board.html">공지·자료</a>
-    <a href="smat.html">SMAT 학습</a>
-    <a href="mypage.html" class="active">가입 신청</a>
-    <a href="index.html#contact">문의·신청</a>
-  </div>
-  <a href="index.html" class="nav-back">← 홈으로</a>
-  <div class="nav-hamburger" onclick="mn(true)"><span></span><span></span><span></span></div>
-</nav>
-
-<div class="page-hero">
-  <div class="hero-inner">
-    <h1 id="heroTitle">회원 <em>로그인</em></h1>
-    <p class="hero-desc" id="heroDesc">로그인하거나 회원가입을 신청하세요.</p>
-  </div>
-</div>
-
-<div class="main" id="mainArea">
+<div class="ph"><div><h1 id="heroTitle">회원 <em>로그인</em></h1><p id="heroDesc">로그인하거나 회원가입을 신청하세요.</p><div id="mobNav" hidden></div></div><figure><img src="images/site/walk.jpg" alt="깃발을 들고 걷는 백의종군로 탐방 참가자들" style="object-position:50% 72%"></figure></div>
+<span id="main"></span><div class="main" id="mainArea">
 
   <!-- ══════ 비로그인 화면 ══════ -->
   <div id="guestArea">
@@ -375,7 +332,7 @@ const ADMIN_EMAIL = 'kbe@daum.net';
     <!-- 승인 대기 안내 -->
     <div id="pendingArea" style="display:none">
       <div class="status-card">
-        <div class="status-icon">⏳</div>
+        <div class="status-icon"></div>
         <div class="status-title">가입 승인 대기 중</div>
         <div class="status-desc">
           회원가입 신청이 완료되었습니다.<br>
@@ -395,19 +352,19 @@ const ADMIN_EMAIL = 'kbe@daum.net';
         <!-- 사이드바 -->
         <div class="mypage-sidebar">
           <div class="mp-profile">
-            <div class="mp-avatar">👤</div>
+            <div class="mp-avatar"></div>
             <div class="mp-name" id="mpName">-</div>
             <div><span class="mp-role" id="mpRole">회원</span></div>
           </div>
           <div class="mp-menu">
-            <div class="mp-menu-item active" id="mpMenu-info" onclick="mpSwitch('info')">👤 내 정보</div>
-            <div class="mp-menu-item" id="mpMenu-pw" onclick="mpSwitch('pw')">🔒 비밀번호 변경</div>
+            <div class="mp-menu-item active" id="mpMenu-info" onclick="mpSwitch('info')">내 정보</div>
+            <div class="mp-menu-item" id="mpMenu-pw" onclick="mpSwitch('pw')">비밀번호 변경</div>
             <div class="mp-menu-sep"></div>
-            <div class="mp-menu-item" id="mpMenu-admin" style="display:none" onclick="mpSwitch('admin')">⚙ 회원 관리</div>
+            <div class="mp-menu-item" id="mpMenu-admin" style="display:none" onclick="mpSwitch('admin')">회원 관리</div>
             <div class="mp-menu-sep" id="mpSep-admin" style="display:none"></div>
-            <div class="mp-menu-item" onclick="window.location.href='board.html'">📋 공지·자료실</div>
+            <div class="mp-menu-item" onclick="window.location.href='board.html'">공지·자료실</div>
             <div class="mp-menu-sep"></div>
-            <div class="mp-menu-item mp-menu-logout" onclick="doLogout()">🚪 로그아웃</div>
+            <div class="mp-menu-item mp-menu-logout" onclick="doLogout()">로그아웃</div>
           </div>
         </div>
 
@@ -494,7 +451,7 @@ const ADMIN_EMAIL = 'kbe@daum.net';
                 <span class="mp-cnt">전체 <strong id="memberTotal">-</strong>명</span>
                 <div class="filter-btns">
                   <button class="filter-btn active" id="fb-all" onclick="filterMembers('all')">전체</button>
-                  <button class="filter-btn" id="fb-pending" onclick="filterMembers('pending')">대기 <span id="pendingBadge" style="background:#BA7517;color:white;border-radius:10px;padding:1px 6px;font-size:10px;margin-left:2px;">0</span></button>
+                  <button class="filter-btn" id="fb-pending" onclick="filterMembers('pending')">대기 <span id="pendingBadge" style="background:#BA7517;color:white;border-radius:10px;padding:1px 6px;font-size:14.5px;margin-left:2px;">0</span></button>
                   <button class="filter-btn" id="fb-member" onclick="filterMembers('member')">회원</button>
                   <button class="filter-btn" id="fb-admin" onclick="filterMembers('admin')">관리자</button>
                 </div>
@@ -548,16 +505,7 @@ const ADMIN_EMAIL = 'kbe@daum.net';
 
 <div class="toast" id="toast"></div>
 
-<footer style="background:var(--forest);padding:36px 5%;border-top:1px solid rgba(201,168,76,.2);">
-  <div style="max-width:960px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;">
-    <div style="color:rgba(255,255,255,.45);font-size:12.5px;line-height:2.1;">
-      <span style="color:var(--gold);font-family:'Nanum Myeongjo',serif;font-size:15px;font-weight:800;">사단법인 한국관광교육연구원</span><br>
-      경남 하동군 옥종면 옥종중앙길 132 &nbsp;|&nbsp;
-      <a href="tel:010-2786-7822" style="color:rgba(255,255,255,.6);text-decoration:none;">전화 문의</a>
-    </div>
-    <a href="index.html" style="color:var(--sage);font-size:13px;text-decoration:none;border:1px solid rgba(168,197,160,.3);padding:8px 18px;border-radius:2px;">← 메인으로</a>
-  </div>
-</footer>
+<!--shell-foot--><footer id="f"><div class="w"><div><b>사단법인 한국관광교육연구원</b><p>대표 팽현호 · 설립허가 제2010-1호(경상남도지사) · <span>고유번호 608-82-14416</span> · <span>법인등록번호 190121-0003174</span><br>경남 하동군 옥종면 옥종중앙길 132 (옥종관 1층) · <a href="tel:010-2786-7822">전화 문의</a> · <a href="mailto:phyunhoo@naver.com">phyunhoo@naver.com</a></p></div><div class="fl"><a href="library.html#ask">문의하기</a><a href="mypage.html">회원 가입</a><a href="library.html#credit">그림과 사진 출처</a></div></div></footer><nav id="tb" aria-label="아래 메뉴"><a href="index.html" style="--m:var(--ink)">처음</a><a href="about.html" style="--m:var(--g)">연구회</a><a href="yi.html" style="--m:var(--n)">이순신</a><a href="hadong.html" style="--m:var(--p)">하동</a><a href="library.html" style="--m:var(--y)">자료·문의</a></nav><div id="t" role="status"></div><!--/shell-foot-->
 
 <script>
 /* ══════════════════════════════════
@@ -936,5 +884,6 @@ document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeModal('memoM
 loadSession();
 if (curUser) showMemberArea();
 </script>
+<script src="assets/shell.js"></script>
 </body>
 </html>

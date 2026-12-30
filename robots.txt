@@ -1,2 +1,4 @@
-User-agent: Yeti
-Allow:/
+User-agent: *
+Allow: /
+
+Sitemap: https://ktedu.or.kr/sitemap.xml
