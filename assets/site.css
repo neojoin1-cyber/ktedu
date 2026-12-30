@@ -1,0 +1,42 @@
+/* 한국관광교육연구원 공통 모양. 색은 :root 에서 한 번에 바꿉니다. */
+:root{--ink:#16241e;--soft:#4a5b52;--g:#17803f;--n:#1c3a5e;--p:#f9c6d1;--y:#ffd968;--sky:#d5ebf5;--line:#d9e2dc;--bg:#f4f7f5;--c:var(--g);--ct:#fff;color-scheme:light}
+[data-p=yi]{--c:var(--n)}[data-p=hadong]{--c:var(--p);--ct:var(--ink)}[data-p=library]{--c:var(--y);--ct:var(--ink)}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:84px;scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.65 Pretendard,"Noto Sans KR",sans-serif;overflow-x:clip;word-break:keep-all;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:800;line-height:1.24;letter-spacing:-.035em;margin:0}h1{font-size:clamp(36px,4.3vw,60px)}h2{font-size:clamp(27px,2.7vw,38px)}h3{font-size:21px}
+p{margin:0}ul,ol{list-style:none;margin:0;padding:0}a{color:inherit}img{display:block;max-width:100%}figure{margin:0}button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid #e0506f;outline-offset:3px;border-radius:4px}
+.w{width:min(1240px,100% - 64px);margin-inline:auto}
+/* 머리 */
+#h{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}#h .w{display:flex;align-items:center;height:74px;gap:24px}
+.logo{display:flex;align-items:center;gap:11px;font-size:20px;font-weight:800;letter-spacing:-.03em;white-space:nowrap;text-decoration:none}.logo img{width:44px;height:44px}
+#h nav{margin-left:auto;display:flex;align-self:stretch}#h nav>div{position:relative;display:flex}#h nav>div>a{display:flex;align-items:center;padding:0 24px;font-size:18px;font-weight:700;text-decoration:none;letter-spacing:-.02em}
+#h nav>div>a::after{content:"";position:absolute;left:24px;right:24px;bottom:-1px;height:5px;background:var(--m);transform:scaleX(0);transition:transform .2s}#h nav>div:hover>a::after,#h nav a[aria-current]::after{transform:none}
+#h nav ul{position:absolute;top:100%;left:0;min-width:208px;background:#fff;border:1px solid var(--line);border-top:0;padding:10px 0 12px;opacity:0;visibility:hidden}#h nav>div:hover ul,#h nav>div:focus-within ul{opacity:1;visibility:visible}#h nav li a{display:block;padding:8px 24px;text-decoration:none;font-size:16px;font-weight:500}#h nav li a:hover{background:var(--bg)}
+#h .lg{font-size:16px;font-weight:600;text-decoration:none;padding:9px 0 9px 20px;border-left:1px solid var(--line)}
+/* 갈래 머리 */
+.ph{background:var(--c);color:var(--ct);display:grid;grid-template-columns:1fr minmax(0,50vw);min-height:238px}.ph>div{padding:36px 40px 36px max(32px,calc((100vw - 1240px)/2));align-self:center}.ph p{font-size:18.5px;margin-top:12px;max-width:31em;text-wrap:balance}.ph img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.ph figure{position:relative}
+figcaption,.cr{font-size:14px;color:var(--soft)}.ph figcaption{position:absolute;right:0;bottom:0;background:#fff;padding:3px 12px}
+/* 갈피 */
+.tabs{border-bottom:1px solid var(--line)}.tabs .w{display:flex;gap:4px 30px}.tabs button{padding:17px 0 14px;font-weight:600;font-size:17.5px;color:var(--soft);border-bottom:4px solid transparent;margin-bottom:-1px;white-space:nowrap;letter-spacing:-.02em}.tabs button:hover{color:var(--ink)}.tabs button[aria-selected=true]{color:var(--ink);font-weight:800;border-color:var(--c)}
+.rm{padding:44px 0 64px}.rm[hidden]{display:none}.hd{display:flex;justify-content:space-between;align-items:end;gap:10px 40px;flex-wrap:wrap;margin-bottom:24px}.hd p{color:var(--soft);max-width:34em}
+.src{margin-top:18px;font-size:15px;color:var(--soft)}.src a{display:inline-block;padding:8px 0;margin-right:16px;text-underline-offset:4px;text-decoration-color:#a9b8af}
+.b{border-radius:8px;font-weight:700;padding:10px 20px;min-height:46px;text-decoration:none;display:inline-flex;align-items:center}.b.k{background:var(--ink);color:#fff}.b.l{border:1.5px solid var(--ink)}
+.go{font-weight:700;text-underline-offset:5px;text-decoration-thickness:2px;display:inline-block;padding:8px 0}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chips button{border:1.5px solid var(--line);border-radius:8px;padding:8px 16px;font-weight:600;min-height:44px}.chips button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+/* 꼬리 */
+#f{background:var(--ink);color:#fff;font-size:15.5px;padding:30px 0}#f .w{display:flex;justify-content:space-between;align-items:center;gap:16px 40px;flex-wrap:wrap}#f p{color:#cfdad4}#f b{display:block;color:#fff;font-size:18px}#f a{padding:11px 0;margin-left:20px;display:inline-block}
+#tb{display:none}#t{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:var(--ink);color:#fff;border-radius:8px;padding:11px 20px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:40;white-space:nowrap}#t.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:1080px){#h nav>div>a{padding:0 14px;font-size:17px}#h nav>div>a::after{left:14px;right:14px}.tabs .w{gap:0 20px;flex-wrap:wrap}.tabs button{padding:11px 0 8px}}
+@media(max-width:820px){body{padding-bottom:66px}.w{width:calc(100% - 40px)}#h .w{height:62px}#h nav{display:none}#h .lg{margin-left:auto;border:0}.logo{font-size:18px}.logo img{width:38px;height:38px}
+.ph{grid-template-columns:1fr;min-height:0}.ph>div{padding:26px 20px 24px}.ph p{font-size:17px;margin-top:8px}.ph figure{height:190px;order:-1}.rm{padding:30px 0 44px}
+.tabs{border:0;padding-top:14px}.tabs .w{display:grid;grid-template-columns:repeat(var(--n3,2),1fr);gap:6px}.tabs button{border:1.5px solid var(--line);border-radius:8px;padding:9px 4px;margin:0;font-size:15.5px;min-height:46px;white-space:normal;line-height:1.25}.tabs button[aria-selected=true]{background:var(--c);color:var(--ct);border-color:var(--c)}
+#f a{margin:0 20px 0 0}#tb{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);z-index:30;height:62px}#tb a{display:grid;place-items:center;text-decoration:none;font-weight:700;font-size:15px;letter-spacing:-.03em;border-top:4px solid transparent}#tb a[aria-current]{border-color:var(--m)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* 추가: 건너뛰기, 품위 있는 제목, 발표용 머리 */
+.skip{position:absolute;left:-999px;top:8px;background:#fff;padding:10px 16px;z-index:60;font-weight:700}.skip:focus{left:12px}
+.ph h1{font-family:"Gowun Batang",serif;font-weight:700;letter-spacing:-.05em}
+#f p{font-size:15px;line-height:1.75}#f p a{padding:4px 0;margin:0}#f .fl,#f p span{white-space:nowrap}
+#h .lg[aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:3px}
+@media(max-width:820px){#f .fl{white-space:normal}body{padding-bottom:0!important}#f{padding-bottom:92px}}
+@media print{#h,#tb,.tabs,.skip,#f .fl{display:none}.rm[hidden]{display:block}}
