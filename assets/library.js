@@ -32,12 +32,11 @@ dig($('ab4'),'SMAT을 준비하는 분께',[
 '공부 차례는 연구원이 제안하는 방법이에요. 합격 기준은 70점이고, 한 과목이라도 40점 아래면 떨어져요. 문항 수와 시험 시간은 접수할 때 한국생산성본부의 안내를 확인해 주세요.');}
 /* 문의 보내기: 신청과 접수 알림을 한 번에 넣습니다. 게시판 글에는 소속과 프로그램만 적힙니다. 실패하면 솔직하게 알리고, 쓴 글은 지우지 않습니다. */
 const v=i=>$(i).value.trim(),msg=s=>$('applyMsg').textContent=s;
-const code=()=>v('applyProgram')==='SMAT 이용 코드',form=()=>{const c=code();document.querySelectorAll('#applyForm [data-v3]').forEach(x=>{x.hidden=c;x.querySelector('input,textarea').disabled=c});$('ckL').hidden=!c;$('applyOk').required=c;$('phL').firstChild.data=c?'코드를 받을 연락처':'연락처';$('btnApply').textContent=c?'코드 신청하기':'보내기';$('askT').textContent=c?'적어 주신 연락처로 개인용 코드를 하나 보내 드려요. 신청 내용은 게시판에 올라가지 않아요.':'게시판에는 소속과 프로그램만 올라가요. 이름과 연락처, 궁금한 내용은 올리지 않아요.'};
+const code=()=>v('applyProgram')==='SMAT 이용 코드',form=()=>{const c=code();document.querySelectorAll('#applyForm [data-v3]').forEach(x=>{x.hidden=c;x.querySelector('input,textarea').disabled=c});$('btnApply').textContent=c?'신청 화면 열기':'보내기';$('askT').textContent=c?'SMAT 학습 화면에서 신청 번호를 받아요. 홈페이지에 이름과 연락처를 적지 않아요.':'게시판에는 소속과 프로그램만 올라가요. 이름과 연락처, 궁금한 내용은 올리지 않아요.'};
 $('applyProgram').onchange=form;if(new URLSearchParams(location.search).get('for')==='smat'){$('applyProgram').value='SMAT 이용 코드';form()}
-$('applyForm').onsubmit=async e=>{e.preventDefault();const b=$('btnApply');b.disabled=true;b.textContent='보내는 중이에요';msg('');
+$('applyForm').onsubmit=async e=>{e.preventDefault();if(code()){location.href='smat.html#ask';return}const b=$('btnApply');b.disabled=true;b.textContent='보내는 중이에요';msg('');
 const n=new Date(),day=`${n.getFullYear()}.${String(n.getMonth()+1).padStart(2,'0')}.${String(n.getDate()).padStart(2,'0')}`,f={org:v('applyOrg'),name:v('applyName'),phone:v('applyPhone'),email:v('applyEmail'),program:v('applyProgram'),schedule:v('applySchedule'),message:v('applyMessage')};
 try{const db=supabase.createClient(SITE_DB.url,SITE_DB.key);
-if(code()){const r=await db.rpc('ktc_ask',{p_name:f.name,p_org:f.org,p_contact:f.phone});if(r.error)throw r.error;if(!r.data){b.disabled=false;b.textContent='코드 신청하기';msg('오늘은 신청이 많아 더 받지 못해요. 내일 다시 신청하시거나 전화로 알려 주세요.');return}$('applyForm').reset();form();b.disabled=true;b.textContent='신청을 받았어요';msg('적어 주신 연락처로 코드를 보내 드릴게요.');return}
 const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode($('applyPw').value)),hash=[...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join('');
 const a=await db.rpc('ktb_apply',{p:f,p_pw:hash});if(a.error)throw a.error;
 $('applyForm').reset();b.textContent='잘 받았어요';msg('곧 연락드릴게요. 탐방 일정 게시판으로 옮겨 가요.');setTimeout(()=>location.href='board.html?tab=program',1800)}
