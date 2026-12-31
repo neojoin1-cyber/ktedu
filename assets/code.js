@@ -10,6 +10,15 @@ const token=()=>pass()?.token||null;
 const open=async v=>{const c=String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length<8)return '코드 여덟 자리를 모두 넣어 주세요.';const r=await call('ktc_open',{p_code:c,p_old:token()});if(!r)return '맞는 코드가 아니에요. 받은 코드를 한 번 더 확인해 주세요.';if(r.wait)return '여러 번 틀려서 잠시 쉬고 있어요. 10분 뒤에 다시 넣어 주세요.';if(r.full)return '이 코드는 이미 두 대에서 쓰고 있어요. 쓰던 기기에서 "이 기기에서 닫기"를 누르거나 연구원에 알려 주세요.';put(P,r);return true};
 const mine=()=>{const p=pass();return p?.kind==='one'?p:null};
 const check=async()=>{if(!pass())return null;const m=await call('ktc_me',{p_token:token()});if(!m){localStorage.removeItem(P);return null}put(P,{...get(P),...m});return pass()};
+/* 연장: 끝나기 60일 전부터 신청합니다 */
+const left=()=>{const m=mine();return m?Math.round((Date.parse(m.until)-Date.parse(new Date(Date.now()+9*36e5).toISOString().slice(0,10)))/864e5):null};
+/* 신청: 이름 없이 번호만 받습니다. 승인되면 신청한 기기에 코드가 나옵니다 */
+const A='ktc_ask',ring=()=>fetch(SUPA_URL+'/functions/v1/ask-alert',{method:'POST',keepalive:true,headers:{apikey:SUPA_KEY,Authorization:'Bearer '+SUPA_KEY}}).catch(()=>{});
+const asked=()=>get(A);
+const ask=async()=>{const r=await call('ktc_ask',{});if(!r)return null;put(A,r);ring();return r};
+const see=async()=>{const a=get(A);if(!a)return null;const r=await call('ktc_ask_see',{p_token:a.token});if(!r){localStorage.removeItem(A);return{gone:true}}return r};
+const forget=()=>localStorage.removeItem(A);
+const extend=async()=>{const m=await call('ktc_extend_ask',{p_token:token()});put(P,{...get(P),...m});ring();return mine()};
 const close=async()=>{const t=token();clearTimeout(tm);if(mine()&&study().o===mine().id)await push().catch(()=>{});localStorage.removeItem(P);localStorage.removeItem(S);if(t)await call('ktc_close',{p_token:t}).catch(()=>{})};
 /* 학습 기록: n 형광펜과 메모, p 풀던 자리, r 결과, o 기록 주인(개인용 코드) */
 const study=()=>{const s=get(S)||{};return{o:s.o||null,n:s.n||{},x:s.x||[],p:s.p||{},r:s.r||[]}};
@@ -28,4 +37,4 @@ const notes={list:async id=>study().n[id]||[],
  create:async o=>{const s=study(),m={id:crypto.randomUUID(),gwid:o.gwid,quote:o.quote,occ:o.occ,color:o.color,star:false,memo:'',t:Date.now()};(s.n[o.contentId]||(s.n[o.contentId]=[])).push(m);save(s);return m},
  update:async(id,o)=>{const s=study();for(const k in s.n){const m=s.n[k].find(y=>y.id===id);if(m){Object.assign(m,o,{t:Date.now()});save(s);return m}}throw new Error('표시를 찾지 못했습니다.')},
  remove:async id=>{const s=study();for(const k in s.n)s.n[k]=s.n[k].filter(y=>y.id!==id);s.x=[...s.x,id].slice(-500);save(s)}};
-return{use,pass,mine,token,open,check,close,study,save,sync,notes,fc,merge}})();
+return{use,pass,mine,left,extend,ask,asked,see,forget,token,open,check,close,study,save,sync,notes,fc,merge}})();
