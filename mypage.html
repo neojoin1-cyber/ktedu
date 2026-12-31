@@ -568,9 +568,9 @@ async function doSignup() {
 
   try {
     const pwHash = await sha256(pw);
-    const { error } = await db.from('members').insert({
-      name, email, phone, org, position, greeting,
-      role: 'pending', password_hash: pwHash
+    const { error } = await db.rpc('ktm_join', {
+      p_name: name, p_email: email, p_phone: phone, p_org: org,
+      p_position: position, p_greeting: greeting, p_pw_hash: pwHash
     });
     if (error) {
       if (error.code === '23505') showToast('이미 가입된 이메일입니다.', true);
@@ -579,8 +579,8 @@ async function doSignup() {
     }
 
     // 자동 로그인
-    const { data: rows } = await db.rpc('login_member', { p_email: email, p_pw_hash: pwHash });
-    if (rows && rows.length) { curUser = rows[0]; saveSession(); showMemberArea(); }
+    const { data: me } = await db.rpc('ktm_login', { p_email: email, p_pw_hash: pwHash });
+    if (me) { curUser = me; saveSession(); showMemberArea(); }
     showToast('가입 신청이 완료되었습니다. 관리자 승인을 기다려 주세요.');
   } catch(e) { showToast('오류: ' + e.message, true); }
   finally { btn.innerHTML = '가입 신청하기'; btn.disabled = false; }
@@ -602,7 +602,9 @@ async function doLogin() {
     const pwHash = await sha256(pw);
     const { data: memberSession } = await db.rpc('login_member_with_device_session', { p_email: email, p_pw_hash: pwHash, p_device_id: getStudyDeviceId(), p_device_type: getStudyDeviceType(), p_device_name: navigator.userAgent.slice(0, 200) });
     if (!memberSession) { err.classList.add('show'); document.getElementById('loginPw').value = ''; return; }
-    curUser = memberSession;
+    const { data: me } = await db.rpc('ktm_login', { p_email: email, p_pw_hash: pwHash });
+    if (!me) { err.classList.add('show'); document.getElementById('loginPw').value = ''; return; }
+    curUser = { ...me, study_token: memberSession.study_token };
     err.classList.remove('show');
     saveSession();
     showMemberArea();
@@ -624,12 +626,13 @@ function loadSession()  {
     const s = localStorage.getItem(SESSION_KEY);
     if (!s) return;
     const { user, ts } = JSON.parse(s);
-    if (Date.now() - ts < SESSION_TTL) { curUser = user; }
+    if (Date.now() - ts < SESSION_TTL && user.login_token) { curUser = user; }
     else localStorage.removeItem(SESSION_KEY);
   } catch(e) {}
 }
 
 function doLogout() {
+  if (curUser?.login_token) db.rpc('ktm_logout', { p_token: curUser.login_token }).then(()=>{});
   curUser = null; clearSession();
   document.getElementById('memberArea').style.display = 'none';
   document.getElementById('guestArea').style.display  = 'block';
@@ -702,7 +705,7 @@ async function saveInfo() {
   const position = document.getElementById('infoPosition').value.trim();
   if (!name) { showToast('이름을 입력해 주세요.', true); return; }
 
-  const { error } = await db.from('members').update({ name, phone, org, position }).eq('id', curUser.id);
+  const { error } = await db.rpc('ktm_update_me', { p_token: curUser.login_token, p_name: name, p_phone: phone, p_org: org, p_position: position });
   if (error) { showToast('저장 오류: '+error.message, true); return; }
   curUser.name = name; curUser.phone = phone; curUser.org = org; curUser.position = position;
   saveSession();
@@ -724,12 +727,10 @@ async function changePw() {
 
   // verify current password
   const curHash = await sha256(cur);
-  const { data: rows } = await db.rpc('login_member', { p_email: curUser.email, p_pw_hash: curHash });
-  if (!rows || !rows.length) { setE('pwCurrentErr', true); return; }
-
   const newHash = await sha256(nw);
-  const { error } = await db.rpc('change_password', { member_id: curUser.id, new_pw_hash: newHash });
+  const { data: ok, error } = await db.rpc('ktm_change_pw', { p_token: curUser.login_token, p_cur_hash: curHash, p_new_hash: newHash });
   if (error) { showToast('오류: '+error.message, true); return; }
+  if (!ok) { setE('pwCurrentErr', true); return; }
 
   document.getElementById('pwCurrent').value = '';
   document.getElementById('pwNew').value     = '';
@@ -744,8 +745,7 @@ async function loadMembers() {
   document.getElementById('memberTbody').innerHTML =
     `<tr><td colspan="8" style="text-align:center;padding:32px;color:var(--ink-soft)">불러오는 중...</td></tr>`;
 
-  const { data, error } = await db.from('members')
-    .select('*').order('created_at', { ascending: false });
+  const { data, error } = await db.rpc('ktm_members', { p_token: curUser.login_token });
   if (error) { showToast('오류: '+error.message, true); return; }
 
   allMembers = data || [];
@@ -818,14 +818,14 @@ async function setAdminRole(id, newRole) {
     ? '이 회원을 관리자로 승급하시겠습니까?\n관리자는 모든 글을 작성·수정·삭제할 수 있습니다.'
     : '이 회원을 일반 회원으로 강등하시겠습니까?';
   if (!confirm(msg)) return;
-  const { error } = await db.from('members').update({ role: newRole }).eq('id', id);
+  const { error } = await db.rpc('ktm_set_role', { p_token: curUser.login_token, p_id: id, p_role: newRole });
   if (error) { showToast('오류: '+error.message, true); return; }
   showToast(newRole === 'admin' ? '관리자로 승급되었습니다.' : '일반 회원으로 변경되었습니다.');
   loadMembers();
 }
 
 async function approveMember(id) {
-  const { error } = await db.rpc('approve_member', { member_id: id });
+  const { error } = await db.rpc('ktm_set_role', { p_token: curUser.login_token, p_id: id, p_role: 'member' });
   if (error) { showToast('오류: '+error.message, true); return; }
   showToast('승인되었습니다.');
   loadMembers();
@@ -841,7 +841,7 @@ async function resetStudyDevices(id, name) {
 
 async function rejectMember(id) {
   if (!confirm('이 회원을 삭제하시겠습니까?')) return;
-  const { error } = await db.from('members').delete().eq('id', id);
+  const { error } = await db.rpc('ktm_delete', { p_token: curUser.login_token, p_id: id });
   if (error) { showToast('오류: '+error.message, true); return; }
   showToast('삭제되었습니다.');
   loadMembers();
@@ -857,7 +857,7 @@ function openMemo(id, existing) {
 async function saveMemo() {
   const id   = parseInt(document.getElementById('memoMemberId').value);
   const memo = document.getElementById('memoText').value.trim();
-  const { error } = await db.from('members').update({ memo }).eq('id', id);
+  const { error } = await db.rpc('ktm_memo', { p_token: curUser.login_token, p_id: id, p_memo: memo });
   if (error) { showToast('오류: '+error.message, true); return; }
   closeModal('memoModal');
   showToast('메모가 저장되었습니다.');

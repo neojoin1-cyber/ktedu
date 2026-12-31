@@ -1318,9 +1318,8 @@ async function doLogin() {
     // ① 이메일 로그인 — Supabase members 테이블 (kbe, phyunhoo, 일반 회원 모두)
     if (input.includes('@')) {
       const pwHash = await sha256(pw);
-      const { data: rows } = await db.rpc('login_member', { p_email: input, p_pw_hash: pwHash });
-      if (rows && rows.length) {
-        const user = rows[0];
+      const { data: user } = await db.rpc('ktm_login', { p_email: input, p_pw_hash: pwHash });
+      if (user) {
         if (user.role === 'pending') {
           err.textContent = '승인 대기 중입니다. 관리자 승인 후 이용 가능합니다.';
           err.classList.add('show');
