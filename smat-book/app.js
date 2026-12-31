@@ -20,7 +20,7 @@ const get=id=>{if(!cache.has(id))cache.set(id,(window.SMAT?.get?window.SMAT.get(
 const seen=id=>window.SMAT?.seen?.(id);
 
 /* 저장: G 는 책 전체, S 는 지금 단원의 기록 */
-const KEY='smatA.v2',blank=()=>({v:2,u:{},rev:{},probe:{},mock:{},fs:0,bg:'day',last:null}),blankU=()=>({diag:{},les:{},con:{},exam:null,role:{}});
+const KEY='smatA.v2',blank=()=>({v:2,u:{},rev:{},probe:{},mock:{},day:null,sc:{},fs:0,bg:'day',last:null}),blankU=()=>({diag:{},les:{},con:{},exam:null,role:{}});
 let G=blank();try{const o=JSON.parse(localStorage.getItem(KEY));if(o?.v===2)G={...blank(),...o};else{const a=JSON.parse(localStorage.getItem('smatA.u1.v1'));if(a?.v===1){const{rev,fs,bg,v,...u}=a;G.u.u01={...blankU(),...u};G.fs=fs||0;G.bg=bg||'day';G.last='u01';for(const k in rev||{})G.rev['u01/'+k]=rev[k]}}}catch{}
 let B,X=null,uid=null,S=blankU(); // B 책 차례, X 지금 단원의 차례(글은 없음)
 const U=id=>({...blankU(),...(G.u[id]||{})}),UW=id=>G.u[id]=U(id);
@@ -48,14 +48,26 @@ const FACE={'지우':'jiwoo','도윤 선배':'doyun','한 팀장':'han','까치'
 const face=(w,k)=>{const f=k||X?.faces?.[w]||FACE[w]||'m_hi';return `<span class="face ${f.startsWith('m_')?'bird':''}"><img src="a/${f}.webp" alt=""></span>`};
 const bub=(w,t,cls='',k)=>`<div class="row pop">${face(w,k)}<div class="bub ${cls}"><span class="nm">${esc(w)}</span><p>${md(t)}</p></div></div>`;
 const note=n=>n?`<div class="note">${md(n)}</div>`:'';
-const stage=(s,o={})=>s.fig!==undefined?`<div class="stage fig" id="stg">${s.svg||''}</div>`:s.art?`<div class="stage" id="stg"><img src="a/${s.art.split('@')[0]}.webp" alt="" style="object-position:${s.art.split('@')[1]||50}% 35%">${o.where?`<span class="where">${esc(o.where)}</span>`:''}${o.mood??''}</div>`:'';
+const stage=s=>s.fig!==undefined?`<div class="stage fig" id="stg">${s.svg||''}</div>`:'';
+/* 삽화는 말하는 이 옆에 작게만. 이야기(pre)는 질문이나 설명과 한 쪽에 놓는다 */
+const th=a=>`a/t_${({call2:'call'})[a]||a}.webp`,pic=a=>`<span class="pic"><img src="${th(a)}" alt=""></span>`;
+const say1=(v,q,cls='')=>{const in_=`<div class="bub ${cls}">${v.pic?pic(v.pic):''}<span class="nm">${esc(v.who)}</span><p class="${q?'pt':''}">${md(v.t)}</p>${q?`<p>${md(q)}</p>`:''}</div>`;return `<div class="row pop ${q?'both':'pre'}">${face(v.who)}${in_}</div>`};
+/* 이야기의 마지막 사람이 그대로 물으면 한 말풍선에 담는다 */
+const lead=(s,t,cls='',k)=>{const w=s.who||'까치',p=s.pre||[],l=p.at(-1);return p.slice(0,l?.who===w?-1:undefined).map(v=>say1(v)).join('')+(l?.who===w?say1(l,t,cls+' two2'):s.pic?say1({who:w,t,pic:s.pic},'',cls):bub(w,t,cls,k))};
+const keyc=k=>k?`<div class="key">${k.word?`<div class="kw"><b>${esc(k.word[0])}</b><p>${md(k.word[1])}</p></div>`:''}${k.vs?`<div class="kv">${k.vs.map(([h,t])=>`<div><b>${esc(h)}</b><p>${md(t)}</p></div>`).join('')}</div>`:''}${k.rows?`<dl class="kr">${k.rows.map(([h,t])=>`<div><dt>${esc(h)}</dt><dd>${md(t)}</dd></div>`).join('')}</dl>`:''}${k.flow?`<ol class="kf">${k.flow.map(v=>Array.isArray(v)?`<li><b>${esc(v[0])}</b><small>${esc(v[1])}</small></li>`:`<li><b>${esc(v)}</b></li>`).join('')}</ol>`:''}${k.x?`<p class="kx"><b>시험</b>${md(k.x)}</p>`:''}</div>`:'';
+const chips=(cs,f)=>`<div class="weak got">${cs.map(c=>{const v=f(c);return `<span class="${v===1?'y':v===0?'n':'z'}">${v===1?'✓ ':v===0?'↺ ':''}${esc(c)}</span>`}).join('')}</div>`,conV=(c,o=S)=>({g:1,m:0,b:0})[conSt(c,o)];
 const foot=(...b)=>`<div class="foot">${b.filter(Boolean).map(([id,t,go,dis])=>`<button class="btn ${go?'go':''}" id="${id}" ${dis?'disabled':''}>${t}</button>`).join('')}</div>`;
 const color=c=>{document.body.dataset.c=c||'butter'};
 /* 화면에 안 들어가면 차례로 줄인다: 여백 → 글자 16px → 그림 접기 → 마지막에만 안쪽 스크롤 */
-const fit=()=>{const m=$('.scene')||$('.fitme');if(!m)return;m.classList.remove('z1','z2','nostage','scr');const t=$('.talk',m)||m,st=$('.stage',m),wide=innerWidth>=900;
- const need=()=>{const s=st&&getComputedStyle(st).display!=='none'?(wide?0:Math.min(st.classList.contains('fig')?(innerWidth-28)*.5:104,m.clientHeight*.5)+10):0;return t.scrollHeight+s>m.clientHeight+1};
+const fit=()=>{const m=$('.scene')||$('.fitme');if(!m)return;if(m.classList.contains('p1'))unsplit(m);m.classList.remove('z1','z2','z3','zz','nostage','scr');const t=$('.talk',m)||m,st=$('.stage',m),wide=innerWidth>=900;
+ const need=(k=.5)=>{const s=st&&getComputedStyle(st).display!=='none'?(wide?0:Math.min(st.classList.contains('fig')?(innerWidth-28)*k:104,m.clientHeight*Math.max(.5,k))+10):0;return t.scrollHeight+s>m.clientHeight+1};
  if(!m.classList.contains('exam0'))m.classList.toggle('nostage',!st);
- if(need())m.classList.add('z1');if(need())m.classList.add('z2');if(need()&&st&&!st.classList.contains('fig')&&!wide)m.classList.add('nostage');if(need()){t.classList.add('scr')}else t.classList.remove('scr')};
+ if(need())m.classList.add('z1');if(need())m.classList.add('z2');if(need(.62)&&!m.classList.contains('p2')&&$('.pre,.both',t)&&$('#next')&&t.children.length>1){if(m.dataset.t)m.classList.add('p2');else split(m)}if(need()&&st&&!st.classList.contains('fig')&&!wide)m.classList.add('nostage');if(need())m.classList.add('z3');if(need()){t.classList.add('scr')}else{t.classList.remove('scr');if(!m.classList.contains('z1')&&!m.classList.contains('fitme')&&!st&&m.clientHeight-t.scrollHeight>70){m.classList.add('zz');if(need()||m.clientHeight-t.scrollHeight<8)m.classList.remove('zz')}}};
+/* 아주 낮은 화면에서 합친 쪽이 넘치면 이야기를 먼저 보이고, 같은 자리의 단추로 이어 보인다 */
+const split=m=>{const n=$('#next');m.classList.remove('z1','z2');m.classList.add('p1');n.dataset.l=n.textContent;n.dataset.d=n.disabled?1:'';n.disabled=false;n.textContent='이어 보기'};
+const unsplit=m=>{const n=$('#next');m.classList.remove('p1');if(n?.dataset.l){n.textContent=n.dataset.l;n.disabled=!!n.dataset.d;delete n.dataset.l}};
+addEventListener('click',e=>{const m=$('.scene.p1');if(!m||!e.target.closest('#next'))return;e.stopImmediatePropagation();e.preventDefault();unsplit(m);m.classList.add('p2');fit()},true);
+addEventListener('click',e=>{const m=e.target.closest('.scene');if(m&&e.target.closest('.talk'))m.dataset.t=1},true);
 addEventListener('resize',fit);document.fonts?.ready.then(fit);
 let back=()=>home();
 app.addEventListener('click',e=>{if(e.target.closest('[data-back]'))back()});
@@ -65,7 +77,7 @@ const fail=(e,again)=>{console.error(e);app.innerHTML=top_('<h2>'+(e?.say?'잠�
 function ask(s,box,cb,o={}){
  const talk=$('.talk',box),next=$('#next');let first=null;const mark=v=>{if(first===null){first=v}};
  const fin=(r,bad)=>{const a=$('.ans',talk);if(a)a.innerHTML=bub(s.who||'까치',r,bad?'bad':'good',bad?undefined:s.who==='까치'?'m_cheer':undefined)+note(s.n);say(r);next.disabled=false;next.focus({preventScroll:true});fit();cb(first)};
- const q=bub(s.who||'까치',s.q,'q');
+ const q=lead(s,s.q,'q'),qs=bub(s.who||'까치',s.q,'q');
  if(s.k==='pick'||s.k==='ox'||s.k==='diag'){
   let left=(s.k==='ox'?[['O','맞는 말이에요?'],['X','틀린 말이에요?']]:s.o.map(v=>Array.isArray(v)?v:[v])).map((v,i)=>({t:v[0],r:v[1],i}));const right=s.k==='ox'?(s.a?0:1):s.a;
   if(s.k!=='ox')left=shuf(left);if(s.k==='diag')left.push({t:'잘 모르겠어요',i:-1});
@@ -73,7 +85,7 @@ function ask(s,box,cb,o={}){
    $$('.opt',talk).forEach(b=>b.onclick=()=>{const v=left.find(z=>z.i==b.dataset.i),ok=v.i===right;mark(ok);
     const me=`<div class="mine pop">${md(v.t)}</div>`;
     if(ok||s.k==='ox'||s.k==='diag'){const t=ok?(s.r&&s.k!=='pick'?s.r:v.r||s.r):s.r;
-      talk.innerHTML=`<div class="keepq">${q}</div>`+me+`<div class="ans"></div>`;
+      talk.innerHTML=`<div class="keepq">${qs}</div>`+me+`<div class="ans"></div>`;
       fin((ok?(s.k==='pick'?'':'맞아요. '):s.k==='diag'?`정답은 ‘${left.find(z=>z.i===right).t.replace(/\*\*|==/g,'')}’. `:'아니에요. ')+(s.k==='pick'?t:t.replace(/^맞아요\. /,'')),!ok);
     }else{left=left.filter(z=>z!==v);say(v.r);draw(`<p class="ql">${md(s.q)}</p>`+me+bub(s.who||'까치',v.r,'bad'));fit()}
    });fit()};
@@ -123,14 +135,14 @@ async function lesson(id,at){
   if(path[i+1]!==undefined)get(l.steps[path[i+1]].id).catch(()=>{});
   if(!st.done){st.pos=i;save()}
   seen(meta.id);const t=top_('',0,bar(i+1,path.length)),prev=i>0?['prev','이전']:null;
-  if(s.k==='goal'){app.innerHTML=t+`<div class="goal"><div class="stage"><img src="a/${s.art}.webp" alt=""><span class="where">${esc(l.time)} ${esc(l.place)}</span></div><div class="gbox"><h1>${esc(l.title)}</h1><ul>${s.goal.map(g=>`<li>${svg('ok',3)}<span>${esc(g)}</span></li>`).join('')}</ul><div class="meta"><span>예상 ${l.min}분</span><span>묻고 답하기 ${l.n}번</span></div></div></div>`+foot(['next','시작하기',1])}
-  else if(s.k==='rest'){app.innerHTML=t+`<div class="scene"><div class="stage" id="stg"><img src="a/cafe.webp" alt="" style="object-position:12% 60%"></div><div class="talk">${bub('까치',s.t,'','m_read')}</div></div>`+foot(['prev','여기서 멈추기'],['next','이어서 하기',1]);$('#prev').onclick=home;$('#next').onclick=()=>{i++;go()};fit();return}
-  else if(s.k==='say'||s.k==='fig'){app.innerHTML=t+`<div class="scene">${stage(s,{where:i<3&&s.art?l.time+' '+l.place:''})}<div class="talk">${bub(s.who,s.t,'',s.who==='까치'?(s.k==='fig'?'m_point':'m_hi'):undefined)}${note(s.n)}</div></div>`+foot(prev,['next','다음',1])}
-  else if(s.k==='cover'){app.innerHTML=t+`<div class="scene nostage"><div class="talk narrow">${bub('까치','책을 덮은 셈 치고 먼저 떠올려 보세요. 떠올렸으면 눌러서 맞춰 봐요.','q','m_look')}<div class="flip">${s.rows.map((r,j)=>`<button class="fl" data-j="${j}"><b>${esc(r[0])}</b><span class="hid">눌러서 확인</span></button>`).join('')}</div></div></div>`+foot(prev,['next',i===path.length-1&&!retry.length?'마치기':'다음',1,1]);
+  if(s.k==='goal'){app.innerHTML=t+`<div class="scene nostage"><div class="talk narrow"><div class="row gh"><span class="pic big"><img src="${th(s.art)}" alt=""></span><div><small>${esc(l.time)} ${esc(l.place)}</small><h1>${esc(l.title)}</h1></div></div><div class="gbox"><b class="gt">이 과를 마치면</b><ul>${s.goal.map(g=>`<li>${svg('ok',3)}<span>${esc(g)}</span></li>`).join('')}</ul></div><div class="gbox"><b class="gt">만날 개념 ${l.concepts.length}가지</b>${chips(l.concepts,c=>conV(c))}<div class="meta"><span>예상 ${l.min}분</span><span>묻고 답하기 ${l.n}번</span>${s.ex?`<span>실전 문제 ${s.ex}개로 이어짐</span>`:''}</div></div></div></div>`+foot(['next','시작하기',1])}
+  else if(s.k==='rest'){app.innerHTML=t+`<div class="scene nostage"><div class="talk">${(s.pre||[]).map(v=>say1(v)).join('')}${bub('까치',s.t,'','m_read')}<div class="gbox"><b class="gt">여기까지 만난 개념</b>${chips(s.sum||[],c=>conV(c))}<p class="gp">눈을 쉬면서, 하나만 골라 내 말로 떠올려 보세요.</p></div></div></div>`+foot(['prev','여기서 멈추기'],['next','이어서 하기',1]);$('#prev').onclick=home;$('#next').onclick=()=>{i++;go()};fit();return}
+  else if(s.k==='say'||s.k==='fig'){app.innerHTML=t+`<div class="scene">${stage(s)}<div class="talk">${lead(s,s.t,'',s.who==='까치'?(s.k==='fig'?'m_point':'m_hi'):undefined)}${keyc(s.key)}${note(s.n)}</div></div>`+foot(prev,['next','다음',1])}
+  else if(s.k==='cover'){app.innerHTML=t+`<div class="scene nostage"><div class="talk narrow">${s.pre?s.pre.map(v=>say1(v)).join('')+'<p class="ql">책을 덮은 셈 치고, 떠올린 다음 눌러 보세요.</p>':bub('까치','책을 덮은 셈 치고 먼저 떠올려 보세요. 떠올렸으면 눌러서 맞춰 봐요.','q','m_look')}<div class="flip">${s.rows.map((r,j)=>`<button class="fl" data-j="${j}"><b>${esc(r[0])}</b><span class="hid">눌러서 확인</span></button>`).join('')}</div></div></div>`+foot(prev,['next',i===path.length-1&&!retry.length?'마치기':'다음',1,1]);
    let o=0;$$('.fl').forEach(b=>b.onclick=()=>{const h=$('.hid',b);if(!h)return;h.className='';h.textContent=s.rows[b.dataset.j][1];say(s.rows[b.dataset.j][1]);if(++o===s.rows.length)$('#next').disabled=false;fit()})}
   else{app.innerHTML=t+`<div class="scene">${stage(s)}<div class="talk"></div></div>`+foot(prev,['next','다음',1,1]);
    ask(s,$('.scene'),ok=>{log(meta.id,s.c,ok);if(!ok&&!retry.includes(n)){retry.push(n);
-     if(m==='q'){let r=n-1;while(r>=0&&!['say','fig'].includes(l.steps[r].k))r--;if(r>=0&&!path.includes(r)){path.splice(i+1,0,r);$('#next').textContent='설명 보기'}}}})}
+     if(m==='q'&&!s.pre){let r=n-1;while(r>=0&&!l.steps[r].j&&!['say','fig'].includes(l.steps[r].k))r--;if(r>=0&&['say','fig'].includes(l.steps[r].k)&&!path.includes(r)){path.splice(i+1,0,r);$('#next').textContent='설명 보기'}}}})}
   if($('#prev'))$('#prev').onclick=()=>{i--;go()};$('#next').onclick=()=>{i++;go()};fit();
  };
  // 과가 끝날 때, 처음에 틀린 것을 한 번 더 묻는다
@@ -138,34 +150,35 @@ async function lesson(id,at){
   if(s.k==='write')return retry.length?again():end();
   app.innerHTML=top_('<h2>아까 헷갈린 것, 한 번 더</h2>',0,`<span class="cnt">남은 문제 ${retry.length+1}</span>`)+`<div class="scene">${stage(s)}<div class="talk"></div></div>`+foot(['next','다음',1,1]);
   ask(s,$('.scene'),ok=>log(meta.id,s.c,ok));$('#next').onclick=()=>retry.length?again():end();fit()};
- const end=()=>{st.done=1;st.pos=0;save();const w=l.concepts.filter(c=>'bm'.includes(conSt(c))),nx=order().find(x=>!done(x.id));
-  app.innerHTML=top_(`<h2>${esc(l.title)}</h2>`)+`<div class="scene"><div class="stage" id="stg" style="background:var(--card)"><img src="a/m_cheer.webp" alt="" style="object-fit:contain;padding:14px"></div><div class="talk">${bub('까치',w.length?`수고했어요! 거의 다 왔어요. 아직 말랑한 개념이 ${w.length}개 있어서, 내일 다시 물어볼게요.`:'수고했어요! 이 과의 개념을 모두 튼튼하게 답했어요. 사흘 뒤에 잊지 않았는지 다시 물어볼게요.','good','m_cheer')}<div class="weak">${w.map(c=>`<span>${esc(c)}</span>`).join('')}</div></div></div>`+foot(['prev','홈으로'],['next',nx?`다음: ${esc(nx.title)}`:'실전 문제로',1]);
+ const end=()=>{const first=!st.done&&!S.st;st.done=1;st.pos=0;if(X.lessons.every(l=>done(l.id))&&first){S.st=day();save();return stampView(uid)}save();const w=l.concepts.filter(c=>'bm'.includes(conSt(c))),nx=order().find(x=>!done(x.id));
+  app.innerHTML=top_(`<h2>${esc(l.title)}</h2>`)+`<div class="scene nostage"><div class="talk">${bub('까치',w.length?`수고했어요! 거의 다 왔어요. 아직 말랑한 개념이 ${w.length}개 있어서, 내일 다시 물어볼게요.`:'수고했어요! 이 과의 개념을 모두 튼튼하게 답했어요. 사흘 뒤에 잊지 않았는지 다시 물어볼게요.','good','m_cheer')}<div class="gbox"><b class="gt">이 과의 개념</b>${chips(l.concepts,c=>conV(c))}<p class="gp">✓ 튼튼해요  ↺ 내일 다시 물어볼게요</p></div></div></div>`+foot(['prev','홈으로'],['next',nx?`다음: ${esc(nx.title)}`:'실전 문제로',1]);
   $('#prev').onclick=home;$('#next').onclick=()=>nx?lesson(nx.id):examIntro();fit()};
  go();
 }
 
 /* ───── 묶음 문제: 진단, 복습, 약한 개념 ───── */
-async function quiz(ids,{title,head,each,end,c}){color(c||'sky');back=home;let i=0,ok=0;const res={};
- const go=async()=>{if(i>=ids.length)return end(ok,res);let s;const id=ids[i];try{s=await get(id)}catch(e){return fail(e,go)}if(ids[i+1])get(ids[i+1]).catch(()=>{});
+async function quiz(ids,{title,head,each,end,c,at=0,had=0}){color(c||'sky');back=home;let i=at,ok=had;const res={},cs=[];
+ const go=async()=>{if(i>=ids.length)return end(ok,cs);let s;const id=ids[i];try{s=await get(id)}catch(e){return fail(e,go)}if(ids[i+1])get(ids[i+1]).catch(()=>{});
   seen(id);if(s.ty)s={...s,k:'diag',who:'까치',o:s.o};
   app.innerHTML=top_('',0,bar(i+1,ids.length))+`<div class="scene">${s.pass?'':stage(s)}<div class="talk"></div></div>`+foot(['next',i===ids.length-1?'결과 보기':'다음',1,1]);
   if(s.pass){s={...s,q:s.q}}
-  ask(s,$('.scene'),v=>{v=!!v;res[id]=v;if(v)ok++;each?.(id,s,v)});
+  ask(s,$('.scene'),v=>{v=!!v;res[id]=v;cs.push([s.c,v]);if(v)ok++;each?.(id,s,v)});
   if(s.pass){$('.talk').insertAdjacentHTML('afterbegin',`<div class="pass">${md(s.pass)}</div>`)}
   $('#next').onclick=()=>{i++;go()};fit()};
  if(head){app.innerHTML=top_(`<h2>${esc(title)}</h2>`)+head+foot(['next','시작하기',1]);$('#next').onclick=go;fit()}else go()}
 const diag=()=>quiz(X.diag.map(d=>d.id),{title:'시작 전 진단',c:'sky',
- head:`<div class="scene"><div class="stage"><img src="a/class.webp" alt=""></div><div class="talk">${bub('까치',`${X.diag.length}문제로 이미 아는 것을 찾아요. 아는 과는 **확인만** 하고, 모르는 과는 처음부터 이야기로 배워요. 모르면 ‘잘 모르겠어요’를 눌러도 좋아요.`,'','m_look')}</div></div>`,
+ head:`<div class="scene nostage"><div class="talk">${bub('까치',`과마다 한 문제씩, 모두 ${X.diag.length}문제로 이미 아는 것을 찾아요.`,'','m_look')}${keyc({rows:[['맞히면','그 과는 확인 문제로 빠르게 지나가요'],['틀리면','그 과는 처음부터 이야기로 배워요'],['모르겠으면','‘잘 모르겠어요’를 눌러요. 찍는 것보다 정확해요']]})}</div></div>`,
  each:(id,s,v)=>{S.diag[s.L]=v;(S.con[s.c]??=[]).push(v?1:0);save()},end:plan});
 function plan(){color('sky');back=home;const o=order(),w=o.filter(l=>S.diag[l.id]!==true).length;
  app.innerHTML=top_('<h2>나에게 맞춘 차례</h2>')+`<div class="scene nostage fitme plan"><div class="talk">${bub('까치',w?`처음부터 배울 과가 ${w}개, 확인만 할 과가 ${o.length-w}개예요. 모르는 과부터 차례를 짰어요.`:'모두 맞혔어요! 확인 문제로 빠르게 지나가요. 틀리면 그 자리에서 설명을 보여 드릴게요.','good','m_point')}<div class="list">${o.map((l,i)=>`<button class="li" data-l="${l.id}"><h3>${i+1}. ${esc(l.title)}</h3><span class="st">${S.diag[l.id]===true?'확인만':'처음부터'}</span></button>`).join('')}</div></div></div>`+foot(['next','첫 과 시작하기',1]);
  $$('[data-l]').forEach(b=>b.onclick=()=>lesson(b.dataset.l));$('#next').onclick=()=>lesson((o.find(l=>!done(l.id))||o[0]).id);fit()}
 const mix=a=>{const g={};shuf(a).forEach(k=>(g[k.replace(/-?\d+$/,'')]??=[]).push(k));const o=[];while(Object.values(g).some(v=>v.length))for(const k in g)if(g[k].length)o.push(g[k].pop());return o};
-const ends=(t,ok,n,again)=>{app.innerHTML=top_(`<h2>${esc(t)}</h2>`)+`<div class="scene"><div class="stage" style="background:var(--card)"><img src="a/${ok/n>=.7?'m_cheer':'m_read'}.webp" alt="" style="object-fit:contain;padding:14px"></div><div class="talk">${bub('까치',`${n}문제 가운데 **${ok}문제**를 한 번에 맞혔어요. ${ok<n?'틀린 것은 내일 다시 물어볼게요.':'다음에는 더 뒤에 물어볼게요.'}`,'good','m_hi')}</div></div>`+foot(['next','홈으로',1]);$('#next').onclick=home;fit()};
+const got=cs=>{const m=new Map();cs.forEach(([c,v])=>m.set(c,m.get(c)===false?false:v));return chips([...m.keys()],c=>m.get(c)?1:0)};
+const ends=(t,ok,n,cs)=>{app.innerHTML=top_(`<h2>${esc(t)}</h2>`)+`<div class="scene nostage"><div class="talk">${bub('까치',`${n}문제 가운데 **${ok}문제**를 한 번에 맞혔어요. ${ok<n?'틀린 것은 내일 다시 물어볼게요.':'다음에는 더 뒤에 물어볼게요.'}`,'good',ok/n>=.7?'m_cheer':'m_read')}<div class="gbox"><b class="gt">오늘 다시 만난 개념</b>${got(cs)}</div></div></div>`+foot(['next','홈으로',1]);$('#next').onclick=home;fit()};
 function review(){color('mint');back=home;const d=mix(due()).slice(0,10);
- if(d.length)return quiz(d,{title:'오늘의 복습',c:'mint',head:`<div class="scene"><div class="stage"><img src="a/library.webp" alt=""></div><div class="talk">${bub('까치',`오늘 다시 물어볼 문제가 ${d.length}개예요. 여러 단원을 섞었어요. 잊을 만할 때 떠올리는 것이 가장 오래 남아요.`,'','m_write')}</div></div>`,each:(id,s,v)=>log(id,s.c,v,1,s.u),end:(ok)=>ends('오늘의 복습',ok,d.length)});
+ if(d.length)return quiz(d,{title:'오늘의 복습',c:'mint',head:`<div class="scene nostage"><div class="talk">${bub('까치',`오늘 다시 물어볼 문제가 ${d.length}개예요. 여러 단원을 섞었어요. 잊을 만할 때 떠올리는 것이 가장 오래 남아요.`,'','m_write')}${keyc({rows:[['맞히면','사흘, 이레, 열나흘, 서른 날로 간격이 늘어요'],['틀리면','내일 다시 만나요']]})}<div class="gbox"><b class="gt">오늘 나올 단원</b>${chips([...new Set(d.map(k=>k.split('/')[0]))].map(u=>u[0]==='u'?B.units.find(v=>v.id===u).short:'모의고사'),()=>2)}</div></div></div>`,each:(id,s,v)=>log(id,s.c,v,1,s.u),end:(ok,cs)=>ends('오늘의 복습',ok,d.length,cs)});
  const n=Object.values(G.rev).map(v=>v.d).sort()[0];
- app.innerHTML=top_('<h2>오늘의 복습</h2>')+`<div class="scene"><div class="stage"><img src="a/library.webp" alt=""></div><div class="talk">${bub('까치',n?`오늘은 다시 물을 것이 없어요. 다음 복습은 **${+n.slice(5,7)}월 ${+n.slice(8)}일**이에요. ${X?'그동안 한 장 정리를 가볍게 넘겨 볼까요?':'그날 다시 만나요.'}`:'한 과를 마치면 여기에서 다시 물어볼게요. 틀린 것은 다음 날, 맞힌 것은 사흘 뒤, 그다음은 이레, 열나흘 뒤예요.','','m_write')}</div></div>`+foot(['prev','홈으로'],...(X?[['next','한 장 정리',1]]:[]));$('#prev').onclick=home;if(X)$('#next').onclick=()=>sheet(0);fit()}
+ app.innerHTML=top_('<h2>오늘의 복습</h2>')+`<div class="scene nostage"><div class="talk">${bub('까치',n?`오늘은 다시 물을 것이 없어요. 다음 복습은 **${+n.slice(5,7)}월 ${+n.slice(8)}일**이에요. ${X?'그동안 한 장 정리를 가볍게 넘겨 볼까요?':'그날 다시 만나요.'}`:'한 과를 마치면 여기에서 다시 물어볼게요. 틀린 것은 다음 날, 맞힌 것은 사흘 뒤, 그다음은 이레, 열나흘 뒤예요.','','m_write')}${keyc({flow:[['1일','틀린 것'],['3일','맞힌 것'],['7일',''],['14일',''],['30일','']]})}</div></div>`+foot(['prev','홈으로'],...(X?[['next','한 장 정리',1]]:[]));$('#prev').onclick=home;if(X)$('#next').onclick=()=>sheet(0);fit()}
 async function sheet(i){color('lilac');back=home;let s;try{s=await get(uid+'/S'+(i+1))}catch(e){return fail(e,()=>sheet(i))}seen(uid+'/S'+(i+1));
  app.innerHTML=top_(`<h2>한 장 정리: ${esc(s.t)}</h2>`,0,`<span class="cnt" style="margin-left:auto">${i+1} / ${X.sheets}</span>`)+`<div class="scene nostage"><div class="talk narrow"><div class="flip">${s.rows.map((r,j)=>`<button class="fl" data-j="${j}"><b>${esc(r[0])}</b><span class="hid">먼저 떠올리고, 눌러서 확인</span></button>`).join('')}</div></div></div>`+foot(['prev','이전'],['next',i+1<X.sheets?'다음':'마치기',1]);
  $$('.fl').forEach(b=>b.onclick=()=>{const h=$('.hid',b);if(h){h.className='';h.textContent=s.rows[b.dataset.j][1];fit()}});$('#prev').onclick=()=>i?sheet(i-1):home();$('#next').onclick=()=>i+1<X.sheets?sheet(i+1):home();fit()}
@@ -174,9 +187,9 @@ async function sheet(i){color('lilac');back=home;let s;try{s=await get(uid+'/S'+
 function roles(){color('peach');back=home;app.innerHTML=top_('<h2>역할 연습</h2>')+`<div class="scene nostage fitme"><div class="talk" style="width:100%">${bub('까치','상대가 말을 걸면 내 대답을 골라요. 대답에 따라 상대의 마음이 달라져요. 아쉬운 대답에는 되물을게요.','','m_listen')}<div class="list roles">${X.roles.map(r=>`<button class="li" data-r="${r.id}"><img src="a/${r.art.split('@')[0]}.webp" alt=""><div><h3>${esc(r.title)}</h3><small>${esc(r.sub)}</small><br><span class="st">${S.role[r.id]!==undefined?`가장 좋은 기록 ${S.role[r.id]}점`:'아직 해 보지 않았어요'}</span></div></button>`).join('')}</div></div></div>`+foot(['next','홈으로',1]);
  $('.scene').style.gridTemplateColumns='minmax(0,1fr)';$$('[data-r]').forEach(b=>b.onclick=()=>role(b.dataset.r));$('#next').onclick=home;fit()}
 async function role(id){color('peach');back=roles;const meta=X.roles.find(r=>r.id===id);let mood=50,pts=0,i=0;
- const M=()=>`<span class="mood">${mood<35?'굳음':mood<65?'보통':'풀림'}<b><i style="width:${mood}%"></i></b></span>`,frame=(h,f)=>{app.innerHTML=top_(`<h2>${esc(meta.title)}</h2>`,0,`<span class="cnt" style="margin-left:auto">${Math.min(i+1,meta.n)} / ${meta.n}</span>`)+`<div class="scene">${stage(meta,{mood:M()})}<div class="talk">${h}</div></div>`+f};
+ const M=()=>`<span class="mood">${mood<35?'굳음':mood<65?'보통':'풀림'}<b><i style="width:${mood}%"></i></b></span>`,frame=(h,f)=>{app.innerHTML=top_(`<h2>${esc(meta.title)}</h2>`,0,`<span class="cnt" style="margin-left:auto">${Math.min(i+1,meta.n)} / ${meta.n}</span>`)+`<div class="scene nostage"><div class="talk"><div class="md">${esc(R.partner)}의 마음 ${M()}</div>${h}</div></div>`+f};
  let R;try{R=await get(uid+'/'+id)}catch(e){return fail(e,()=>role(id))}seen(uid+'/'+id);
- frame(bub('까치',R.intro,'','m_listen'),foot(['next','시작하기',1]));$('#next').onclick=()=>turn();fit();
+ frame(say1({who:'까치',t:R.intro,pic:meta.art.split('@')[0]})+`<div class="gbox"><b class="gt">이렇게 해요</b><ul><li>${svg('ok',3)}<span>내 대답을 고르면 ${esc(R.partner)}의 마음이 달라져요.</span></li><li>${svg('ok',3)}<span>아쉬운 대답에는 되물어요. 다시 고르면 돼요.</span></li><li>${svg('ok',3)}<span>${R.turns.length}번 주고받으면 끝나요.</span></li></ul></div>`,foot(['next','시작하기',1]));$('#next').onclick=()=>turn();fit();
  const turn=()=>{const t=R.turns[i];let left=shuf(t.o),first=true;const P=(x,c='')=>bub(R.partner,x,c,meta.face);
   const draw=h=>{frame(h+`<div class="opts">${left.map((o,j)=>`<button class="opt" data-j="${j}">${md(o[0])}</button>`).join('')}</div>`,foot(['next','다음',1,1]));
    $$('.opt').forEach(b=>b.onclick=()=>{const o=left[b.dataset.j],me=`<div class="mine pop">${md(o[0])}</div>`;if(first){pts+=o[2]===2?10:o[2]===1?5:0;first=false}mood=Math.max(8,Math.min(96,mood+[-16,3,17][o[2]]));say(o[1]+' '+o[3]);
@@ -187,7 +200,7 @@ async function role(id){color('peach');back=roles;const meta=X.roles.find(r=>r.i
 }
 
 /* ───── 실전 문제(단원)와 모의고사(50문제, 70분) ───── */
-function examIntro(){color('sky');back=home;const e=S.exam;app.innerHTML=top_('<h2>실전 문제</h2>')+`<div class="scene"><div class="stage"><img src="a/exam.webp" alt=""></div><div class="talk">${bub('까치',`시험과 같은 다섯 유형 ${X.exam.length}문제예요. 답과 까닭은 **다 푼 뒤에** 보여 드려요. 실제 시험은 50문제에 70분이라 한 문제에 80초쯤 쓸 수 있어요.`,'','m_write')}${e?`<div class="note">지난 기록 ${e.ok} / ${e.n}, 가장 좋은 기록 ${e.best} / ${e.n}</div>`:''}</div></div>`+foot(['prev','홈으로'],['next','시작하기',1]);$('#prev').onclick=home;$('#next').onclick=()=>exam();fit()}
+function examIntro(){color('sky');back=home;const e=S.exam;app.innerHTML=top_('<h2>실전 문제</h2>')+`<div class="scene nostage"><div class="talk">${bub('까치',`시험과 같은 다섯 유형 ${X.exam.length}문제예요. 답과 까닭은 **다 푼 뒤에** 보여 드려요.`,'','m_write')}${keyc({rows:[['일반형','‘옳지 않은’에 먼저 밑줄 긋기'],['O/X형','항상, 절대가 보이면 의심하기'],['연결형','확실한 짝 하나로 보기를 지워 가기'],['사례형','누가 무엇을 했는지부터 찾기'],['통합형','지문은 한 번, 물음은 둘']],x:'50문제에 70분이라 한 문제에 80초쯤 쓸 수 있어요.'})}${e?`<div class="note">지난 기록 ${e.ok} / ${e.n}, 가장 좋은 기록 ${e.best} / ${e.n}</div>`:''}</div></div>`+foot(['prev','홈으로'],['next','시작하기',1]);$('#prev').onclick=home;$('#next').onclick=()=>exam();fit()}
 function mocks(){color('sky');back=home;app.innerHTML=top_('<h2>모의고사</h2>')+`<div class="scene nostage fitme" style="grid-template-columns:minmax(0,820px);justify-content:center"><div class="talk narrow">${bub('까치','실제 시험처럼 50문제를 70분 안에 풀어요. 중간에 나가도 이어서 풀 수 있고, 채점하면 약한 단원부터 다시 차례를 짜 드려요.','','m_write')}<div class="list" style="grid-template-columns:1fr">${B.mocks.map(m=>{const e=G.mock[m.id];return `<button class="li" data-m="${m.id}"><h3>${esc(m.title)}</h3><span class="st">${e?.run?'이어서 풀기':e?.best!==undefined?`가장 좋은 기록 ${e.best}점`:'아직'}</span><small>${esc(m.sub)}</small></button>`}).join('')}</div></div></div>`+foot(['next','홈으로',1]);
  $$('[data-m]').forEach(b=>b.onclick=()=>mock(b.dataset.m));$('#next').onclick=home;fit()}
 async function mock(id,at){let M;try{M=await get(id+'/index')}catch(e){return fail(e,()=>mock(id))}exam({id,list:M.exam,min:M.min},at)}
@@ -215,9 +228,9 @@ function exam(cfg,at){color('sky');const mk=cfg?.id,list=cfg?.list||X.exam,ids=l
 
 /* ───── 내 지도 ───── */
 function map(){color('mint');back=home;const wk=X.lessons.flatMap(l=>l.concepts).filter(c=>conSt(c)==='b'||conSt(c)==='m');
- app.innerHTML=top_('<h2>내 지도</h2>',0,`<button class="ib" id="set" style="margin-left:auto" aria-label="화면 설정">${svg('gear')}</button>`)+`<div class="scene nostage fitme" style="grid-template-columns:minmax(0,1fr)"><div class="talk" style="width:100%">${bub('까치',wk.length?`지금 가장 먼저 볼 개념은 **${wk[0]}**이에요. 약한 개념만 모아 다시 물어볼게요.`:'꽉 찬 칸은 튼튼, 반만 찬 칸은 조금 더, 빗금은 약한 개념이에요. 문제를 풀수록 지도가 채워져요.','','m_look')}<div class="list">${X.lessons.map(l=>`<button class="li" data-l="${l.id}"><h3>${esc(l.title)}</h3><span class="st">${done(l.id)?'마침':S.les[l.id]?.pos?'하는 중':'아직'}</span><span class="seg" style="grid-column:1/3" role="img" aria-label="${l.concepts.map(c=>c+' '+ST[conSt(c)]).join(', ')}">${l.concepts.map(c=>`<i class="${conSt(c)}"></i>`).join('')}</span></button>`).join('')}</div></div></div>`+foot(['prev','홈으로'],['next',wk.length?'약한 개념만 다시 묻기':'한 장 정리',1]);
+ app.innerHTML=top_('<h2>내 지도</h2>',0,`<button class="ib" id="set" style="margin-left:auto" aria-label="화면 설정">${svg('gear')}</button>`)+`<div class="scene nostage fitme" style="grid-template-columns:minmax(0,1fr)"><div class="talk" style="width:100%">${bub('까치',wk.length?`지금 가장 먼저 볼 개념은 **${wk[0]}**이에요. 약한 개념만 모아 다시 물어볼게요.`:'꽉 찬 칸은 튼튼, 반만 찬 칸은 조금 더, 빗금은 약한 개념이에요. 문제를 풀수록 지도가 채워져요.','','m_look')}<div class="list">${X.lessons.map(l=>`<button class="li lv" style="--p:${Math.round(l.concepts.reduce((a,c)=>a+({g:1,m:.5}[conSt(c)]||0),0)/l.concepts.length*100)}%" data-l="${l.id}"><h3>${esc(l.title)}</h3><span class="st">${done(l.id)?'✓ 마침':S.les[l.id]?.pos?'하는 중':'아직'}</span><span class="seg" style="grid-column:1/3" role="img" aria-label="${l.concepts.map(c=>c+' '+ST[conSt(c)]).join(', ')}">${l.concepts.map(c=>`<i class="${conSt(c)}"></i>`).join('')}</span></button>`).join('')}</div></div></div>`+foot(['prev','홈으로'],['next',wk.length?'약한 개념만 다시 묻기':'한 장 정리',1]);
  $('#set').onclick=settings;$('#prev').onclick=home;$$('[data-l]').forEach(b=>b.onclick=()=>lesson(b.dataset.l));
- $('#next').onclick=()=>{if(!wk.length)return sheet(0);const ids=mix(items(X).filter(q=>wk.includes(q.c)).map(q=>q.id)).slice(0,10);quiz(ids,{title:'약한 개념만',c:'peach',each:(id,s,v)=>log(id,s.c,v,1,s.u),end:ok=>ends('약한 개념만',ok,ids.length)})};fit()}
+ $('#next').onclick=()=>{if(!wk.length)return sheet(0);const ids=mix(items(X).filter(q=>wk.includes(q.c)).map(q=>q.id)).slice(0,10);quiz(ids,{title:'약한 개념만',c:'peach',each:(id,s,v)=>log(id,s.c,v,1,s.u),end:(ok,cs)=>ends('약한 개념만',ok,ids.length,cs)})};fit()}
 function settings(){color('lilac');back=X?map:home;const seg=(k,o)=>`<div class="two">${o.map(([v,t])=>`<button class="opt ${String(G[k])===String(v)?'sel':''}" data-k="${k}" data-v="${v}" style="text-align:center" aria-pressed="${String(G[k])===String(v)}">${t}</button>`).join('')}</div>`;
  app.innerHTML=top_('<h2>화면 설정</h2>')+`<div class="scene nostage"><div class="talk narrow set"><h3>글자 크기</h3>${seg('fs',[[0,'보통'],[1,'크게'],[2,'더 크게']])}<h3>바탕</h3>${seg('bg',[['day','밝게'],['night','어둡게']])}<h3>처음부터 다시</h3><button class="opt" id="rs">기록 지우고 새로 시작하기</button></div></div>`+foot(['next','돌아가기',1]);
  $$('[data-k]').forEach(b=>b.onclick=()=>{G[b.dataset.k]=b.dataset.k==='fs'?+b.dataset.v:b.dataset.v;save();theme();settings()});let n=0;$('#rs').onclick=e=>{if(!n++){e.target.textContent='한 번 더 누르면 이 기기의 기록이 모두 지워져요';return}G={...blank(),fs:G.fs,bg:G.bg};if(uid)S=UW(uid);save();home()};$('#next').onclick=()=>back();fit()}
@@ -235,6 +248,48 @@ function unitHome(){color('butter');back=book;const o=order(),nx=o.find(l=>!done
  if(innerWidth>=900)$('.home').append($('.tabs'));
  $('#go').onclick=f;$$('[data-l]').forEach(b=>b.onclick=()=>lesson(b.dataset.l));$$('[data-t]').forEach(b=>b.onclick=()=>({talk:roles,exam:examIntro,again:review,map})[b.dataset.t]())}
 
+/* ───── 오늘의 5분: 복습할 것과 약한 개념에서 다섯 문제. 쉬어도 아무것도 잃지 않는다 ───── */
+const T0=()=>G.day?.d===day()?G.day:null;
+const weakList=()=>B.units.map(u=>{const o=U(u.id),n={g:0,m:0,b:0};Object.keys(o.con).forEach(c=>{const k=conSt(c,o);if(n[k]!==undefined)n[k]++});return{u,n,o}});
+const pick5=async()=>{const out=[],add=a=>a.forEach(k=>{if(out.length<5&&!out.includes(k))out.push(k)}),d=due().sort((a,b)=>G.rev[a].d<G.rev[b].d?-1:1),st=weakList(),old=T0()?.ids||[],fresh=a=>a.filter(k=>!old.includes(k));
+ add(mix(d.slice(0,8)).slice(0,3));
+ for(const v of st.filter(v=>v.n.b+v.n.m).sort((a,b)=>b.n.b-a.n.b||b.n.m-a.n.m).slice(0,3)){const x=await get(v.u.id+'/index');add(fresh(mix(items(x).filter(q=>'bm'.includes(conSt(q.c,v.o))).map(q=>q.id))).slice(0,2))}
+ add(d);const un=uOrder().filter(u=>G.probe[u.id]===undefined&&!uDone(u.id)),one=B.subj.map((_,k)=>un.find(u=>u.s===k)).filter(Boolean);add([...one,...un].map(u=>u.id+'/P'));
+ for(const v of shuf(st.filter(v=>v.n.g)).slice(0,3)){if(out.length>4)break;const x=await get(v.u.id+'/index');add(fresh(mix(items(x).filter(q=>v.o.con[q.c]).map(q=>q.id))))}
+ if(out.length<5){const x=await get(uOrder()[0].id+'/index');add(shuf(x.exam.map(q=>q.id)))}return out};
+async function today(more){color('butter');back=home;let t=T0();if(t?.done&&!more)return todayEnd();
+ if(!t||more){let ids;try{ids=await pick5()}catch(e){return fail(e,()=>today(more))}t=G.day={d:day(),ids,r:{},c:{}};save()}
+ const n=Object.keys(t.r).length,rv=t.ids.filter(k=>G.rev[k]&&!t.r[k]).length;if(n>=t.ids.length){t.done=1;save();return todayEnd()}
+ quiz(t.ids,{title:'오늘의 5분',at:n,had:Object.values(t.r).filter(Boolean).length,c:'butter',head:n?'':`<div class="scene nostage"><div class="talk">${bub('까치',rv?'오늘은 다섯 문제만 함께해요. 다시 만날 때가 된 것과 아직 말랑한 개념에서 골랐어요. 쉬고 싶은 날은 그냥 지나가도 좋아요.':'오늘은 다섯 문제만 함께해요. 과목마다 하나씩 골랐어요. 모르면 ‘잘 모르겠어요’를 눌러도 좋고, 쉬고 싶은 날은 그냥 지나가도 좋아요.','','m_hi')}<div class="gbox"><b class="gt">오늘 고른 다섯 문제</b><ol class="pk">${t.ids.map(k=>{const u=B.units.find(v=>v.id===k.split('/')[0]);return `<li><b>${u?u.n+'단원':'모의고사'}</b><span>${u?esc(u.short):''}</span><small>${G.rev[k]?.d<=day()?'복습':k.endsWith('/P')?'처음':'약한 개념'}</small></li>`}).join('')}</ol></div></div></div>`,
+  each:(id,s,v)=>{const u=id.split('/')[0];if(id.endsWith('/P')){G.probe[u]=v;const o=UW(u);(o.con[s.c]??=[]).push(v?1:0)}else log(id,s.c,v,1,s.u);t.r[id]=v;t.c[id]=s.c;save()},end:()=>{t.done=1;save();todayEnd()}})}
+function todayEnd(){color('butter');back=home;const t=T0(),ks=t.ids.filter(k=>t.r[k]!==undefined),ok=ks.filter(k=>t.r[k]).length,d=due().length;
+ app.innerHTML=top_('<h2>오늘의 5분</h2>')+`<div class="scene nostage"><div class="talk">${bub('까치',`오늘 몫을 마쳤어요. ${ks.length}문제 가운데 **${ok}문제**를 한 번에 맞혔어요. ${ok<ks.length?'다시 볼 개념은 내일 또 물어볼게요.':'모두 단단해지고 있어요.'}${d?' 남은 복습은 다음에 해도 괜찮아요.':''}`,'good','m_cheer')}<div class="gbox"><b class="gt">오늘 만난 개념</b>${got(ks.map(k=>[t.c[k],t.r[k]]))}<p class="gp">✓ 한 번에 맞힘  ↺ 다시 물어볼 것</p></div></div></div>`+foot(['prev','다섯 문제 더'],['next','홈으로',1]);
+ $('#prev').onclick=()=>today(1);$('#next').onclick=home;fit()}
+
+/* ───── 한 장면 도전: 손님 장면 하나에 답하면 바로 반응한다 ───── */
+let SI=null;const sceneList=async()=>SI??=(await get('s1/index')).list;
+/* 아직 안 본 장면부터. 배우는 단원과 약한 개념의 장면을 먼저, 같은 단원이 이어지지 않게 */
+const nextScene=()=>{if(!SI)return null;const g=G.sc,lu=SI.find(v=>v.id===g.last)?.u,w=v=>{const o=U(v.u),k=conSt(v.c,o),e=g[v.id];return (e?-100*e.n+(e.ok?0:20):0)+('bm'.includes(k)?6:0)+(v.u===G.last?4:0)+(weakU(v.u)?3:0)+(Object.keys(o.con).length?1:0)+(SI.some(z=>z!==v&&z.u===v.u&&!g[z.id])?1.5:0)-(v.u===lu?20:0)-(v.id===g.last?200:0)};return SI.reduce((a,v)=>w(v)>w(a)?v:a)};
+async function scene(id){color('peach');back=home;let s;try{await sceneList();id??=nextScene().id;s=await get(id)}catch(e){return fail(e,()=>scene(id))}seen(id);
+ let left=shuf(s.o),first=true;const u=B.units.find(v=>v.id===s.u),P=(t,c)=>bub(s.who,t,c,s.face);
+ const frame=(h,f)=>{app.innerHTML=top_('<h2>한 장면 도전</h2>')+`<div class="scene nostage"><div class="talk">${h}</div></div>`+f;fit()};
+ const draw=h=>{frame(h+`<div class="opts">${left.map((o,j)=>`<button class="opt" data-j="${j}">${md(o[0])}</button>`).join('')}</div>`,foot(['next','한 장면 더',1,1]));
+  $$('.opt').forEach(b=>b.onclick=()=>{const o=left[b.dataset.j],ok=o[2]===2,me=`<div class="mine pop">${md(o[0])}</div>`;
+   if(first){first=false;const e=G.sc[id]??={n:0};e.n++;e.ok=ok?1:0;G.sc.last=id;const q=s.u===uid?S:UW(s.u);(q.con[s.c]??=[]).push(ok?1:0);q.con[s.c]=q.con[s.c].slice(-4);save()}say(o[1]+' '+o[3]);
+   if(!ok){left=left.filter(z=>z!==o);return draw(`<p class="ql">${esc(s.q)}</p>`+me+P(o[1],'bad')+bub('까치',o[3],'','m_look'))}
+   frame(me+P(o[1],'good')+bub('까치',o[3],'','m_cheer')+`<button class="go2" id="see">${u.n}단원에서 더 배우기: ${esc(s.c)}${svg('back',2.8)}</button>`,foot(['prev','홈으로'],['next','한 장면 더',1]));
+   $('#prev').onclick=home;$('#next').onclick=()=>scene();$('#see').onclick=()=>enter(s.u).then(()=>X&&lesson(s.L));$('#next').focus({preventScroll:true})})};
+ draw(`<div class="row sitr">${pic(s.art.split('@')[0])}<div><b class="gt">${esc(s.w)}</b><p class="sit">${esc(s.s)}</p></div></div>`+P(s.p)+`<p class="ql">${esc(s.q)}</p>`)}
+
+/* ───── 단원 도장 ───── */
+const stamp=(u,cls='')=>`<svg class="stp ${cls}" viewBox="0 0 120 120" role="img" aria-label="${u.n}단원 마침 도장"><circle cx="60" cy="60" r="54" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="60" cy="60" r="45" fill="none" stroke="currentColor" stroke-width="2"/>${cls?`<text x="60" y="44" text-anchor="middle" font-size="17">${u.n}단원</text><text x="60" y="73" text-anchor="middle" font-size="30">마침</text>`:'<text x="60" y="64" text-anchor="middle" font-size="35">마침</text>'}<path d="M46 86l9 8 19-17" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+function stampView(id){color('mint');back=home;const u=unit(id),n=B.units.filter(v=>uDone(v.id)).length,w=X.lessons.flatMap(l=>l.concepts).filter(c=>'bm'.includes(conSt(c)));
+ app.innerHTML=top_(`<h2>${esc(u.title)}</h2>`)+`<div class="scene nostage"><div class="talk"><div class="stpbox">${stamp(u,'big')}</div>${bub('까치',`${u.n}단원의 ${X.lessons.length}과를 모두 마쳤어요! 전체 지도에 도장을 찍어 두었어요. ${n<B.units.length?`지금까지 모은 도장은 **${n}개**예요.`:'==열일곱 단원의 도장을 모두 모았어요!=='}`,'good','m_cheer')}${w.length?`<p class="ql">조금 더 볼 개념</p><div class="weak">${w.slice(0,5).map(c=>`<span>${esc(c)}</span>`).join('')}</div>`:''}</div></div>`+foot(['prev','지도 보기'],['next','실전 문제로',1]);
+ $('#prev').onclick=()=>{book();bookMap()};$('#next').onclick=examIntro;fit()}
+/* 첫 화면의 두 단추 */
+const strip=()=>{const t=T0(),n=t?Object.keys(t.r).length:0,k=t?.ids.length||5,d=due().length,a=t?.done?'✓ 마쳤어요':n?`${k-n}문제 남음`:d?'복습부터':'다섯 문제만',f=nextScene()?.face||'lady_f';
+ return `<div class="today"><button class="tq" id="t5"><img src="a/m_write.webp" alt=""><span><b>오늘의 5분</b><small>${a}</small><i class="pips" aria-hidden="true">${Array.from({length:k},(_,i)=>`<u class="${t&&i<n?'on':''}"></u>`).join('')}</i></span></button><button class="tq" id="t1"><img class="rf" src="a/${f}.webp" alt=""><span><b>한 장면 도전</b><small>이 손님, 어떻게?</small></span></button></div>`};
+
 /* ───── 책 전체: 단원 고르기, 맞춤 찾기, 전체 지도 ───── */
 let tab=null;const unit=id=>B.units.find(u=>u.id===id),nDone=id=>Object.values(U(id).les).filter(l=>l.done).length,uDone=id=>nDone(id)>=unit(id).L;
 const weakU=id=>G.probe[id]===false||B.mocks.some(m=>G.mock[m.id]?.weak?.includes(id));
@@ -242,27 +297,27 @@ const uOrder=()=>[...B.units].sort((a,b)=>(weakU(b.id)?1:0)-(weakU(a.id)?1:0));
 async function enter(id){let x;try{x=await get(id+'/index')}catch(e){return fail(e,()=>enter(id))}X=x;uid=id;S=UW(id);G.last=id;save();unitHome()}
 function book(){X=null;uid=null;S=blankU();bookHome()}
 function bookHome(){color('butter');back=()=>{};const pr=Object.keys(G.probe).length,d=due().length,o=uOrder(),cur=G.last&&!uDone(G.last)&&(nDone(G.last)||Object.keys(U(G.last).diag).length)?unit(G.last):null,nx=cur||o.find(u=>!uDone(u.id));
- tab??=(nx||B.units[0]).s;const [t,f]=!pr&&!cur?[`내게 맞는 단원 찾기`,probe]:d?[`오늘의 복습 ${Math.min(d,10)}문제`,review]:nx?[`${cur?'이어서':'다음'}: ${nx.n}단원 ${esc(nx.short)}`,()=>enter(nx.id)]:['모의고사 풀기',mocks];
+ tab??=(nx||B.units[0]).s;const [t,f]=pr<B.units.length&&!cur?[pr?`단원 찾기 이어 하기, ${B.units.length-pr}문제`:'내게 맞는 단원 찾기',probe]:nx?[`${cur?'이어서':'다음'}: ${nx.n}단원 ${esc(nx.short)}`,()=>enter(nx.id)]:['모의고사 풀기',mocks];
  const all=B.units.filter(u=>uDone(u.id)).length,badge=u=>uDone(u.id)?'✓ 마침':nDone(u.id)?`${nDone(u.id)} / ${u.L}과`:weakU(u.id)?'먼저 보기':`${u.L}과`;
- app.innerHTML=`<div class="home bk"><div class="hero"><div><a class="crumb site" href="../index.html">${svg('back',2.8)}홈페이지</a><small>SMAT 모듈 A${all?`  ${B.units.length}단원 가운데 ${all}단원 마침`:'  비즈니스 커뮤니케이션'}</small><h1>말과 태도가<br>실력이 되는 책</h1></div><img src="a/m_fly.webp" alt=""></div>
- <div class="pane"><div class="subj" role="tablist" aria-label="과목">${B.subj.map((n,i)=>`<button role="tab" aria-selected="${tab===i}" data-s="${i}">${esc(B.sshort[i])}</button>`).join('')}</div><div class="units n${B.units.filter(u=>u.s===tab).length}">${B.units.filter(u=>u.s===tab).map(u=>`<button class="day unit ${nx?.id===u.id&&(pr||cur)?'next':''}" data-u="${u.id}"><img src="a/t_${u.thumb}.webp" alt=""><div><time>${u.n}단원</time><strong>${esc(u.title)}</strong><em>${badge(u)}</em></div></button>`).join('')}</div></div>
+ app.innerHTML=`<div class="home bk"><div class="hero"><div><a class="crumb site" href="../index.html">${svg('back',2.8)}홈페이지</a><small>SMAT 모듈 A${all?`  ${B.units.length}단원 가운데 ${all}단원 마침`:'  비즈니스 커뮤니케이션'}</small><h1>말과 태도가 <br>실력이 되는 책</h1></div><img src="a/m_fly.webp" alt=""></div>
+ ${strip()}<div class="pane"><div class="subj" role="tablist" aria-label="과목">${B.subj.map((n,i)=>`<button role="tab" aria-selected="${tab===i}" data-s="${i}">${esc(B.sshort[i])}</button>`).join('')}</div><div class="units n${B.units.filter(u=>u.s===tab).length}">${B.units.filter(u=>u.s===tab).map(u=>`<button class="day unit ${nx?.id===u.id&&(pr||cur)?'next':''}" data-u="${u.id}"><img src="a/t_${u.thumb}.webp" alt="">${uDone(u.id)?stamp(u):''}<div><time>${u.n}단원</time><strong>${esc(u.title)}</strong><em>${badge(u)}</em></div></button>`).join('')}</div></div>
  ${foot(['go',t,1])}</div><nav class="tabs" aria-label="다른 연습">${[['again','복습'],['exam','모의고사'],['map','전체 지도'],['gear','화면 설정']].map(([k,n])=>`<button data-t="${k}">${svg(k,2)}${n}${k==='again'&&d?`<i>${Math.min(d,99)}</i>`:''}</button>`).join('')}</nav>`;
  if(innerWidth>=900)$('.home').append($('.tabs'));
- $('#go').onclick=f;$$('[data-u]').forEach(b=>b.onclick=()=>enter(b.dataset.u));$$('[data-s]').forEach(b=>b.onclick=()=>{tab=+b.dataset.s;bookHome();$(`[data-s="${tab}"]`).focus({preventScroll:true})});$$('[data-t]').forEach(b=>b.onclick=()=>({again:review,exam:mocks,map:bookMap,gear:settings})[b.dataset.t]())}
-const probe=()=>quiz(B.units.map(u=>u.id+'/P'),{title:'내게 맞는 단원 찾기',c:'sky',head:`<div class="scene"><div class="stage"><img src="a/class.webp" alt=""></div><div class="talk">${bub('까치',`단원마다 한 문제씩, 모두 ${B.units.length}문제예요. 틀린 단원부터 배우도록 차례를 짜 드려요. 처음부터 차례대로 배우고 싶으면 뒤로 가서 1단원을 눌러도 좋아요.`,'','m_look')}</div></div>`,each:(id,s,v)=>{const u=id.split('/')[0];G.probe[u]=v;const o=UW(u);(o.con[s.c]??=[]).push(v?1:0);save()},end:probed});
+ $('#go').onclick=f;$('#t5').onclick=()=>today();$('#t1').onclick=()=>scene();$$('[data-u]').forEach(b=>b.onclick=()=>enter(b.dataset.u));$$('[data-s]').forEach(b=>b.onclick=()=>{tab=+b.dataset.s;bookHome();$(`[data-s="${tab}"]`).focus({preventScroll:true})});$$('[data-t]').forEach(b=>b.onclick=()=>({again:review,exam:mocks,map:bookMap,gear:settings})[b.dataset.t]())}
+const probe=()=>{const no=B.units.filter(u=>G.probe[u.id]===undefined),ls=no.length?no:B.units;return quiz(ls.map(u=>u.id+'/P'),{title:'내게 맞는 단원 찾기',c:'sky',head:`<div class="scene nostage"><div class="talk">${bub('까치',`단원마다 한 문제씩, ${ls.length<B.units.length?'남은':'모두'} ${ls.length}문제예요. 틀린 단원부터 배우도록 차례를 짜 드려요. 처음부터 차례대로 배우고 싶으면 뒤로 가서 1단원을 눌러도 좋아요.`,'','m_look')}${keyc({rows:[['맞히면','그 단원은 뒤로 미뤄요'],['틀리면','그 단원부터 먼저 배워요'],['중간에 나가도','남은 문제부터 이어서 해요']]})}</div></div>`,each:(id,s,v)=>{const u=id.split('/')[0];G.probe[u]=v;const o=UW(u);(o.con[s.c]??=[]).push(v?1:0);save()},end:probed})};
 function probed(){color('sky');back=home;const o=uOrder(),w=o.filter(u=>weakU(u.id)),ls=(w.length?w:o).slice(0,5);tab=null;
  app.innerHTML=top_('<h2>나에게 맞춘 차례</h2>')+`<div class="scene nostage fitme plan"><div class="talk">${bub('까치',w.length?`먼저 볼 단원이 ${w.length}개예요. ${w.length>5?'앞의 다섯 단원부터 시작해요.':'이 차례로 시작해요.'} 아는 단원은 들어가서 확인 문제로 빠르게 지나가요.`:'모두 맞혔어요! 1단원부터 확인 문제로 빠르게 지나가요.','good','m_point')}<div class="list">${ls.map((u,i)=>`<button class="li" data-u="${u.id}"><h3>${i+1}. ${esc(u.title)}</h3><span class="st">${u.n}단원</span></button>`).join('')}</div></div></div>`+foot(['prev','홈으로'],['next','첫 단원 시작하기',1]);
  $$('[data-u]').forEach(b=>b.onclick=()=>enter(b.dataset.u));$('#prev').onclick=home;$('#next').onclick=()=>enter(ls[0].id);fit()}
-function bookMap(){color('mint');back=home;const st=B.units.map(u=>{const o=U(u.id),n={g:0,m:0,b:0};Object.keys(o.con).forEach(c=>{const k=conSt(c,o);if(n[k]!==undefined)n[k]++});return{u,n,o}}),wk=st.filter(v=>v.n.b+v.n.m).sort((a,b)=>b.n.b-a.n.b||b.n.m-a.n.m);
- app.innerHTML=top_('<h2>전체 지도</h2>')+`<div class="scene nostage fitme" style="grid-template-columns:minmax(0,1fr)"><div class="talk" style="width:100%">${bub('까치',wk.length?`약한 개념이 가장 많은 단원은 **${esc(wk[0].u.title)}**이에요. 여러 단원의 약한 개념만 모아 다시 물어볼게요.`:'꽉 찬 칸은 튼튼, 반만 찬 칸은 조금 더, 빗금은 약한 개념이에요. 문제를 풀수록 칸이 채워져요.','','m_look')}<div class="tiles">${st.map(({u,n})=>{const x=Math.max(0,u.C-n.g-n.m-n.b);return `<button class="tile" data-u="${u.id}" aria-label="${u.n}단원 ${esc(u.title)}, 튼튼 ${n.g}, 조금 더 ${n.m}, 약함 ${n.b}, 아직 ${x}"><b>${u.n}</b><span>${esc(u.short)}</span><span class="seg" style="grid-auto-flow:initial;grid-template-columns:${[n.g,n.m,n.b,x].filter(Boolean).map(v=>v+'fr').join(' ')}">${[['g',n.g],['m',n.m],['b',n.b],['x',x]].filter(v=>v[1]).map(v=>`<i class="${v[0]}"></i>`).join('')}</span></button>`}).join('')}</div></div></div>`+foot(['prev','홈으로'],['next',wk.length?'약한 개념만 다시 묻기':'단원 고르기',1]);
+function bookMap(){color('mint');back=home;const st=weakList(),sn=B.units.filter(u=>uDone(u.id)).length,wk=st.filter(v=>v.n.b+v.n.m).sort((a,b)=>b.n.b-a.n.b||b.n.m-a.n.m);
+ app.innerHTML=top_('<h2>전체 지도</h2>')+`<div class="scene nostage fitme" style="grid-template-columns:minmax(0,1fr)"><div class="talk" style="width:100%">${bub('까치',wk.length?`약한 개념이 가장 많은 단원은 **${esc(wk[0].u.title)}**이에요. 여러 단원의 약한 개념만 모아 다시 물어볼게요.${sn?` 도장은 ${sn}개 모았어요.`:''}`:sn?`도장을 ${sn}개 모았어요. 약한 개념이 하나도 없어요. 익힌 만큼 칸이 초록으로 차올라요.`:'익힌 만큼 칸이 초록으로 차오르고, 단원을 마치면 도장이 찍혀요. 꽉 찬 칸은 튼튼, 반만 찬 칸은 조금 더, 빗금은 약한 개념이에요.','','m_look')}<div class="tiles">${st.map(({u,n})=>{const x=Math.max(0,u.C-n.g-n.m-n.b);return `<button class="tile ${uDone(u.id)?'sealed':''}" style="--p:${Math.round((n.g+n.m*.5)/u.C*100)}%" data-u="${u.id}" aria-label="${u.n}단원 ${esc(u.title)}${uDone(u.id)?', 마침 도장 받음':''}, 튼튼 ${n.g}, 조금 더 ${n.m}, 약함 ${n.b}, 아직 ${x}"><b>${u.n}</b><span>${esc(u.short)}</span><span class="seg" style="grid-auto-flow:initial;grid-template-columns:${[n.g,n.m,n.b,x].filter(Boolean).map(v=>v+'fr').join(' ')}">${[['g',n.g],['m',n.m],['b',n.b],['x',x]].filter(v=>v[1]).map(v=>`<i class="${v[0]}"></i>`).join('')}</span></button>`}).join('')}</div></div></div>`+foot(['prev','홈으로'],['next',wk.length?'약한 개념만 다시 묻기':'단원 고르기',1]);
  $$('[data-u]').forEach(b=>b.onclick=()=>enter(b.dataset.u).then(()=>X&&map()));$('#prev').onclick=home;
- $('#next').onclick=async()=>{if(!wk.length)return home();let ids=[];try{for(const v of wk.slice(0,5)){const x=await get(v.u.id+'/index');ids.push(...items(x).filter(q=>'bm'.includes(conSt(q.c,v.o))).map(q=>q.id))}}catch(e){return fail(e,bookMap)}ids=mix(ids).slice(0,10);if(!ids.length)return home();quiz(ids,{title:'약한 개념만',c:'peach',each:(id,s,v)=>log(id,s.c,v,1,s.u),end:ok=>ends('약한 개념만',ok,ids.length)})};fit()}
+ $('#next').onclick=async()=>{if(!wk.length)return home();let ids=[];try{for(const v of wk.slice(0,5)){const x=await get(v.u.id+'/index');ids.push(...items(x).filter(q=>'bm'.includes(conSt(q.c,v.o))).map(q=>q.id))}}catch(e){return fail(e,bookMap)}ids=mix(ids).slice(0,10);if(!ids.length)return home();quiz(ids,{title:'약한 개념만',c:'peach',each:(id,s,v)=>log(id,s.c,v,1,s.u),end:(ok,cs)=>ends('약한 개념만',ok,ids.length,cs)})};fit()}
 
 /* 통째로 가져가는 길 막기: 인쇄, 저장, 복사, 끌기, 오른쪽 단추 */
 for(const e of ['contextmenu','copy','cut','dragstart'])document.addEventListener(e,v=>{if(!v.target.closest?.('textarea'))v.preventDefault()});
 document.addEventListener('selectstart',v=>{const t=v.target.nodeType===1?v.target:v.target.parentElement;if(!t?.closest('textarea'))v.preventDefault()});
 addEventListener('keydown',v=>{if((v.ctrlKey||v.metaKey)&&'psu'.includes(v.key.toLowerCase()))v.preventDefault()});
-let TEST=0;try{TEST=localStorage.getItem('smatA.test')}catch{}if(TEST)window.SMATtest={S:()=>S,G:()=>G,X:()=>X,B:()=>B,enter,book,bookHome,probe,probed,bookMap,mocks,mock,lesson,home,map,roles,role,review,exam,examIntro,diag,plan,sheet,settings,fit,log};
-window.SMAT?.hook?.({enter,book,lesson,role,sheet,exam,mock,quiz,home,settings,fit,theme,blank,G:()=>G,put:g=>{G=g;save();theme()}});
-theme();const boot=()=>get('book').then(x=>{B=x;bookHome()}).catch(e=>fail(e,boot));boot();
+let TEST=0;try{TEST=localStorage.getItem('smatA.test')}catch{}if(TEST)window.SMATtest={S:()=>S,G:()=>G,X:()=>X,B:()=>B,enter,book,bookHome,probe,probed,bookMap,mocks,mock,lesson,home,map,roles,role,review,exam,examIntro,diag,plan,sheet,settings,fit,log,today,todayEnd,scene,pick5,stampView,nextScene};
+window.SMAT?.hook?.({enter,book,lesson,role,scene,sheet,exam,mock,quiz,home,settings,fit,theme,blank,G:()=>G,X:()=>X,put:g=>{G=g;save();theme()}});
+theme();const boot=()=>get('book').then(async x=>{B=x;try{await sceneList()}catch{}bookHome()}).catch(e=>fail(e,boot));boot();
 }
