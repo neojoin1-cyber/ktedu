@@ -19,7 +19,9 @@ const ask=async()=>{const r=await call('ktc_ask',{});if(!r)return null;put(A,r);
 const see=async()=>{const a=get(A);if(!a)return null;const r=await call('ktc_ask_see',{p_token:a.token});if(!r){localStorage.removeItem(A);return{gone:true}}return r};
 const forget=()=>localStorage.removeItem(A);
 const extend=async()=>{const m=await call('ktc_extend_ask',{p_token:token()});put(P,{...get(P),...m});ring();return mine()};
-const close=async()=>{const t=token();clearTimeout(tm);if(mine()&&study().o===mine().id)await push().catch(()=>{});localStorage.removeItem(P);localStorage.removeItem(S);if(t)await call('ktc_close',{p_token:t}).catch(()=>{})};
+const close=async()=>{const t=token();clearTimeout(tm);if(mine()&&study().o===mine().id)await push().catch(()=>{});book();localStorage.removeItem(P);localStorage.removeItem(S);if(t)await call('ktc_close',{p_token:t}).catch(()=>{})};
+/* 새 교재의 진도: 서버와 다 맞춘 것이면 이 기기에서 치웁니다. 아직 못 보낸 것이 있거나 여럿이 쓰는 코드이면 남겨 둡니다 */
+const book=()=>{const g=get('smatA.v2'),m=get('smatA.sync'),p=mine();if(!g||!p||p.seats>2||m?.o!==p.id||!m.base)return;const{fs,bg,...o}=g;if(!m.behind&&JSON.stringify(o)===JSON.stringify(m.base)){localStorage.removeItem('smatA.v2');localStorage.removeItem('smatA.sync')}};
 /* 학습 기록: n 형광펜과 메모, p 풀던 자리, r 결과, o 기록 주인(개인용 코드) */
 const study=()=>{const s=get(S)||{};return{o:s.o||null,n:s.n||{},x:s.x||[],p:s.p||{},r:s.r||[]}};
 let tm;const save=s=>{put(S,s);clearTimeout(tm);if(mine())tm=setTimeout(()=>push().catch(()=>{}),1200)};
