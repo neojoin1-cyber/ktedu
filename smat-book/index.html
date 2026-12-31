@@ -1,8 +1,10 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><title>SMAT 모듈 A | 한국관광교육연구원</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
-<link rel="icon" href="../favicon.ico"><link rel="stylesheet" href="app.css?v=bc86a774"></head>
+<link rel="icon" href="../favicon.ico"><link rel="stylesheet" href="app.css?v=ccdcc5e9"><link rel="preload" as="script" href="app.js?v=62081141"></head>
 <body data-c="butter"><div id="live" class="sr" aria-live="polite"></div><main id="app"><p style="margin:auto;font-weight:700">교재를 펴는 중이에요</p></main>
+<script src="visit.js?v=0b66866f"></script>
+<script src="sync.js?v=311d3d2d"></script>
 <script>
 /* 이용 코드를 확인한 서버에서 한 쪽씩 받아 옵니다. 코드가 없거나 끝났으면 코드 넣는 화면으로 갑니다. */
 window.SMAT=(()=>{
@@ -11,9 +13,12 @@ const U='https://qinhvivdlbhmchjeiehn.supabase.co/rest/v1/rpc/',K='eyJhbGciOiJIU
 try{if(localStorage.getItem('smatA.ed')!=='3'){const k='smatA.v2',g=JSON.parse(localStorage.getItem(k)),C={m1:[3,4,14,20,44],m2:[9,14,17,36,38,40,41,49,50]};for(const m in C)for(const n of C[m])delete g?.mock?.[m]?.run?.A?.[n-1];if(g)localStorage.setItem(k,JSON.stringify(g));localStorage.setItem('smatA.ed','3')}}catch{}
 let p=null;try{p=JSON.parse(localStorage.getItem(P))}catch{}
 const out=()=>{location.replace('../smat.html');return new Promise(()=>{})};
-const rpc=async(n,a)=>{const r=await fetch(U+n,{method:'POST',cache:'no-store',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json'},body:JSON.stringify(a)}),j=await r.json();if(!r.ok)throw Object.assign(Error(j.message),{code:j.code});return j};
+const rpc=async(n,a,q)=>{const b=JSON.stringify(a),r=await fetch(U+n,{method:'POST',cache:'no-store',keepalive:!!q&&new Blob([b]).size<6e4,headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json'},body:b}),j=await r.json();if(!r.ok)throw Object.assign(Error(j.message),{code:j.code});return j};
 /* 이 기기의 자리를 살려 둡니다. 끝난 코드면 smat.html이 까닭을 말해 줍니다. */
-const ready=!p?.token?out():rpc('ktc_me',{p_token:p.token}).then(m=>{if(!m?.book)return out();localStorage.setItem(P,JSON.stringify({...p,...m}))});ready.catch(()=>{});
-return{get:async id=>{await ready;let j;try{j=await rpc('ktc_page',{p_token:p.token,p_id:E+id})}catch(e){if(e.code==='28000')return out();throw e}if(j?.wait)throw Object.assign(Error('wait'),{say:j.wait});return j}}})();
+const ready=!p?.token?out():rpc('ktc_me',{p_token:p.token}).then(m=>{if(!m?.book)return out();localStorage.setItem(P,JSON.stringify(p={...p,...m}))});ready.catch(()=>{});
+/* 진도를 맞춘 다음 교재를 폅니다. 연결이 늦으면 이 기기의 기록으로 먼저 폅니다. */
+const open=()=>{const s=document.createElement('script');s.src='app.js?v=62081141';document.body.append(s)};
+ready.catch(()=>{}).then(()=>p?.id&&SMATsync.start(p,rpc)).catch(()=>{}).then(open);
+return{hook:a=>{SMATsync.hook(a);VISIT.hook(a)},get:async id=>{await ready;let j;try{j=await rpc('ktc_page',{p_token:p.token,p_id:E+id})}catch(e){if(e.code==='28000')return out();throw e}if(j?.wait)throw Object.assign(Error('wait'),{say:j.wait});return j}}})();
 </script>
-<script src="app.js?v=4431a6ff"></script></body></html>
+</body></html>

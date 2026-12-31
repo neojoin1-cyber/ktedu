@@ -224,3 +224,9 @@ textarea{width:100%;min-height:84px;resize:none;border:2.5px solid var(--line);b
 /* 홈페이지로 돌아가는 길 */
 .crumb.site{display:flex;width:max-content;text-decoration:none;color:inherit}.crumb.site+small{display:block}
 @media(max-height:760px) and (max-width:899px){.crumb.site{min-height:36px}.crumb.site+small{display:none}}
+
+/* 연구회 홈페이지로 가는 길과 잠긴 단원 */
+.vs{display:flex;gap:0 12px;align-items:center;white-space:nowrap;position:relative;z-index:1}.vs>a:not(.crumb){font-weight:700;font-size:.9rem;color:inherit;min-height:36px;display:inline-flex;align-items:center;text-underline-offset:4px}.vs+small{display:block}@media(max-height:760px) and (max-width:899px){.vs+small{display:none}}
+.rs{display:block;text-decoration:none;color:inherit;border-top:2px dashed currentColor;margin-top:10px;padding-top:9px;line-height:1.5}.rs b{display:block;font-size:.92rem}.rs span{text-decoration:underline;text-underline-offset:4px}
+.unit.lk img{filter:grayscale(1);opacity:.55}.unit.lk em{font-weight:700}
+.vs .crumb{order:0}
