@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>SMAT 모듈 A | 한국관광교육연구원</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.ico"><link rel="stylesheet" href="app.css?v=05f1e58b"></head>
+<body data-c="butter"><div id="live" class="sr" aria-live="polite"></div><main id="app"><p style="margin:auto;font-weight:700">교재를 펴는 중이에요</p></main>
+<script>
+/* 이용 코드를 확인한 서버에서 한 쪽씩 받아 옵니다. 코드가 없거나 끝났으면 코드 넣는 화면으로 갑니다. */
+window.SMAT=(()=>{
+const U='https://qinhvivdlbhmchjeiehn.supabase.co/rest/v1/rpc/',K='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFpbmh2aXZkbGJobWNoamVpZWhuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzYwNTY3NzQsImV4cCI6MjA5MTYzMjc3NH0.075vXKA4LYQXHN116jAJkHgHum6wYDIcvU9-iY3yAVA',P='ktc_pass';
+let p=null;try{p=JSON.parse(localStorage.getItem(P))}catch{}
+const out=()=>{location.replace('../smat.html');return new Promise(()=>{})};
+const rpc=async(n,a)=>{const r=await fetch(U+n,{method:'POST',cache:'no-store',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json'},body:JSON.stringify(a)}),j=await r.json();if(!r.ok)throw Object.assign(Error(j.message),{code:j.code});return j};
+/* 이 기기의 자리를 살려 둡니다. 끝난 코드면 smat.html이 까닭을 말해 줍니다. */
+const ready=!p?.token?out():rpc('ktc_me',{p_token:p.token}).then(m=>{if(!m?.book)return out();localStorage.setItem(P,JSON.stringify({...p,...m}))});ready.catch(()=>{});
+return{get:async id=>{await ready;let j;try{j=await rpc('ktc_page',{p_token:p.token,p_id:id})}catch(e){if(e.code==='28000')return out();throw e}if(j?.wait)throw Object.assign(Error('wait'),{say:j.wait});return j}}})();
+</script>
+<script src="app.js?v=0fc8513c"></script></body></html>

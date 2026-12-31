@@ -7,7 +7,7 @@ const call=async(n,a)=>{const{data,error}=await db.rpc(n,a);if(error)throw new E
 const pass=()=>{const p=get(P);if(!p?.token)return null;const d=new Date(Date.now()+9*36e5).toISOString().slice(0,10);return p.until>=d?p:null};
 const token=()=>pass()?.token||null;
 /* 코드 넣기: 맞으면 true, 틀리면 안내 글 */
-const open=async v=>{const c=String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length<8)return '코드 여덟 자리를 모두 넣어 주세요.';const r=await call('ktc_open',{p_code:c,p_old:token()});if(!r)return '맞는 코드가 아니에요. 받은 코드를 한 번 더 확인해 주세요.';if(r.wait)return '여러 번 틀려서 잠시 쉬고 있어요. 10분 뒤에 다시 넣어 주세요.';if(r.full)return '이 코드는 이미 두 대에서 쓰고 있어요. 쓰던 기기에서 "이 기기에서 닫기"를 누르거나 연구원에 알려 주세요.';put(P,r);return true};
+const open=async v=>{const c=String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length<8)return '코드 여덟 자리를 모두 넣어 주세요.';const r=await call('ktc_open',{p_code:c,p_old:token()});if(!r)return '맞는 코드가 아니에요. 받은 코드를 한 번 더 확인해 주세요.';if(r.wait)return '여러 번 틀려서 잠시 쉬고 있어요. 10분 뒤에 다시 넣어 주세요.';if(r.full)return `이 코드는 이미 ${r.seats>2?r.seats+'대':'두 대'}에서 쓰고 있어요. 쓰던 기기에서 "이 기기에서 닫기"를 누르거나 연구원에 알려 주세요.`;put(P,r);return true};
 const mine=()=>{const p=pass();return p?.kind==='one'?p:null};
 const check=async()=>{if(!pass())return null;const m=await call('ktc_me',{p_token:token()});if(!m){localStorage.removeItem(P);return null}put(P,{...get(P),...m});return pass()};
 /* 연장: 끝나기 60일 전부터 신청합니다 */
