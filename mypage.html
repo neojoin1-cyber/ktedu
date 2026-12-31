@@ -291,7 +291,7 @@ const ADMIN_EMAIL = 'kbe@daum.net';
         <div id="kcOn" hidden>
           <h2><span id="kcLabel"></span></h2>
           <p><span id="kcUntil"></span>까지 이 기기에서 그대로 쓸 수 있어요.</p>
-          <ul class="kl"><li><a href="smat.html"><b>SMAT 학습</b><span id="kcSm">핵심노트와 모의고사 10회</span></a></li><li><a href="board.html?tab=archive"><b>자료실</b><span>수업 자료와 행사 기록</span></a></li><li><a href="board.html"><b>공지와 첨부 파일</b><span>일정표와 안내문</span></a></li></ul>
+          <ul class="kl"><li><a href="smat.html"><b>SMAT 학습</b><span id="kcSm">17단원 교재와 모의고사 5회</span></a></li><li><a href="board.html?tab=archive"><b>자료실</b><span>수업 자료와 행사 기록</span></a></li><li><a href="board.html"><b>공지와 첨부 파일</b><span>일정표와 안내문</span></a></li></ul>
           <p class="ks">함께 쓰는 컴퓨터라면 <button type="button" class="kt" id="kcClose">이 기기에서 닫기</button></p>
           <p class="ks" id="kcMore" hidden>SMAT 개인용 코드를 받으셨나요? <button type="button" class="kt" id="kcAdd">개인용 코드 넣기</button></p>
         </div>
@@ -814,7 +814,7 @@ function drawCode() {
   el('kcOff').hidden = !!p; el('kcOn').hidden = !p; if (!p) return;
   el('kcLabel').textContent = one ? `${p.label} ${p.no}번, 내 코드로 열려 있어요` : `${p.label} 코드로 열려 있어요`;
   el('kcUntil').textContent = day(p.until); el('kcMore').hidden = !!one;
-  el('kcSm').textContent = one ? '핵심노트와 모의고사 10회' : '개인용 코드로 열어요';
+  el('kcSm').textContent = one ? '17단원 교재와 모의고사 5회' : '개인용 코드로 열어요';
 }
 el('kcForm').addEventListener('submit', async e => {
   e.preventDefault(); say('kcErr'); el('kcBtn').disabled = true;
@@ -888,9 +888,9 @@ async function putLessons(list) { let n = 0;
 el('lsNow').addEventListener('click', async e => { e.target.disabled = true; try { await putLessons((await Promise.all(['smat_summary.json', 'smat_exam.json'].map(f => fetch(f).then(r => r.json())))).flat()); } catch (x) { showToast('옮길 내용이 없어요. 이미 옮겼거나 새 파일을 골라 주세요.', true); } finally { e.target.disabled = false; } });
 el('lsFile').addEventListener('change', async e => { try { await putLessons((await Promise.all([...e.target.files].map(async f => JSON.parse(await f.text())))).flat()); } catch (x) { showToast('파일을 읽지 못했어요.', true); } e.target.value = ''; });
 async function turnCode(id, on) { const c = codes.find(x => x.id === id);
-  if (!on && !confirm(c.kind === 'one' ? `${who(c)}의 사용권을 회수할까요? 이 코드로 연 기기가 모두 닫혀요. 학습 기록은 남아요.` : '이 코드를 끄면 이 코드로 연 기기가 모두 바로 닫혀요. 끌까요?')) return;
+  if (!on && !confirm(c.kind === 'one' ? `${who(c)}의 사용권을 회수할까요? 이 코드로 연 기기가 모두 닫혀요. 학습 기록은 90일 동안 남아 있어요.` : '이 코드를 끄면 이 코드로 연 기기가 모두 바로 닫혀요. 끌까요?')) return;
   if (await adm('ktc_set', { p_id: id, p_active: on, p_until: null })) loadCodes(); }
-async function turnBatch(b, on) { if (!on && !confirm('이 묶음의 사용권을 모두 회수할까요? 연 기기가 바로 닫혀요. 학습 기록은 남아요.')) return; if (await adm('ktc_set_batch', { p_batch: b, p_active: on })) loadCodes(); }
+async function turnBatch(b, on) { if (!on && !confirm('이 묶음의 사용권을 모두 회수할까요? 연 기기가 바로 닫혀요. 학습 기록은 90일 동안 남아 있어요.')) return; if (await adm('ktc_set_batch', { p_batch: b, p_active: on })) loadCodes(); }
 async function freeCode(id) { if (await adm('ktc_free', { p_id: id }, '기기를 비웠어요. 새 기기에서 코드를 넣으면 돼요.')) loadCodes(); }
 async function moreCodes(b) { const d = await adm('ktc_make_ones', { p_label: null, p_until: null, p_n: 1, p_batch: b }); if (d) { showToast(`${d.codes[0].no}번 코드를 더했어요.`); loadCodes(); } }
 async function giveAsk(id) { const r = await adm('ktc_give', { p_ask: id, p_until: yearEnd() }); if (r) { showToast(`${r.tag}번을 승인했어요. ${day(r.until)}까지 쓸 수 있어요.`); loadCodes(); } }
