@@ -33,7 +33,9 @@ const log=(id,c,ok,rev,u)=>{u=u||id.split('/')[0];const o=u===uid?S:UW(u);(o.con
  else if(!q||!ok)G.rev[id]=ok?{b:1,d:day(3)}:{b:0,d:day(1)};save()};
 const conSt=(c,o=S)=>{const a=o.con[c];if(!a?.length)return 'x';const k=a.slice(-3),p=k.reduce((x,y)=>x+y,0)/k.length;return a.at(-1)&&p>=.67?'g':a.at(-1)?'m':'b'};
 const ST={x:'아직',g:'튼튼',m:'조금 더',b:'약함'};
-const due=()=>Object.entries(G.rev).filter(([,v])=>v.d<=day()).map(([k])=>k);
+/* 1단원만 여는 화면처럼 이 책에 없는 단원의 기록은 건너뛴다. 저장된 기록은 그대로 둔다 */
+const here=k=>{const u=String(k).split('/')[0];return B.units.some(v=>v.id===u)||B.mocks.some(v=>v.id===u)};
+const due=()=>Object.entries(G.rev).filter(([k,v])=>v.d<=day()&&here(k)).map(([k])=>k);
 const items=x=>[...x.lessons.flatMap(l=>l.steps.filter(s=>s.c&&!['write','fig','say'].includes(s.k))),...x.exam];
 const L=id=>X.lessons.find(l=>l.id===id),done=id=>!!S.les[id]?.done,core=()=>X.lessons.filter(l=>!l.x);
 const order=()=>{const w=l=>S.diag[l.id]===true?1:0;return core().sort((a,b)=>w(a)-w(b))};
@@ -177,7 +179,7 @@ const got=cs=>{const m=new Map();cs.forEach(([c,v])=>m.set(c,m.get(c)===false?fa
 const ends=(t,ok,n,cs)=>{app.innerHTML=top_(`<h2>${esc(t)}</h2>`)+`<div class="scene nostage"><div class="talk">${bub('까치',`${n}문제 가운데 **${ok}문제**를 한 번에 맞혔어요. ${ok<n?'틀린 것은 내일 다시 물어볼게요.':'다음에는 더 뒤에 물어볼게요.'}`,'good',ok/n>=.7?'m_cheer':'m_read')}<div class="gbox"><b class="gt">오늘 다시 만난 개념</b>${got(cs)}</div></div></div>`+foot(['next','홈으로',1]);$('#next').onclick=home;fit()};
 function review(){color('mint');back=home;const d=mix(due()).slice(0,10);
  if(d.length)return quiz(d,{title:'오늘의 복습',c:'mint',head:`<div class="scene nostage"><div class="talk">${bub('까치',`오늘 다시 물어볼 문제가 ${d.length}개예요. 여러 단원을 섞었어요. 잊을 만할 때 떠올리는 것이 가장 오래 남아요.`,'','m_write')}${keyc({rows:[['맞히면','사흘, 이레, 열나흘, 서른 날로 간격이 늘어요'],['틀리면','내일 다시 만나요']]})}<div class="gbox"><b class="gt">오늘 나올 단원</b>${chips([...new Set(d.map(k=>k.split('/')[0]))].map(u=>u[0]==='u'?B.units.find(v=>v.id===u).short:'모의고사'),()=>2)}</div></div></div>`,each:(id,s,v)=>log(id,s.c,v,1,s.u),end:(ok,cs)=>ends('오늘의 복습',ok,d.length,cs)});
- const n=Object.values(G.rev).map(v=>v.d).sort()[0];
+ const n=Object.entries(G.rev).filter(([k])=>here(k)).map(([,v])=>v.d).sort()[0];
  app.innerHTML=top_('<h2>오늘의 복습</h2>')+`<div class="scene nostage"><div class="talk">${bub('까치',n?`오늘은 다시 물을 것이 없어요. 다음 복습은 **${+n.slice(5,7)}월 ${+n.slice(8)}일**이에요. ${X?'그동안 한 장 정리를 가볍게 넘겨 볼까요?':'그날 다시 만나요.'}`:'한 과를 마치면 여기에서 다시 물어볼게요. 틀린 것은 다음 날, 맞힌 것은 사흘 뒤, 그다음은 이레, 열나흘 뒤예요.','','m_write')}${keyc({flow:[['1일','틀린 것'],['3일','맞힌 것'],['7일',''],['14일',''],['30일','']]})}</div></div>`+foot(['prev','홈으로'],...(X?[['next','한 장 정리',1]]:[]));$('#prev').onclick=home;if(X)$('#next').onclick=()=>sheet(0);fit()}
 async function sheet(i){color('lilac');back=home;let s;try{s=await get(uid+'/S'+(i+1))}catch(e){return fail(e,()=>sheet(i))}seen(uid+'/S'+(i+1));
  app.innerHTML=top_(`<h2>한 장 정리: ${esc(s.t)}</h2>`,0,`<span class="cnt" style="margin-left:auto">${i+1} / ${X.sheets}</span>`)+`<div class="scene nostage"><div class="talk narrow"><div class="flip">${s.rows.map((r,j)=>`<button class="fl" data-j="${j}"><b>${esc(r[0])}</b><span class="hid">먼저 떠올리고, 눌러서 확인</span></button>`).join('')}</div></div></div>`+foot(['prev','이전'],['next',i+1<X.sheets?'다음':'마치기',1]);
@@ -261,7 +263,7 @@ function unitHome(pgi){color('butter');back=book;const o=order(),nx=o.find(l=>!d
  $('#go').onclick=f;$$('[data-pg]').forEach(b=>b.onclick=()=>{unitHome(+b.dataset.pg);$(`[data-pg="${pi}"]`).focus({preventScroll:true})});$$('[data-l]').forEach(b=>b.onclick=()=>lesson(b.dataset.l));$$('[data-t]').forEach(b=>b.onclick=()=>({talk:roles,exam:examIntro,again:review,map})[b.dataset.t]())}
 
 /* ───── 오늘의 5분: 복습할 것과 약한 개념에서 다섯 문제. 쉬어도 아무것도 잃지 않는다 ───── */
-const T0=()=>G.day?.d===day()?G.day:null;
+const T0=()=>G.day?.d===day()&&G.day.ids.every(k=>here(k)||SI?.some(v=>v.id===k))?G.day:null;
 const weakList=()=>B.units.map(u=>{const o=U(u.id),n={g:0,m:0,b:0};Object.keys(o.con).forEach(c=>{const k=conSt(c,o);if(n[k]!==undefined)n[k]++});return{u,n,o}});
 const pick5=async()=>{const out=[],add=a=>a.forEach(k=>{if(out.length<5&&!out.includes(k))out.push(k)}),d=due().sort((a,b)=>G.rev[a].d<G.rev[b].d?-1:1),st=weakList(),old=T0()?.ids||[],fresh=a=>a.filter(k=>!old.includes(k));
  add(mix(d.slice(0,8)).slice(0,3));
@@ -308,7 +310,7 @@ const weakU=id=>G.probe[id]===false||B.mocks.some(m=>G.mock[m.id]?.weak?.include
 const uOrder=()=>[...B.units].sort((a,b)=>(weakU(b.id)?1:0)-(weakU(a.id)?1:0));
 async function enter(id){let x;try{x=await get(id+'/index')}catch(e){return fail(e,()=>enter(id))}X=x;uid=id;S=UW(id);G.last=id;save();unitHome()}
 function book(){X=null;uid=null;S=blankU();bookHome()}
-function bookHome(){color('butter');back=()=>{};const pr=Object.keys(G.probe).length,d=due().length,o=uOrder(),cur=G.last&&!uDone(G.last)&&(nDone(G.last)||Object.keys(U(G.last).diag).length)?unit(G.last):null,nx=cur||o.find(u=>!uDone(u.id));
+function bookHome(){color('butter');back=()=>{};const pr=Object.keys(G.probe).length,d=due().length,o=uOrder(),cur=G.last&&here(G.last)&&!uDone(G.last)&&(nDone(G.last)||Object.keys(U(G.last).diag).length)?unit(G.last):null,nx=cur||o.find(u=>!uDone(u.id));
  tab??=(nx||B.units[0]).s;const [t,f]=pr<B.units.length&&!cur?[pr?`단원 찾기 이어 하기`:'내게 맞는 단원 찾기',probe]:nx?[`${cur?'이어서':'다음'}: ${nx.n}단원 ${esc(nx.short)}`,()=>enter(nx.id)]:['모의고사 풀기',mocks];
  const all=B.units.filter(u=>uDone(u.id)).length,badge=u=>uDone(u.id)?'✓ 마침':nDone(u.id)?`${nDone(u.id)} / ${u.L}과`:weakU(u.id)?'먼저 보기':`${u.L}과`;
  app.innerHTML=`<div class="home bk"><div class="hero"><div><a class="crumb site" href="../index.html">${svg('back',2.8)}홈페이지</a><small>SMAT 모듈 A${all?`  ${B.units.length}단원 가운데 ${all}단원 마침`:'  비즈니스 커뮤니케이션'}</small><h1>말과 태도가 <br>실력이 되는 책</h1></div><img src="a/m_fly.webp" alt=""></div>
