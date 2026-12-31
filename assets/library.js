@@ -1,8 +1,8 @@
 /* 자료실과 문의 */
 {
 const C=[['all','전체'],['news','소식'],['smat','SMAT 학습'],['yi','이순신'],['oksan','옥산서원'],['hadong','하동']];
-const D=[['news','공지사항','게시판','board.html','연구회 소식과 알림을 읽어요.'],['news','탐방 일정과 신청 현황','게시판','board.html?tab=program','어느 학교가 언제 걷는지 볼 수 있어요.'],['news','회원 자료실','회원 전용','board.html?tab=archive','회원끼리 나누는 수업 자료예요.'],['news','사진으로 보는 탐방 기록','사진 9장','about.html#hist','2014년부터 함께 걸은 순간들이에요.'],['news','신문에 남은 백의종군로','기사 51건','about.html#press','2010년부터 2016년까지의 기사를 해마다 모았어요.'],
-['smat','모듈 A 핵심노트와 모의고사 10회','회원 전용','smat.html','형광펜으로 읽고 500문제를 풀어요.'],['smat','2027년 시험 일정과 여섯 주 공부 차례','8번','library.html#smat','접수 날과 시험 날을 한 표로 봐요.'],['smat','맛보기 문제 세 개','풀기','library.html#smat','가입하지 않아도 풀 수 있어요.'],
+const D=[['news','공지사항','게시판','board.html','연구회 소식과 알림을 읽어요.'],['news','탐방 일정과 신청 현황','게시판','board.html?tab=program','어느 학교가 언제 걷는지 볼 수 있어요.'],['news','자료실','이용 코드','board.html?tab=archive','수업 자료와 행사 기록을 나눠요.'],['news','사진으로 보는 탐방 기록','사진 9장','about.html#hist','2014년부터 함께 걸은 순간들이에요.'],['news','신문에 남은 백의종군로','기사 51건','about.html#press','2010년부터 2016년까지의 기사를 해마다 모았어요.'],
+['smat','모듈 A 핵심노트와 모의고사 10회','이용 코드','smat.html','형광펜으로 읽고 500문제를 풀어요.'],['smat','2027년 시험 일정과 여섯 주 공부 차례','8번','library.html#smat','접수 날과 시험 날을 한 표로 봐요.'],['smat','맛보기 문제 세 개','풀기','library.html#smat','코드 없이 바로 풀 수 있어요.'],
 ['yi','오늘의 난중일기','360일','yi.html#day','오늘 날짜의 일기를 한문과 함께 읽어요.'],['yi','한문 전문으로 깊이 읽는 날','30일','yi.html#day','하루의 일기를 한 줄씩 풀어 읽어요.'],['yi','만화로 보는 난중일기','만화 2화','yi.html#day','명량의 날과 거북선이 나선 날을 만화로 읽어요.'],['yi','스물일곱 싸움 한눈에 보기','표와 지도','yi.html#war','싸움마다 순서와 장수, 피해를 볼 수 있어요.'],['yi','백의종군 120일의 일기','50일','yi.html#way','옥문을 나선 날부터 통제사가 되어 군사를 모은 때까지예요.'],['yi','대포와 싸움배 비교표, 토론 물음','수업 자료','yi.html#art','전술을 수업에서 이야기할 때 써요.'],['yi','전국 유적지와 답사길','29곳, 5갈래','yi.html#site','관람 시간과 요금, 현장 활동을 담았어요.'],['yi','소문과 사실 열 문제','놀이','yi.html#quiz','수업을 여는 놀이로 좋아요.'],['yi','인물 사전과 낱말 풀이','18명, 12개','yi.html#book','일기를 읽다 막힐 때 찾아봐요.'],
 ['oksan','선비문화체험의 하루','여섯 차례','oksan.html#study','서원 둘러보기부터 골든벨까지의 일정이에요.'],['oksan','「하여가」와 「단심가」 나란히 읽기','시조 두 편','oksan.html#poeun','두 노래를 견주어 읽어요.'],['oksan','정기룡 장군의 발자취 지도','12장면','oksan.html#jeong','태어난 하동부터 잠든 상주까지 지도로 따라가요.'],['oksan','정기룡 장군 옛글과 토론 물음','원문 9가지','oksan.html#jeong','실록과 문집의 한문을 풀이와 함께 읽어요.'],['oksan','서원 이야기와 토론 물음','수업 자료','oksan.html#deep','서원과 향교를 견주고 네 가지 물음으로 이야기해요.'],
 ['hadong','백의종군로 세 구간과 장군의 하동 일기','82km','about.html#walk','걷기 전에 읽고 갈 자료예요.'],['hadong','하루 여행길과 관람 시간','3갈래, 5곳','hadong.html#go','화개, 악양, 하동읍과 옥종을 골라 가요.'],['hadong','하동 이야기 연표와 유산','12장면','hadong.html#deep','차와 재첩, 하동 사람들의 이야기예요.'],['hadong','하동 관광지도','하동군 누리집','https://www.hadong.go.kr/02643/02662/02876.web','하동군이 만든 지도를 받아요.'],['hadong','문화관광해설사 신청','하동군 누리집','https://www.hadong.go.kr/02643/02663/02882.web','해설을 들으며 둘러볼 수 있어요.']];
@@ -30,14 +30,12 @@ dig($('ab4'),'SMAT을 준비하는 분께',[
 ['여섯 주 공부 차례','6주',ZR.t([['첫째 주','1, 2단원을 읽고 형광펜으로 헷갈리는 말을 표시해요.'],['둘째 주','3, 4단원을 읽고 모의고사 1회를 풀어 약한 곳을 찾아요.'],['셋째 주','5, 6단원을 읽고 모의고사 2, 3회를 풀어요.'],['넷째 주','7, 8단원을 읽고 모의고사 4, 5회를 풀어요.'],['다섯째 주','9, 10단원을 읽고 모의고사 6, 7회를 풀어요.'],['여섯째 주','틀린 문제의 풀이를 다시 읽고 8, 9, 10회를 시험처럼 풀어요.']])],
 ['자격을 어디에 쓸까요?','4가지',OL(['학점은행제 학점 등록(1급 10학점, 2급 6학점)','학교생활기록부 기재','기업의 채용 우대','회사의 인사 평가'])+'<p class=zlead style="margin:8px 0 0">한국생산성본부가 국가공인 자격의 쓰임으로 안내한 내용이에요. 학교와 회사마다 다르니 미리 확인해 주세요.</p>']],
 '공부 차례는 연구원이 제안하는 방법이에요. 합격 기준은 70점이고, 한 과목이라도 40점 아래면 떨어져요. 문항 수와 시험 시간은 접수할 때 한국생산성본부의 안내를 확인해 주세요.');}
-/* 문의 보내기: 원문은 applications 표에, 접수 알림은 posts 표에 넣습니다. 실패하면 솔직하게 알리고, 쓴 글은 지우지 않습니다. */
+/* 문의 보내기: 신청과 접수 알림을 한 번에 넣습니다. 게시판 글에는 소속과 프로그램만 적힙니다. 실패하면 솔직하게 알리고, 쓴 글은 지우지 않습니다. */
 const v=i=>$(i).value.trim(),msg=s=>$('applyMsg').textContent=s;
 $('applyForm').onsubmit=async e=>{e.preventDefault();const b=$('btnApply');b.disabled=true;b.textContent='보내는 중이에요';msg('');
 const n=new Date(),day=`${n.getFullYear()}.${String(n.getMonth()+1).padStart(2,'0')}.${String(n.getDate()).padStart(2,'0')}`,f={org:v('applyOrg'),name:v('applyName'),phone:v('applyPhone'),email:v('applyEmail'),program:v('applyProgram'),schedule:v('applySchedule'),message:v('applyMessage')};
 try{const db=supabase.createClient(SITE_DB.url,SITE_DB.key),h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode($('applyPw').value)),hash=[...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join('');
-const a=await db.from('applications').insert(f);if(a.error)throw a.error;
-/* 게시판 글에는 소속과 프로그램만 적습니다. */
-const p=await db.from('posts').insert({board:'program',cat:'prog',title:`[탐방신청] ${f.org||'개인'} — ${f.program||'탐방 문의'}`,body:`신청이 접수되었습니다.\n프로그램: ${f.program||'-'}\n자세한 내용은 담당자가 확인하고 연락드립니다.`,extra1:day,extra2:'-',date:day,views:0,visibility:'public',author_email:'hidden',author_name:'신청자',post_password:hash});if(p.error)throw p.error;
+const a=await db.rpc('ktb_apply',{p:f,p_pw:hash});if(a.error)throw a.error;
 $('applyForm').reset();b.textContent='잘 받았어요';msg('곧 연락드릴게요. 탐방 일정 게시판으로 옮겨 가요.');setTimeout(()=>location.href='board.html?tab=program',1800)}
 catch(err){console.warn(err);b.disabled=false;b.textContent='다시 보내기';msg('지금은 보내지 못했어요. 쓰신 내용은 그대로 있어요. 잠시 뒤 다시 보내시거나 전화로 알려 주세요.')}};
 $('share').onclick=()=>{const d={title:'한국관광교육연구원',text:'한국관광교육연구원 탐방과 연수 문의 010-2786-7822',url:'https://ktedu.or.kr/library.html#ask'};if(navigator.share)navigator.share(d).catch(()=>{});else navigator.clipboard?.writeText(d.text+' '+d.url).then(()=>toast('연락처를 복사했어요'))};
