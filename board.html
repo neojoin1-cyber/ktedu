@@ -4,19 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>공지와 자료 | 한국관광교육연구원</title>
-<meta name="description" content="사단법인 한국관광교육연구원 공지사항, 탐방 일정·신청, 회원 전용 자료실입니다.">
+<meta name="description" content="사단법인 한국관광교육연구원 공지사항, 탐방 일정·신청, 자료실입니다.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://www.ktedu.or.kr/board.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="한국관광교육연구원">
 <meta property="og:title" content="공지사항 · 자료실 — 한국관광교육연구원">
-<meta property="og:description" content="사단법인 한국관광교육연구원 공지사항, 탐방 일정·신청, 회원 전용 자료실입니다.">
+<meta property="og:description" content="사단법인 한국관광교육연구원 공지사항, 탐방 일정·신청, 자료실입니다.">
 <meta property="og:url" content="https://www.ktedu.or.kr/board.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" rel="stylesheet">
 
 <!-- ★ Supabase JS SDK -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="assets/code.js?v=109ec4d9"></script>
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&amp;display=swap">
 <style>
@@ -304,11 +305,9 @@ const MEMBER_SESSION_KEY = 'ktea_member_session';  // mypage 공유
 const SESSION_TTL        = 24 * 60 * 60 * 1000;   // 24시간
 const PER_PAGE           = 10;
 // board.html 전용 관리자 계정 (비밀번호는 해시로만 저장)
-const ADMIN_ID   = 'admin';
-const ADMIN_HASH = '4b94e8bfcf2385d2fb23d757d463fecc7aa0d474bb73105abf10acdc590c2410'; // SHA-256
 </script>
 
-<!--shell-head--><a class="skip" href="#main">본문으로 건너뛰기</a><header id="h"><div class="w"><a class="logo" href="index.html"><img src="images/site/mark.png" alt="" width="44" height="44">한국관광교육연구원</a><nav aria-label="큰 메뉴"><div style="--m:var(--g)"><a href="about.html">연구회</a><ul><li><a href="about.html#about">연구회 소개</a></li><li><a href="about.html#greet">원장 인사말</a></li><li><a href="about.html#walk">백의종군로 탐방</a></li><li><a href="about.html#prog">프로그램</a></li><li><a href="about.html#hist">걸어온 길</a></li><li><a href="about.html#press">언론에 나온 연구원</a></li></ul></div><div style="--m:var(--n)"><a href="yi.html">이순신 장군</a><ul><li><a href="yi.html#day">오늘의 난중일기</a></li><li><a href="yi.html#life">생애</a></li><li><a href="yi.html#man">인간 이순신</a></li><li><a href="yi.html#way">백의종군 120일</a></li><li><a href="yi.html#war">해전 지도</a></li><li><a href="yi.html#art">전략과 전술</a></li><li><a href="yi.html#site">유적지</a></li><li><a href="yi.html#fest">축제</a></li><li><a href="yi.html#quiz">소문과 사실</a></li><li><a href="yi.html#book">근거 자료</a></li></ul></div><div style="--m:var(--o)"><a href="oksan.html">옥산서원</a><ul><li><a href="oksan.html#glance">한눈에 보는 옥산서원</a></li><li><a href="oksan.html#study">선비문화체험</a></li><li><a href="oksan.html#poeun">정몽주와 「단심가」</a></li><li><a href="oksan.html#jeong">정기룡 장군</a></li><li><a href="oksan.html#house">서원 둘러보기</a></li><li><a href="oksan.html#deep">더 깊이 알기</a></li></ul></div><div style="--m:var(--p)"><a href="hadong.html">하동군</a><ul><li><a href="hadong.html#glance">한눈에 보는 하동</a></li><li><a href="hadong.html#go">꼭 가 볼 곳</a></li><li><a href="hadong.html#year">열두 달 축제와 제철 먹거리</a></li><li><a href="hadong.html#eat">꼭 먹어 볼 것</a></li></ul></div><div style="--m:var(--y)"><a href="library.html" aria-current="page">자료실·문의</a><ul><li><a href="library.html#all">자료실</a></li><li><a href="board.html">공지와 탐방 일정</a></li><li><a href="library.html#smat">SMAT 학습</a></li><li><a href="library.html#ask">문의와 탐방 신청</a></li></ul></div></nav><a class="lg" id="lg" href="mypage.html">로그인</a></div></header><!--/shell-head-->
+<!--shell-head--><a class="skip" href="#main">본문으로 건너뛰기</a><header id="h"><div class="w"><a class="logo" href="index.html"><img src="images/site/mark.png" alt="" width="44" height="44">한국관광교육연구원</a><nav aria-label="큰 메뉴"><div style="--m:var(--g)"><a href="about.html">연구회</a><ul><li><a href="about.html#about">연구회 소개</a></li><li><a href="about.html#greet">원장 인사말</a></li><li><a href="about.html#walk">백의종군로 탐방</a></li><li><a href="about.html#prog">프로그램</a></li><li><a href="about.html#hist">걸어온 길</a></li><li><a href="about.html#press">언론에 나온 연구원</a></li></ul></div><div style="--m:var(--n)"><a href="yi.html">이순신 장군</a><ul><li><a href="yi.html#day">오늘의 난중일기</a></li><li><a href="yi.html#life">생애</a></li><li><a href="yi.html#man">인간 이순신</a></li><li><a href="yi.html#way">백의종군 120일</a></li><li><a href="yi.html#war">해전 지도</a></li><li><a href="yi.html#art">전략과 전술</a></li><li><a href="yi.html#site">유적지</a></li><li><a href="yi.html#fest">축제</a></li><li><a href="yi.html#quiz">소문과 사실</a></li><li><a href="yi.html#book">근거 자료</a></li></ul></div><div style="--m:var(--o)"><a href="oksan.html">옥산서원</a><ul><li><a href="oksan.html#glance">한눈에 보는 옥산서원</a></li><li><a href="oksan.html#study">선비문화체험</a></li><li><a href="oksan.html#poeun">정몽주와 「단심가」</a></li><li><a href="oksan.html#jeong">정기룡 장군</a></li><li><a href="oksan.html#house">서원 둘러보기</a></li><li><a href="oksan.html#deep">더 깊이 알기</a></li></ul></div><div style="--m:var(--p)"><a href="hadong.html">하동군</a><ul><li><a href="hadong.html#glance">한눈에 보는 하동</a></li><li><a href="hadong.html#go">꼭 가 볼 곳</a></li><li><a href="hadong.html#year">열두 달 축제와 제철 먹거리</a></li><li><a href="hadong.html#eat">꼭 먹어 볼 것</a></li></ul></div><div style="--m:var(--y)"><a href="library.html" aria-current="page">자료실·문의</a><ul><li><a href="library.html#all">자료실</a></li><li><a href="board.html">공지와 탐방 일정</a></li><li><a href="library.html#smat">SMAT 학습</a></li><li><a href="library.html#ask">문의와 탐방 신청</a></li></ul></div></nav><a class="lg" id="lg" href="mypage.html">이용 코드</a></div></header><!--/shell-head-->
 
 <div class="admin-bar" id="adminBar">
   <div style="display:flex;align-items:center;">
@@ -317,7 +316,6 @@ const ADMIN_HASH = '4b94e8bfcf2385d2fb23d757d463fecc7aa0d474bb73105abf10acdc590c
   </div>
   <div class="admin-bar-right">
     <button class="btn-write" onclick="onWriteClick(curTab)">새 글 작성</button>
-    <button class="btn-logout" id="btnAdminPwChange" style="display:none" onclick="openAdminPwModal()">비번 변경</button>
     <button class="btn-logout" onclick="doLogout()">로그아웃</button>
   </div>
 </div>
@@ -467,18 +465,18 @@ const ADMIN_HASH = '4b94e8bfcf2385d2fb23d757d463fecc7aa0d474bb73105abf10acdc590c
   <div class="modal">
     <div class="login-head">
       <button class="modal-close" onclick="closeModal('loginModal')">✕</button>
-      <h2>로그인</h2>
-      <p>관리자 전용 화면입니다.</p>
+      <h2>관리자 로그인</h2>
+      <p>글을 올리고 고치는 관리자만 써요.</p>
     </div>
     <div class="login-body">
       <div class="form-group">
-        <label class="form-label">이메일 또는 관리자 ID</label>
-        <input class="form-input" type="text" id="lid" placeholder="이메일 주소 또는 ID 입력" autocomplete="username">
+        <label class="form-label">이메일</label>
+        <input class="form-input" type="text" id="lid" placeholder="이메일 주소" autocomplete="username">
       </div>
       <div class="form-group">
         <label class="form-label">비밀번호</label>
         <input class="form-input" type="password" id="lpw" placeholder="비밀번호" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
-        <div class="form-error" id="lerr">아이디·비밀번호가 올바르지 않거나 승인 대기 중입니다.</div>
+        <div class="form-error" id="lerr">관리자 이메일과 비밀번호를 확인해 주세요.</div>
       </div>
       <button class="btn-login" id="btnBoardLogin" onclick="doLogin()">로그인</button>
     </div>
@@ -486,38 +484,6 @@ const ADMIN_HASH = '4b94e8bfcf2385d2fb23d757d463fecc7aa0d474bb73105abf10acdc590c
 </div>
 
 <!-- ════ ADMIN PASSWORD CHANGE ════ -->
-<div class="overlay" id="adminPwModal" onclick="if(event.target===this)closeModal('adminPwModal')">
-  <div class="modal" style="max-width:420px;">
-    <div class="login-head">
-      <button class="modal-close" onclick="closeModal('adminPwModal')">✕</button>
-      <h2>관리자 비밀번호 변경</h2>
-      <p>board.html 전용 admin 계정 비밀번호를 변경합니다.</p>
-    </div>
-    <div class="login-body">
-      <div class="form-group">
-        <label class="form-label">현재 비밀번호</label>
-        <input class="form-input" type="password" id="apwCurrent" placeholder="현재 비밀번호 입력">
-        <div class="form-error" id="apwCurrentErr">현재 비밀번호가 올바르지 않습니다.</div>
-      </div>
-      <div class="form-group">
-        <label class="form-label">새 비밀번호 (6자 이상)</label>
-        <input class="form-input" type="password" id="apwNew" placeholder="새 비밀번호">
-        <div class="form-error" id="apwNewErr">6자 이상 입력해 주세요.</div>
-      </div>
-      <div class="form-group">
-        <label class="form-label">새 비밀번호 확인</label>
-        <input class="form-input" type="password" id="apwNew2" placeholder="새 비밀번호 재입력" onkeydown="if(event.key==='Enter')changeAdminPw()">
-        <div class="form-error" id="apwNew2Err">비밀번호가 일치하지 않습니다.</div>
-      </div>
-      <button class="btn-login" onclick="changeAdminPw()">비밀번호 변경</button>
-      <p style="font-size:14.5px;color:var(--ink-soft);text-align:center;margin-top:14px;line-height:1.8;">
-        ⚠ 변경 후 board.html 파일을 GitHub에 다시 업로드해야 적용됩니다.<br>
-        변경된 비밀번호를 안전한 곳에 메모해 두세요.
-      </p>
-    </div>
-  </div>
-</div>
-
 <!-- ════ WRITE ════ -->
 <div class="overlay" id="writeModal" onclick="if(event.target===this)closeModal('writeModal')">
   <div class="modal">
@@ -553,16 +519,16 @@ const ADMIN_HASH = '4b94e8bfcf2385d2fb23d757d463fecc7aa0d474bb73105abf10acdc590c
         <div style="display:flex;flex-direction:column;gap:10px;">
           <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:16.5px;color:var(--ink-mid);background:#fff;border:1px solid var(--line,rgba(13,31,60,.12));border-radius:6px;padding:10px 14px;">
             <input type="radio" name="visibility" id="visMembers" value="members" checked style="accent-color:var(--navy,#0d1f3c);width:16px;height:16px;flex-shrink:0;">
-            <span>👥 <strong>회원 전용</strong> <span style="font-size:14.5px;color:var(--ink-soft);">(로그인 회원만 읽기 가능 — 기본값)</span></span>
+            <span><strong>이용 코드로 열람</strong> <span style="font-size:14.5px;color:var(--ink-soft);">(코드를 넣은 사람만 읽을 수 있음, 기본값)</span></span>
           </label>
           <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:16.5px;color:var(--ink-mid);background:#fff;border:1px solid var(--line,rgba(13,31,60,.12));border-radius:6px;padding:10px 14px;">
             <input type="radio" name="visibility" id="visPublic" value="public" style="accent-color:var(--navy,#0d1f3c);width:16px;height:16px;flex-shrink:0;">
-            <span>🌐 <strong>전체 공개</strong> <span style="font-size:14.5px;color:var(--ink-soft);">(로그인 없이 누구나 목록·내용 모두 열람)</span></span>
+            <span>🌐 <strong>전체 공개</strong> <span style="font-size:14.5px;color:var(--ink-soft);">(누구나 목록과 내용을 볼 수 있음)</span></span>
           </label>
         </div>
         <!-- 기존 select는 JS 호환성 유지용으로 숨김 처리 -->
         <select id="wVisibility" style="display:none;">
-          <option value="members">회원 전용</option>
+          <option value="members">이용 코드로 열람</option>
           <option value="public">전체 공개</option>
         </select>
       </div>
@@ -611,22 +577,19 @@ const ADMIN_HASH = '4b94e8bfcf2385d2fb23d757d463fecc7aa0d474bb73105abf10acdc590c
 <div class="overlay" id="loginRequiredModal" onclick="if(event.target===this)closeModal('loginRequiredModal')">
   <div class="modal" style="max-width:420px;">
     <div class="login-head">
-      <button class="modal-close" onclick="closeModal('loginRequiredModal')">✕</button>
-      <h2>로그인이 필요합니다</h2>
-      <p>글 내용 확인 및 첨부파일 열람은 로그인한 회원에게만 제공됩니다.</p>
+      <button class="modal-close" aria-label="닫기" onclick="closeModal('loginRequiredModal')">✕</button>
+      <h2>이용 코드를 넣어 주세요</h2>
+      <p>코드 하나로 자료실과 첨부 파일이 모두 열려요.</p>
     </div>
-    <div class="login-body" style="display:flex;flex-direction:column;gap:12px;">
-      <button class="btn-login" onclick="closeModal('loginRequiredModal');openModal('loginModal')">
-        로그인하기
-      </button>
-      <a href="mypage.html" style="display:block;text-align:center;background:var(--cream);color:var(--hadon);border:1px solid var(--hadon);padding:12px;border-radius:3px;font-size:16.5px;font-weight:700;text-decoration:none;">
-        회원가입 신청하기
-      </a>
-      <p style="font-size:14.5px;color:var(--ink-soft);text-align:center;line-height:1.7;">
-        탐방 신청은 로그인 없이도 가능합니다.<br>
-        <a href="index.html#contact" style="color:var(--hadon);font-weight:700;">→ 탐방 신청 바로가기</a>
-      </p>
-    </div>
+    <form class="login-body" onsubmit="useCode(event)">
+      <div class="form-group">
+        <label class="form-label" for="kcIn">이용 코드 여덟 자리</label>
+        <input class="form-input" type="text" id="kcIn" placeholder="예: ABCD-2345" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="14" style="font-size:20px;letter-spacing:.08em;text-align:center;text-transform:uppercase">
+        <div class="form-error" id="kcErr" role="alert"></div>
+      </div>
+      <button class="btn-login" id="kcBtn">자료 열기</button>
+      <p style="font-size:15px;color:var(--ink-soft);text-align:center;margin-top:14px;line-height:1.7;">코드는 연구원이 학교와 수강생께 드려요.<br><a href="library.html#ask" style="color:var(--sky-deep);font-weight:700">코드 문의하기</a></p>
+    </form>
   </div>
 </div>
 
@@ -648,10 +611,10 @@ const ADMIN_HASH = '4b94e8bfcf2385d2fb23d757d463fecc7aa0d474bb73105abf10acdc590c
       </div>
       <button class="btn-login" onclick="checkPostPw()">확인</button>
       <div style="text-align:center;margin-top:14px;padding-top:14px;border-top:1px solid var(--border);">
-        <span style="font-size:14.5px;color:var(--ink-soft);">회원이시면 로그인으로 바로 확인하세요</span><br>
+        <span style="font-size:14.5px;color:var(--ink-soft);">연구원 관리자라면 로그인해서 볼 수 있어요</span><br>
         <button onclick="closeModal('postPwModal');openModal('loginModal')"
           style="margin-top:8px;background:var(--cream);color:var(--hadon);border:1px solid var(--hadon);padding:8px 20px;border-radius:3px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Noto Sans KR',sans-serif;">
-          로그인하기
+          관리자 로그인
         </button>
       </div>
     </div>
@@ -660,7 +623,7 @@ const ADMIN_HASH = '4b94e8bfcf2385d2fb23d757d463fecc7aa0d474bb73105abf10acdc590c
 
 <div class="toast" id="toast"></div>
 
-<!--shell-foot--><footer id="f"><div class="w"><div><b>사단법인 한국관광교육연구원</b><p>대표 팽현호 · 설립허가 제2010-1호(경상남도지사) · <span>고유번호 608-82-14416</span> · <span>법인등록번호 190121-0003174</span><br>경남 하동군 옥종면 옥종중앙길 132 (옥종관 1층) · <a href="tel:010-2786-7822">전화 문의</a> · <a href="mailto:phyunhoo@naver.com">phyunhoo@naver.com</a></p></div><div class="fl"><a href="library.html#ask">문의하기</a><a href="mypage.html">회원 가입</a><a href="library.html#credit">그림과 사진 출처</a></div></div></footer><nav id="tb" aria-label="아래 메뉴"><a href="index.html" style="--m:var(--ink)">처음</a><a href="about.html" style="--m:var(--g)">연구회</a><a href="yi.html" style="--m:var(--n)">이순신</a><a href="oksan.html" style="--m:var(--o)">옥산서원</a><a href="hadong.html" style="--m:var(--p)">하동</a><a href="library.html" aria-current="page" style="--m:var(--y)">자료·문의</a></nav><div id="t" role="status"></div><!--/shell-foot-->
+<!--shell-foot--><footer id="f"><div class="w"><div><b>사단법인 한국관광교육연구원</b><p>대표 팽현호 · 설립허가 제2010-1호(경상남도지사) · <span>고유번호 608-82-14416</span> · <span>법인등록번호 190121-0003174</span><br>경남 하동군 옥종면 옥종중앙길 132 (옥종관 1층) · <a href="tel:010-2786-7822">전화 문의</a> · <a href="mailto:phyunhoo@naver.com">phyunhoo@naver.com</a></p></div><div class="fl"><a href="library.html#ask">문의하기</a><a href="mypage.html">이용 코드</a><a href="library.html#credit">그림과 사진 출처</a></div></div></footer><nav id="tb" aria-label="아래 메뉴"><a href="index.html" style="--m:var(--ink)">처음</a><a href="about.html" style="--m:var(--g)">연구회</a><a href="yi.html" style="--m:var(--n)">이순신</a><a href="oksan.html" style="--m:var(--o)">옥산서원</a><a href="hadong.html" style="--m:var(--p)">하동</a><a href="library.html" aria-current="page" style="--m:var(--y)">자료·문의</a></nav><div id="t" role="status"></div><!--/shell-foot-->
 
 <script>
 /* ═══════════════════════════════════════
@@ -673,10 +636,11 @@ const db = createClient(SUPA_URL, SUPA_KEY);
    STATE
 ═══════════════════════════════════════ */
 let isAdmin      = false;   // board 전용 관리자(ID/PW)
-let curMember    = null;    // mypage 로그인 회원 객체
+let curMember    = null;    // 로그인한 관리자
 let curTab       = 'notice';
 let curPage      = { notice:1, program:1, archive:1 };
-let pwVerifiedPostId = null; // 비밀번호 인증 완료된 글 ID (탐방일정 비회원 수정용)
+let pwVerifiedHash = null;   // 비밀번호 인증에 쓴 값
+let pwVerifiedPostId = null; // 비밀번호 인증 완료된 글 ID (신청하신 분 수정용)
 let pendingFiles  = [];
 let existingFiles = [];
 
@@ -693,25 +657,31 @@ function loadAdminSession()  {
   } catch(e) { return false; }
 }
 
-/* ── mypage 회원 세션 복원 ── */
+/* ── 관리자 세션 복원 ── */
 function loadMemberSession() {
   try {
     const s = localStorage.getItem(MEMBER_SESSION_KEY);
     if (!s) return;
     const { user, ts } = JSON.parse(s);
-    if (Date.now() - ts < SESSION_TTL) curMember = user;
+    if (Date.now() - ts < SESSION_TTL && user.login_token && user.role === 'admin') curMember = user;
     else localStorage.removeItem(MEMBER_SESSION_KEY);
   } catch(e) {}
 }
 
+/* ── 로그인 표식과 화면에 넣을 글 다듬기 ── */
+const tk  = () => curMember?.login_token || KC.token();
+const esc = s => String(s??'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pwOf = id => pwVerifiedPostId === Number(id) ? pwVerifiedHash : null;
+async function call(name, args) { const { data, error } = await db.rpc(name, args); if (error) throw new Error(error.message); return data; }
+
 /* ── 권한 헬퍼 ── */
 function canAdmin()         { return isAdmin || (curMember && curMember.role === 'admin'); }
-function canWrite()         { return canAdmin() || (curMember && curMember.role === 'member'); }
+function canWrite()         { return !!canAdmin(); }
+function canRead()          { return canAdmin() || !!KC.pass(); }   // 이용 코드로 열람
 function canEditPost(post)  {
   if (canAdmin()) return true;
   if (pwVerifiedPostId === post.id) return true;   // 비밀번호 인증 완료
-  if (!curMember) return false;
-  return post.author_email === curMember.email;
+  return false;
 }
 function currentUserName()  { return curMember ? curMember.name : (isAdmin ? '관리자' : ''); }
 function currentUserEmail() { return curMember ? curMember.email : ''; }
@@ -744,26 +714,13 @@ async function loadBoard(board) {
   // (내용 열람 권한은 openDetail에서 별도 체크)
 
   // count
-  let cntQ = db.from('posts').select('id', { count:'exact', head:true }).eq('board', board);
-  if (q) cntQ = cntQ.ilike('title', `%${q}%`);
-  const { count } = await cntQ;
-  document.getElementById('cnt-' + board).textContent = count || 0;
-  document.getElementById('sc-' + board).textContent  = count || 0;
-
-  // fetch page
   const page = curPage[board] || 1;
   const from = (page-1)*PER_PAGE;
-  const to   = from + PER_PAGE - 1;
-
-  let dataQ = db.from('posts').select('*, files(id,name,size,storage_path)')
-    .eq('board', board)
-    .order('pin', { ascending:false })
-    .order('created_at', { ascending:false })
-    .range(from, to);
-  if (q) dataQ = dataQ.ilike('title', `%${q}%`);
-
-  const { data, error } = await dataQ;
+  const { data: res, error } = await db.rpc('ktb_list', { p_token: tk(), p_board: board, p_q: q || '', p_from: from, p_n: PER_PAGE });
   if (error) { showErr(board, error.message); return; }
+  const data = res.rows, count = res.count;
+  document.getElementById('cnt-' + board).textContent = count || 0;
+  document.getElementById('sc-' + board).textContent  = count || 0;
 
   if (board === 'archive') renderArchive(data || [], count || 0, page);
   else renderTable(board, data || [], count || 0, page);
@@ -800,14 +757,14 @@ function renderTable(board, rows, total, page) {
   let html = '';
   rows.forEach((p, i) => {
     const num    = p.pin ? `<span class="pin-icon">📌</span>` : (startNo - i);
-    const badge  = `<span class="badge ${CAT_CLS[p.cat]||'badge-prog'}">${CAT_LBL[p.cat]||p.cat}</span>`;
+    const badge  = `<span class="badge ${CAT_CLS[p.cat]||'badge-prog'}">${CAT_LBL[p.cat]||esc(p.cat)}</span>`;
     const isNew  = isNewDate(p.date||p.created_at);
     const newMk  = isNew ? `<span class="badge-new">NEW</span>` : '';
-    const strong = p.pin ? `<strong>${p.title}</strong>` : p.title;
+    const strong = p.pin ? `<strong>${esc(p.title)}</strong>` : esc(p.title);
     const hasFile= p.files && p.files.length ? ' 📎' : '';
     const lockMk = p.board === 'program'
       ? ' <span style="font-size:11px;color:var(--moss);" title="비밀번호로 내용 확인">🔒</span>'
-      : (p.visibility === 'members' ? ' <span style="font-size:11px;color:var(--moss);" title="회원 전용">🔒</span>' : '');
+      : (p.visibility === 'members' ? ' <span style="font-size:11px;color:var(--moss);" title="이용 코드로 열람">🔒</span>' : '');
     const d      = board==='program' ? (p.extra1||p.date||'') : (p.date||'');
     const v2     = board==='program' ? (p.extra2||'-') : (p.views||0);
     const canEdit = canEditPost(p);
@@ -818,8 +775,8 @@ function renderTable(board, rows, total, page) {
       <td class="cn">${num}</td>
       <td>${badge}</td>
       <td><span class="title-link" onclick="openDetail(${p.id})">${strong}${hasFile}${lockMk}${newMk}</span></td>
-      <td class="cd">${d}</td>
-      <td class="cv">${v2}</td>
+      <td class="cd">${esc(d)}</td>
+      <td class="cv">${esc(v2)}</td>
       <td class="ca">${acts}</td>
     </tr>`;
   });
@@ -833,29 +790,23 @@ function renderTable(board, rows, total, page) {
 const ICON_MAP = {pdf:'fi-pdf',hwp:'fi-doc',doc:'fi-doc',docx:'fi-doc',xls:'fi-doc',xlsx:'fi-doc',jpg:'fi-img',jpeg:'fi-img',png:'fi-img',gif:'fi-img'};
 const EMOJI_MAP = {pdf:'📄',hwp:'📋',doc:'📋',docx:'📋',xls:'📊',xlsx:'📊',jpg:'🖼',jpeg:'🖼',png:'🖼',gif:'🖼',zip:'📦'};
 
-/* ═══════════════════════════════════════
-   자료실 비로그인 안내 화면
-═══════════════════════════════════════ */
-function archiveLoginWall() {
-  return `
-  <div style="border-top:2px solid var(--hadon);padding:52px 20px 40px;text-align:center;">
-    <div style="font-size:36px;margin-bottom:16px;">🔒</div>
-    <h3 style="font-family:'Nanum Myeongjo',serif;font-size:1.2rem;color:var(--ink);margin-bottom:8px;">자료실은 회원 전용 공간입니다</h3>
-    <p style="color:var(--ink-soft);font-size:14px;line-height:1.8;margin-bottom:24px;">
-      학습자료, 행사 사진 등 자료실 콘텐츠는<br>
-      로그인한 회원에게만 제공됩니다.
-    </p>
-    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
-      <button onclick="openModal('loginModal')"
-        style="background:var(--hadon);color:white;border:none;padding:11px 28px;border-radius:4px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Noto Sans KR',sans-serif;">
-        🔐 로그인하기
-      </button>
-      <a href="mypage.html"
-        style="display:inline-block;background:var(--cream);color:var(--hadon);border:1px solid var(--hadon);padding:11px 28px;border-radius:4px;font-size:14px;font-weight:700;text-decoration:none;">
-        ✏ 회원가입 신청
-      </a>
-    </div>
-  </div>`;
+/* 이용 코드 넣기: 맞으면 보려던 글을 이어서 엽니다 */
+let codeNext = null;
+function askCode(id) {
+  codeNext = id || null; closeDetail();
+  document.getElementById('kcIn').value = ''; document.getElementById('kcErr').classList.remove('show');
+  openModal('loginRequiredModal'); setTimeout(() => document.getElementById('kcIn').focus(), 60);
+}
+async function useCode(e) {
+  e.preventDefault();
+  const err = document.getElementById('kcErr'), btn = document.getElementById('kcBtn'); btn.disabled = true; err.classList.remove('show');
+  try {
+    const r = await KC.open(document.getElementById('kcIn').value);
+    if (r !== true) { err.textContent = r; err.classList.add('show'); return; }
+    closeModal('loginRequiredModal'); await loadBoard(curTab); showToast('열렸어요. 이제 자료를 볼 수 있어요.');
+    if (codeNext) openDetail(codeNext); codeNext = null;
+  } catch (x) { err.textContent = '연결이 고르지 않아요. 잠시 뒤 다시 넣어 주세요.'; err.classList.add('show'); }
+  finally { btn.disabled = false; }
 }
 
 function renderArchive(rows, total, page) {
@@ -875,14 +826,14 @@ function renderArchive(rows, total, page) {
 
     let dlBtn = '';
     if (firstFile) {
-      if (!canWrite()) {
-        // 비로그인 — 파일 버튼 대신 로그인 유도
-        dlBtn = `<button class="file-dl-btn" onclick="openModal('loginRequiredModal')"
+      if (!canRead()) {
+        // 코드 없음 — 파일 버튼 대신 코드 안내
+        dlBtn = `<button class="file-dl-btn" onclick="askCode(${p.id})"
                    style="border:none;cursor:pointer;font-family:'Noto Sans KR',sans-serif;background:var(--cream);color:var(--hadon);border:1px solid var(--hadon);">
-                   🔒 로그인 후 열람
+                   이용 코드로 열기
                  </button>`;
       } else {
-        // 회원·관리자 — 파일 형식별 버튼 표시
+        // 코드·관리자 — 파일 형식별 버튼 표시
         const inlineExts = ['jpg','jpeg','png','gif','webp','bmp','svg'];
         const googleExts = ['pdf','doc','docx','xls','xlsx','ppt','pptx'];
         const fileUrl    = getFileUrl(firstFile.storage_path);
@@ -892,11 +843,11 @@ function renderArchive(rows, total, page) {
         } else if (inlineExts.includes(ext)) {
           dlBtn = `<a class="file-dl-btn" href="${fileUrl}" target="_blank">📂 열기</a>`;
         } else if (ARCHIVE_ONLY_EXTS.includes(ext)) {
-          const safeName = (firstFile.name||'file').replace(/'/g,"\\'");
-          dlBtn = `<a class="file-dl-btn" href="${fileUrl}" download="${firstFile.name}">⬇ 내려받기</a>` +
+          const safeName = esc((firstFile.name||'file').replace(/[\\']/g,''));
+          dlBtn = `<a class="file-dl-btn" href="${fileUrl}" download="${esc(firstFile.name)}">⬇ 내려받기</a>` +
                   `<button class="file-dl-btn" onclick="copyFileUrl('${fileUrl}','${safeName}')" style="border:none;cursor:pointer;font-family:'Noto Sans KR',sans-serif;">📋 URL복사</button>`;
         } else {
-          dlBtn = `<a class="file-dl-btn" href="${fileUrl}" target="_blank" download="${firstFile.name}">⬇ 다운로드</a>`;
+          dlBtn = `<a class="file-dl-btn" href="${fileUrl}" target="_blank" download="${esc(firstFile.name)}">⬇ 다운로드</a>`;
         }
       }
     }
@@ -909,8 +860,8 @@ function renderArchive(rows, total, page) {
       <div class="file-item">
         <div class="file-icon-wrap ${ic}">${em}</div>
         <div class="file-info">
-          <div class="file-title" onclick="openDetail(${p.id})">${p.title}</div>
-          <div class="file-meta"><span>${p.extra1||'자료'}</span><span>${p.extra2||p.date||''}</span>${firstFile?`<span>${fmtSize(firstFile.size)}</span>`:''}</div>
+          <div class="file-title" onclick="openDetail(${p.id})">${esc(p.title)}</div>
+          <div class="file-meta"><span>${esc(p.extra1||'자료')}</span><span>${esc(p.extra2||p.date||'')}</span>${firstFile?`<span>${fmtSize(firstFile.size)}</span>`:''}</div>
         </div>
         <div class="file-actions">${dlBtn}${acts}</div>
       </div>`;
@@ -949,7 +900,7 @@ async function openPDF(url, name) {
 /* ── 파일 종류별 렌더링 ── */
 function renderFileItem(f) {
   const url  = getFileUrl(f.storage_path);
-  const name = f.name || '';
+  const name = esc(f.name || '');
   const ext  = name.split('.').pop().toLowerCase();
   const size = fmtSize(f.size);
 
@@ -1112,7 +1063,7 @@ function fmtSize(b) {
    DETAIL VIEW
 ═══════════════════════════════════════ */
 async function openDetail(id) {
-  const { data:p } = await db.from('posts').select('*, files(id,name,size,storage_path)').eq('id',id).single();
+  const { data:p } = await db.rpc('ktb_get', { p_token: tk(), p_id: id, p_pw: pwOf(id) });
   if (!p) return;
 
   // ── 관리자: 모든 게시판 전체 허용 ──
@@ -1124,37 +1075,37 @@ async function openDetail(id) {
   // ── 공지사항: visibility에 따라 열람 권한 분기 ──
   if (p.board === 'notice') {
     if (p.visibility === 'public') {
-      // 전체 공개 → 비로그인도 내용 열람 가능 (수정/삭제는 로그인 필요)
+      // 전체 공개 → 누구나 내용 열람 가능 (수정/삭제는 관리자)
       showDetailData(p, canEditPost(p));
       return;
     }
-    // 회원 전용 → 로그인 필요
-    if (!canWrite()) {
-      openModal('loginRequiredModal');
+    // 이용 코드 필요
+    if (!canRead()) {
+      askCode(p.id);
       return;
     }
     showDetailData(p, canEditPost(p));
     return;
   }
 
-  // ── 자료실: 회원만 내용 열람 가능 ──
+  // ── 자료실: 이용 코드로 열람 ──
   if (p.board === 'archive') {
-    if (!canWrite()) {
-      openModal('loginRequiredModal');
+    if (!canRead()) {
+      askCode(p.id);
       return;
     }
     showDetailData(p, canEditPost(p));
     return;
   }
 
-  // ── 탐방일정(program): 비밀번호 또는 회원 로그인 ──
+  // ── 탐방일정(program): 신청 비밀번호 또는 이용 코드 ──
   if (p.board === 'program') {
-    // 회원 로그인 상태 → 내용 확인만 (수정/삭제 불가, 관리자 제외)
-    if (canWrite()) {
+    // 이용 코드로 연 상태 → 내용 확인만 (수정/삭제 불가, 관리자 제외)
+    if (canRead()) {
       showDetailData(p, false);  // 내용만, 수정/삭제 버튼 없음
       return;
     }
-    // 비로그인 → 비밀번호 확인 팝업
+    // 코드 없음 → 비밀번호 확인 팝업
     if (!p.post_password) {
       // 비밀번호 없는 구 데이터
       showToast('이 글은 관리자만 열람할 수 있습니다.', true);
@@ -1184,10 +1135,10 @@ async function checkPostPw() {
 
   // SHA-256 해시 후 비교
   const hash = await sha256(pw);
-  const { data:p } = await db.from('posts').select('*, files(id,name,size,storage_path)').eq('id',id).single();
+  const { data:p } = await db.rpc('ktb_get', { p_token: tk(), p_id: id, p_pw: hash });
   if (!p) return;
 
-  if (p.post_password && p.post_password !== hash) {
+  if (p.level !== 'edit') {
     err.classList.add('show');
     document.getElementById('ppInput').value = '';
     document.getElementById('ppInput').focus();
@@ -1195,6 +1146,7 @@ async function checkPostPw() {
   }
 
   // 비밀번호 일치 → 상세 보기 + 수정 가능
+  pwVerifiedHash = hash;
   pwVerifiedPostId = p.id;   // 비밀번호 인증 완료 기록
   closeModal('postPwModal');
   showDetailData(p, true); // true = 수정 허용
@@ -1202,28 +1154,28 @@ async function checkPostPw() {
 
 function showDetailData(p, canEdit) {
   // 조회수 증가
-  db.rpc('increment_views', { post_id: p.id }).then(()=>{});
+  db.rpc('ktb_view', { p_id: p.id }).then(()=>{});
 
   document.getElementById('dCat').textContent   = CAT_LBL[p.cat]||p.cat;
   document.getElementById('dTitle').textContent = p.title;
   document.getElementById('dMeta').textContent  = `등록일 ${p.date||''}` + (p.board!=='archive' ? ` · 조회 ${p.views||0}` : '');
   document.getElementById('dBody').textContent  = p.body;
 
-  // 첨부파일: 공지·자료실은 회원+관리자만 / 탐방일정은 비밀번호 인증 or 회원
+  // 첨부파일: 공지·자료실은 이용 코드 / 탐방일정은 비밀번호 인증 또는 이용 코드
   const attachEl = document.getElementById('dAttach');
   const listEl   = document.getElementById('dAttachList');
-  const canSeeFiles = canAdmin() || canWrite() || (p.board === 'program' && pwVerifiedPostId === p.id);
+  const canSeeFiles = canRead() || (p.board === 'program' && pwVerifiedPostId === p.id);
   if (p.files && p.files.length && canSeeFiles) {
     attachEl.style.display='block';
     listEl.innerHTML = p.files.map(f => renderFileItem(f)).join('');
   } else if (p.files && p.files.length && !canSeeFiles) {
-    // 비로그인: 파일 있음 안내만 표시
+    // 코드 없음: 파일 있음 안내만 표시
     attachEl.style.display='block';
     listEl.innerHTML = `<div style="padding:12px 0;color:var(--ink-soft);font-size:13.5px;">
-      🔒 첨부파일은 로그인 회원만 내려받을 수 있습니다.
-      <button onclick="closeDetail();openModal('loginRequiredModal')"
+      첨부 파일은 이용 코드를 넣으면 열 수 있어요.
+      <button onclick="askCode(${p.id})"
         style="margin-left:12px;background:var(--hadon);color:#fff;border:none;padding:5px 14px;border-radius:3px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:'Noto Sans KR',sans-serif;">
-        🔐 로그인
+        이용 코드 넣기
       </button>
     </div>`;
   } else {
@@ -1299,7 +1251,7 @@ function switchTab(id, el) {
    ADMIN AUTH
 ═══════════════════════════════════════ */
 function onAdminClick() {
-  if (canAdmin() || canWrite()) doLogout();
+  if (canAdmin()) doLogout();
   else openModal('loginModal');
 }
 
@@ -1315,13 +1267,13 @@ async function doLogin() {
   err.classList.remove('show');
 
   try {
-    // ① 이메일 로그인 — Supabase members 테이블 (kbe, phyunhoo, 일반 회원 모두)
+    // ① 이메일 로그인 — Supabase members 테이블 (관리자만)
     if (input.includes('@')) {
       const pwHash = await sha256(pw);
       const { data: user } = await db.rpc('ktm_login', { p_email: input, p_pw_hash: pwHash });
       if (user) {
-        if (user.role === 'pending') {
-          err.textContent = '승인 대기 중입니다. 관리자 승인 후 이용 가능합니다.';
+        if (user.role !== 'admin') {
+          err.textContent = '회원 로그인은 이용 코드로 바뀌었어요. 자료는 이용 코드로 열어 주세요.';
           err.classList.add('show');
           return;
         }
@@ -1335,27 +1287,12 @@ async function doLogin() {
         showToast(`${user.name}님으로 로그인되었습니다.`);
         return;
       }
-      err.textContent = '이메일·비밀번호 불일치 또는 승인 대기 중입니다.';
+      err.textContent = '관리자 이메일과 비밀번호가 맞지 않습니다.';
       err.classList.add('show');
       return;
     }
 
-    // ② ID/PW 로그인 — board 전용 admin 계정 (해시 비교)
-    if (input === ADMIN_ID) {
-      const pwHash = await sha256(pw);
-      if (pwHash === ADMIN_HASH) {
-        isAdmin = true;
-        saveAdminSession();
-        closeModal('loginModal');
-        document.getElementById('lid').value = '';
-        document.getElementById('lpw').value = '';
-        updateAdminUI();
-        showToast('관리자로 로그인되었습니다.');
-        return;
-      }
-    }
-
-    err.textContent = '아이디·비밀번호가 올바르지 않습니다.';
+    err.textContent = '이메일 주소로 로그인해 주세요.';
     err.classList.add('show');
     document.getElementById('lpw').value = '';
     document.getElementById('lpw').focus();
@@ -1389,72 +1326,33 @@ function updateAdminUI() {
     document.querySelector('.admin-bar-text').textContent =
       curMember ? `${curMember.name}(${curMember.email}) — 전체 글 작성·수정·삭제 가능` :
                   '관리자 모드 활성 — 전체 글 작성·수정·삭제 가능';
-  } else if (canW && curMember) {
-    bar.classList.add('visible');
-    btn.textContent = `✏ ${curMember.name}`; btn.classList.add('logged');
-    document.querySelector('.admin-bar-text').textContent =
-      `${curMember.name}님 — 글 작성 및 본인 글 수정·삭제 가능`;
   } else {
     bar.classList.remove('visible');
-    btn.textContent = curMember ? `👤 ${curMember.name}` : '🔐 관리자';
+    btn.textContent = '관리자';
     btn.classList.remove('logged');
   }
 
-  // 관리 컬럼 헤더 (로그인 사용자만)
+  // 관리 컬럼 헤더 (관리자만)
   ['notice','program','archive'].forEach(b => {
     const th = document.getElementById('th-a-'+b);
     if (th) th.style.display = canW ? '' : 'none';
   });
-  // admin 전용 비번 변경 버튼
-  const pwBtn = document.getElementById('btnAdminPwChange');
-  if (pwBtn) pwBtn.style.display = isAdmin ? 'inline-block' : 'none';
+
+  // 글쓰기 단추는 관리자에게만, 탐방 일정에서는 신청 화면으로 이어집니다
+  document.getElementById('wb-notice').hidden = document.getElementById('wb-archive').hidden = !canW;
+  document.getElementById('wb-program').textContent = canW ? '글쓰기' : '탐방 신청하기';
 
   loadBoard(curTab);
 }
 
 /* ═══════════════════════════════════════
-   WRITE CLICK — 로그인 여부 확인 후 처리
+   WRITE CLICK — 관리자는 글쓰기, 그 밖은 신청 화면
 ═══════════════════════════════════════ */
 function onWriteClick(board) {
   if (canWrite()) {
     openWrite(board, null);
   } else {
-    openModal('loginRequiredModal');
-  }
-}
-
-/* ═══════════════════════════════════════
-   ADMIN 비밀번호 변경 (board.html 전용)
-═══════════════════════════════════════ */
-function openAdminPwModal() {
-  document.getElementById('apwCurrent').value = '';
-  document.getElementById('apwNew').value     = '';
-  document.getElementById('apwNew2').value    = '';
-  ['apwCurrentErr','apwNewErr','apwNew2Err'].forEach(id =>
-    document.getElementById(id).classList.remove('show'));
-  openModal('adminPwModal');
-}
-
-async function changeAdminPw() {
-  const cur  = document.getElementById('apwCurrent').value;
-  const nw   = document.getElementById('apwNew').value;
-  const nw2  = document.getElementById('apwNew2').value;
-
-  const setE = (id, show) => document.getElementById(id).classList.toggle('show', show);
-
-  // 현재 비밀번호 해시 비교
-  const curHash = await sha256(cur);
-  setE('apwCurrentErr', curHash !== ADMIN_HASH);
-  setE('apwNewErr',     nw.length < 6);
-  setE('apwNew2Err',    nw !== nw2);
-  if (curHash !== ADMIN_HASH || nw.length < 6 || nw !== nw2) return;
-
-  const newHash = await sha256(nw);
-  closeModal('adminPwModal');
-
-  const msg = `비밀번호 변경 방법\n\n1. board.html 을 메모장으로 열기\n2. Ctrl+F → 아래 해시값 검색:\n   4b94e8bfcf2385d2fb23d757d463fecc7aa0d474bb73105abf10acdc590c2410\n3. 새 해시값으로 교체:\n   ${newHash}\n4. 저장 후 GitHub 재업로드\n\n새 해시값을 클립보드에 복사하시겠습니까?`;
-  if (confirm(msg)) {
-    navigator.clipboard.writeText(newHash).then(() => showToast('새 해시값이 클립보드에 복사되었습니다.'));
+    if (board === 'program') location.href = 'library.html#ask'; else openModal('loginModal');
   }
 }
 
@@ -1465,13 +1363,13 @@ async function openWrite(board, editId) {
   const isPwVerified = editId && pwVerifiedPostId === parseInt(editId);
   if (editId) {
     // 수정: 본인 글 or 관리자 or 비밀번호 인증
-    const { data:chk } = await db.from('posts').select('author_email').eq('id', editId).single();
-    if (chk && !canAdmin() && !isPwVerified && chk.author_email !== currentUserEmail()) {
+    const { data:chk } = await db.rpc('ktb_get', { p_token: tk(), p_id: Number(editId), p_pw: pwOf(editId) });
+    if (!chk || chk.level !== 'edit') {
       showToast('본인 글만 수정할 수 있습니다.', true); return;
     }
   } else {
-    // 새 글 작성: 로그인 필요
-    if (!canWrite()) { openModal('loginRequiredModal'); return; }
+    // 새 글 작성: 관리자 로그인 필요
+    if (!canWrite()) { openModal('loginModal'); return; }
   }
   pendingFiles  = [];
   existingFiles = [];
@@ -1479,7 +1377,7 @@ async function openWrite(board, editId) {
   document.getElementById('fileInput').value     = '';
 
   if (editId) {
-    const { data:p } = await db.from('posts').select('*, files(*)').eq('id', editId).single();
+    const { data:p } = await db.rpc('ktb_get', { p_token: tk(), p_id: Number(editId), p_pw: pwOf(editId) });
     if (!p) return;
     document.getElementById('wTitle').textContent    = '글 수정';
     document.getElementById('wEditId').value         = editId;
@@ -1516,7 +1414,7 @@ function renderAllChips() {
   existingFiles.forEach((f, i) => {
     if (!f) return;
     html += `<div class="file-chip" id="ex-chip-${i}" style="background:#e8f2e9;">
-      📎 ${f.name} <span class="chip-prog">${fmtSize(f.size)} · 기존</span>
+      📎 ${esc(f.name)} <span class="chip-prog">${fmtSize(f.size)} · 기존</span>
       <span class="chip-del" onclick="removeExisting(${i})" title="이 파일 삭제">✕</span>
     </div>`;
   });
@@ -1524,7 +1422,7 @@ function renderAllChips() {
   pendingFiles.forEach((f, i) => {
     if (!f) return;
     html += `<div class="file-chip" id="chip-${i}" style="background:#E6F1FB;color:#0C447C;">
-      📎 ${f.name} <span class="chip-prog" style="color:#185FA5;">${fmtSize(f.size)} · 신규</span>
+      📎 ${esc(f.name)} <span class="chip-prog" style="color:#185FA5;">${fmtSize(f.size)} · 신규</span>
       <span class="chip-del" onclick="removeChip(${i})">✕</span>
     </div>`;
   });
@@ -1602,30 +1500,14 @@ async function savePost() {
     const pin        = document.getElementById('wPin').checked;
     const visibility = getVisibility();
     const editId     = document.getElementById('wEditId').value;
-    const now        = new Date();
-    const dateStr    = `${now.getFullYear()}.${String(now.getMonth()+1).padStart(2,'0')}.${String(now.getDate()).padStart(2,'0')}`;
 
     let postId = editId ? parseInt(editId) : null;
 
+    const pw = editId ? pwOf(editId) : null;
+    postId = await call('ktb_save', { p_token: tk(), p_pw: pw, p_id: postId, p_post: { board, cat, title, body, extra1, extra2, pin, visibility } });
     if (editId) {
-      await db.from('posts').update({ board, cat, title, body, extra1, extra2, pin, visibility }).eq('id', editId);
-
-      const { data: origFiles } = await db.from('files').select('*').eq('post_id', editId);
-      if (origFiles) {
-        const keptIds  = existingFiles.filter(f => f !== null).map(f => f.id);
-        const delFiles = origFiles.filter(f => !keptIds.includes(f.id));
-        if (delFiles.length) {
-          await db.storage.from('attachments').remove(delFiles.map(f => f.storage_path));
-          await db.from('files').delete().in('id', delFiles.map(f => f.id));
-        }
-      }
-    } else {
-      const { data:ins } = await db.from('posts')
-        .insert({ board, cat, title, body, extra1, extra2, pin, visibility,
-                  date: dateStr, views: 0,
-                  author_name: currentUserName(), author_email: currentUserEmail() })
-        .select().single();
-      postId = ins.id;
+      const gone = await call('ktb_file_drop', { p_token: tk(), p_pw: pw, p_id: postId, p_keep: existingFiles.filter(f => f !== null).map(f => f.id) });
+      if (gone.length) await db.storage.from('attachments').remove(gone);
     }
 
     // 새 파일 업로드
@@ -1633,7 +1515,7 @@ async function savePost() {
     let uploadFailed = [];
     for (const f of filesToUpload) {
       const ext  = f.name.includes('.') ? f.name.split('.').pop().toLowerCase() : '';
-      const safeName = `${postId}/${Date.now()}.${ext || 'bin'}`;
+      const safeName = await call('ktb_file_slot', { p_token: tk(), p_pw: pw, p_id: postId, p_name: f.name });
 
       // contentType 정확히 지정
       const mimeMap = {
@@ -1656,7 +1538,7 @@ async function savePost() {
       const contentDisposition = inlineTypes.includes(ext) ? 'inline' : 'attachment';
 
       const { error: upErr } = await db.storage.from('attachments').upload(safeName, f, {
-        upsert: true,
+        upsert: false,
         contentType,
         contentDisposition
       });
@@ -1664,13 +1546,13 @@ async function savePost() {
         console.error('파일 업로드 실패:', f.name, upErr);
         uploadFailed.push(f.name + ' (' + upErr.message + ')');
       } else {
-        await db.from('files').insert({ post_id: postId, name: f.name, size: f.size, storage_path: safeName });
+        await call('ktb_file_add', { p_token: tk(), p_pw: pw, p_id: postId, p_path: safeName, p_name: f.name, p_size: f.size });
       }
     }
 
     closeModal('writeModal');
     switchTab(board, null);
-    pwVerifiedPostId = null;
+    pwVerifiedPostId = null; pwVerifiedHash = null;
     if (uploadFailed.length) {
       showToast('글은 저장됐으나 파일 업로드 실패: ' + uploadFailed.join(', '), true);
     } else {
@@ -1684,20 +1566,18 @@ async function savePost() {
 }
 
 async function delPost(id) {
-  const isPwVerified = pwVerifiedPostId === id;
-  // 본인 글 or 관리자 or 비밀번호 인증 확인
-  const { data:chk } = await db.from('posts').select('author_email').eq('id', id).single();
-  if (!isPwVerified && !canAdmin() && chk?.author_email !== currentUserEmail()) {
+  const pw = pwOf(id);
+  const { data:chk } = await db.rpc('ktb_get', { p_token: tk(), p_id: id, p_pw: pw });
+  if (!chk || chk.level !== 'edit') {
     showToast('본인 글만 삭제할 수 있습니다.', true); return;
   }
   if (!confirm('이 글을 삭제하시겠습니까?\n첨부 파일도 함께 삭제됩니다.')) return;
-  // delete storage files
-  const { data:files } = await db.from('files').select('storage_path').eq('post_id',id);
-  if (files && files.length) {
-    await db.storage.from('attachments').remove(files.map(f=>f.storage_path));
-  }
-  await db.from('posts').delete().eq('id',id);
-  pwVerifiedPostId = null;  // 인증 초기화
+  try {
+    const gone = await call('ktb_file_drop', { p_token: tk(), p_pw: pw, p_id: id, p_keep: [] });
+    if (gone.length) await db.storage.from('attachments').remove(gone);
+    await call('ktb_delete', { p_token: tk(), p_pw: pw, p_id: id });
+  } catch(e) { showToast('삭제하지 못했습니다: ' + e.message, true); return; }
+  pwVerifiedPostId = null; pwVerifiedHash = null;  // 인증 초기화
   showToast('삭제되었습니다.');
   loadBoard(curTab);
 }
@@ -1783,15 +1663,16 @@ function showToast(msg,isErr) {
 }
 function mn(open) { document.getElementById('mobNav').classList.toggle('open',open); document.body.style.overflow=open?'hidden':''; }
 document.querySelectorAll('.mob-nav a').forEach(a=>a.addEventListener('click',()=>mn(false)));
-document.addEventListener('keydown',e=>{ if(e.key==='Escape'){['loginModal','writeModal','adminPwModal','postPwModal','loginRequiredModal'].forEach(closeModal);closeDetail();} });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){['loginModal','writeModal','postPwModal','loginRequiredModal'].forEach(closeModal);closeDetail();} });
 
 /* ═══════════════════════════════════════
    BOOT — 세션 복원
 ═══════════════════════════════════════ */
-// 1) mypage 회원 세션 먼저 복원
+// 1) 관리자 세션과 이용 코드 확인
 loadMemberSession();
+KC.use(db); KC.check().then(p => { if (!p) loadBoard(curTab); }).catch(() => {});
 // 2) board 전용 관리자 세션 복원
-if (loadAdminSession()) { isAdmin = true; }
+clearAdminSession();
 // 3) UI 업데이트
 updateAdminUI();
 
@@ -1802,11 +1683,11 @@ if (_initTab !== 'notice') switchTab(_initTab, null);
 else loadBoard('notice');
 
 Promise.all(['notice','program','archive'].map(b =>
-  db.from('posts').select('id', { count:'exact', head:true }).eq('board', b).then(({ count }) => {
-    document.getElementById('sc-'+b).textContent = count || 0;
+  db.rpc('ktb_list', { p_token: null, p_board: b, p_q: '', p_from: 0, p_n: 0 }).then(({ data }) => {
+    document.getElementById('sc-'+b).textContent = data?.count || 0;
   })
 ));
 </script>
-<script src="assets/shell.js?v=2c297c48"></script>
+<script src="assets/shell.js?v=94c248e0"></script>
 </body>
 </html>

@@ -16,13 +16,13 @@ def head(p):
     li = lambda k, h, n: f'<li><a href="{h if h.endswith(".html") else k + ".html#" + h}">{n}</a></li>'
     nav = ''.join(f'<div style="--m:var({m})"><a href="{k}.html"{cur(k)}>{n}</a><ul>' + ''.join(li(k, *x) for x in s) + '</ul></div>' for k, n, _, m, s in MENU)
     return (f'<a class="skip" href="#main">본문으로 건너뛰기</a><header id="h"><div class="w"><a class="logo" href="index.html"><img src="images/site/mark.png" alt="" width="44" height="44">한국관광교육연구원</a>'
-            f'<nav aria-label="큰 메뉴">{nav}</nav><a class="lg" id="lg" href="mypage.html"{cur("my")}>로그인</a></div></header>')
+            f'<nav aria-label="큰 메뉴">{nav}</nav><a class="lg" id="lg" href="mypage.html"{cur("my")}>이용 코드</a></div></header>')
 def foot(p):
     cur = lambda k: ' aria-current="page"' if k == p else ''
     tb = ''.join(f'<a href="{k}.html"{cur(k)} style="--m:var({m})">{s}</a>' for k, _, s, m, _ in MENU)
     return ('<footer id="f"><div class="w"><div><b>사단법인 한국관광교육연구원</b><p>대표 팽현호 · 설립허가 제2010-1호(경상남도지사) · <span>고유번호 608-82-14416</span> · <span>법인등록번호 190121-0003174</span><br>'
             '경남 하동군 옥종면 옥종중앙길 132 (옥종관 1층) · <a href="tel:010-2786-7822">전화 문의</a> · <a href="mailto:phyunhoo@naver.com">phyunhoo@naver.com</a></p></div>'
-            '<div class="fl"><a href="library.html#ask">문의하기</a><a href="mypage.html">회원 가입</a><a href="library.html#credit">그림과 사진 출처</a></div></div></footer>'
+            '<div class="fl"><a href="library.html#ask">문의하기</a><a href="mypage.html">이용 코드</a><a href="library.html#credit">그림과 사진 출처</a></div></div></footer>'
             f'<nav id="tb" aria-label="아래 메뉴"><a href="index.html"{cur("home")} style="--m:var(--ink)">처음</a>{tb}</nav><div id="t" role="status"></div>')
 def stamp(root=ROOT):
     """스크립트와 모양 파일 주소에 내용으로 만든 판 번호를 붙입니다. 파일이 바뀌면 번호도 바뀌어, 전에 저장된 옛 파일이 새 화면과 섞이지 않습니다.

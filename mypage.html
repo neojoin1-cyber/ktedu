@@ -3,13 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>회원 | 한국관광교육연구원</title>
-<meta name="description" content="사단법인 한국관광교육연구원 회원가입 신청 및 로그인 페이지입니다.">
+<title>이용 코드 | 한국관광교육연구원</title>
+<meta name="description" content="한국관광교육연구원의 SMAT 학습과 자료실을 이용 코드 하나로 여는 곳입니다.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://www.ktedu.or.kr/mypage.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="assets/code.js?v=109ec4d9"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&amp;display=swap">
 <style>
 /* ═══════════════════════════════════════════════════════
@@ -221,6 +222,24 @@ body{font-family:'Pretendard','Noto Sans KR',sans-serif;background:var(--ivory);
   .status-card{padding:36px 22px;}
 }
 
+/* ── 이용 코드 ── */
+.kg{display:grid;grid-template-columns:1.15fr 1fr;gap:0;border-top:3px solid var(--sky)}
+.kc{padding:38px 44px 34px 0}.kc+.kc{padding:38px 0 34px 44px;border-left:1px solid var(--line)}
+.kc h2{font-size:26px;font-weight:800;line-height:1.35;letter-spacing:-.02em}.kc h2+p{font-size:18px;color:var(--text-mid);margin-top:6px}
+.kc label{display:block;font-size:16px;font-weight:700;margin:24px 0 8px}
+.kc input{width:100%;min-height:60px;border:2px solid #9db0a5;border-radius:8px;font:700 26px/1 'Pretendard',sans-serif;letter-spacing:.1em;text-align:center;text-transform:uppercase;color:var(--ink);background:#fff}.kc input::placeholder{color:#8b9991;font-weight:500}.kc input:focus{outline:3px solid #ffd968;border-color:var(--sky)}
+.kb{width:100%;min-height:56px;margin-top:14px;border:0;border-radius:8px;background:var(--sky);color:#fff;font:700 19px/1 'Pretendard',sans-serif;cursor:pointer}.kb:hover{background:var(--sky-deep)}.kb:disabled{opacity:.6}.kb.w{width:auto;margin:0;padding:0 20px;white-space:nowrap;background:#fff;color:var(--sky-deep);border:2px solid var(--sky);font-size:17px}
+#knMake{margin-top:24px}.kr{display:flex;gap:8px}.kr input{font-size:20px;letter-spacing:.04em;min-width:0}
+.ks{font-size:16px;color:var(--text-mid);margin-top:16px}.ks a,.kt{color:var(--sky-deep);font-weight:700;text-decoration:underline;text-underline-offset:3px}.kt{background:none;border:0;font:700 16px/1.6 'Pretendard',sans-serif;cursor:pointer;padding:6px 0}
+.ke{color:#b3261e;font-size:16px;font-weight:600;margin-top:10px}
+.kl{list-style:none;margin-top:20px;border-top:1px solid var(--line)}.kl a{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:16px 4px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}.kl b{font-size:19px;color:var(--sky-deep)}.kl span{font-size:16px;color:var(--text-mid);text-align:right}.kl a:hover b{text-decoration:underline}
+.kn{display:block;margin-top:22px;padding:18px 8px;background:#fff6d8;border-radius:8px;font-size:30px;font-weight:800;letter-spacing:.05em;text-align:center;font-variant-numeric:tabular-nums}
+.kq{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;border-top:1px solid var(--line);padding:30px 0}.kq dt{font-weight:800;font-size:17.5px}.kq dd{font-size:16.5px;color:var(--text-mid);margin-top:6px}
+.ka{border-top:1px solid var(--line);padding-top:6px}.ka summary{display:inline-block;padding:12px 0;font-size:16px;color:var(--text-mid);cursor:pointer}.ka .form-card-body{max-width:420px;padding:8px 0 20px}
+[hidden]{display:none!important}
+.cf{display:grid;grid-template-columns:1.4fr 1fr auto;gap:12px;align-items:end}.cf label{font-size:15px;font-weight:700}.cf .mp-input{margin-top:6px;min-height:48px}.cf .btn-save{min-height:48px}
+.cl{list-style:none;margin-top:24px;border-top:2px solid var(--ink)}.cl li{display:grid;grid-template-columns:auto 1fr auto;gap:6px 22px;align-items:center;padding:16px 2px;border-bottom:1px solid var(--line)}.cc{font-size:22px;letter-spacing:.05em;font-variant-numeric:tabular-nums}.cl strong{display:block;font-size:17px}.cl span{font-size:15px;color:var(--text-mid)}.cl .off{opacity:.62}.ca{display:flex;gap:6px;flex-wrap:wrap}.ca button{min-height:44px}
+@media(max-width:820px){.kg{grid-template-columns:1fr}.kc{padding:26px 0}.kc+.kc{padding:26px 0;border-left:0;border-top:1px solid var(--line)}.kc h2{font-size:23px}.kq{grid-template-columns:1fr;gap:18px}.cf{grid-template-columns:1fr}.cl li{grid-template-columns:1fr}.main{padding-top:22px}.kn{font-size:26px}}
 </style>
 <link rel="stylesheet" href="assets/app.css?v=9d822d85">
 </head>
@@ -237,113 +256,64 @@ const SITE_NAME = '한국관광교육연구원';
 const ADMIN_EMAIL = 'kbe@daum.net';
 </script>
 
-<!--shell-head--><a class="skip" href="#main">본문으로 건너뛰기</a><header id="h"><div class="w"><a class="logo" href="index.html"><img src="images/site/mark.png" alt="" width="44" height="44">한국관광교육연구원</a><nav aria-label="큰 메뉴"><div style="--m:var(--g)"><a href="about.html">연구회</a><ul><li><a href="about.html#about">연구회 소개</a></li><li><a href="about.html#greet">원장 인사말</a></li><li><a href="about.html#walk">백의종군로 탐방</a></li><li><a href="about.html#prog">프로그램</a></li><li><a href="about.html#hist">걸어온 길</a></li><li><a href="about.html#press">언론에 나온 연구원</a></li></ul></div><div style="--m:var(--n)"><a href="yi.html">이순신 장군</a><ul><li><a href="yi.html#day">오늘의 난중일기</a></li><li><a href="yi.html#life">생애</a></li><li><a href="yi.html#man">인간 이순신</a></li><li><a href="yi.html#way">백의종군 120일</a></li><li><a href="yi.html#war">해전 지도</a></li><li><a href="yi.html#art">전략과 전술</a></li><li><a href="yi.html#site">유적지</a></li><li><a href="yi.html#fest">축제</a></li><li><a href="yi.html#quiz">소문과 사실</a></li><li><a href="yi.html#book">근거 자료</a></li></ul></div><div style="--m:var(--o)"><a href="oksan.html">옥산서원</a><ul><li><a href="oksan.html#glance">한눈에 보는 옥산서원</a></li><li><a href="oksan.html#study">선비문화체험</a></li><li><a href="oksan.html#poeun">정몽주와 「단심가」</a></li><li><a href="oksan.html#jeong">정기룡 장군</a></li><li><a href="oksan.html#house">서원 둘러보기</a></li><li><a href="oksan.html#deep">더 깊이 알기</a></li></ul></div><div style="--m:var(--p)"><a href="hadong.html">하동군</a><ul><li><a href="hadong.html#glance">한눈에 보는 하동</a></li><li><a href="hadong.html#go">꼭 가 볼 곳</a></li><li><a href="hadong.html#year">열두 달 축제와 제철 먹거리</a></li><li><a href="hadong.html#eat">꼭 먹어 볼 것</a></li></ul></div><div style="--m:var(--y)"><a href="library.html">자료실·문의</a><ul><li><a href="library.html#all">자료실</a></li><li><a href="board.html">공지와 탐방 일정</a></li><li><a href="library.html#smat">SMAT 학습</a></li><li><a href="library.html#ask">문의와 탐방 신청</a></li></ul></div></nav><a class="lg" id="lg" href="mypage.html" aria-current="page">로그인</a></div></header><!--/shell-head-->
+<!--shell-head--><a class="skip" href="#main">본문으로 건너뛰기</a><header id="h"><div class="w"><a class="logo" href="index.html"><img src="images/site/mark.png" alt="" width="44" height="44">한국관광교육연구원</a><nav aria-label="큰 메뉴"><div style="--m:var(--g)"><a href="about.html">연구회</a><ul><li><a href="about.html#about">연구회 소개</a></li><li><a href="about.html#greet">원장 인사말</a></li><li><a href="about.html#walk">백의종군로 탐방</a></li><li><a href="about.html#prog">프로그램</a></li><li><a href="about.html#hist">걸어온 길</a></li><li><a href="about.html#press">언론에 나온 연구원</a></li></ul></div><div style="--m:var(--n)"><a href="yi.html">이순신 장군</a><ul><li><a href="yi.html#day">오늘의 난중일기</a></li><li><a href="yi.html#life">생애</a></li><li><a href="yi.html#man">인간 이순신</a></li><li><a href="yi.html#way">백의종군 120일</a></li><li><a href="yi.html#war">해전 지도</a></li><li><a href="yi.html#art">전략과 전술</a></li><li><a href="yi.html#site">유적지</a></li><li><a href="yi.html#fest">축제</a></li><li><a href="yi.html#quiz">소문과 사실</a></li><li><a href="yi.html#book">근거 자료</a></li></ul></div><div style="--m:var(--o)"><a href="oksan.html">옥산서원</a><ul><li><a href="oksan.html#glance">한눈에 보는 옥산서원</a></li><li><a href="oksan.html#study">선비문화체험</a></li><li><a href="oksan.html#poeun">정몽주와 「단심가」</a></li><li><a href="oksan.html#jeong">정기룡 장군</a></li><li><a href="oksan.html#house">서원 둘러보기</a></li><li><a href="oksan.html#deep">더 깊이 알기</a></li></ul></div><div style="--m:var(--p)"><a href="hadong.html">하동군</a><ul><li><a href="hadong.html#glance">한눈에 보는 하동</a></li><li><a href="hadong.html#go">꼭 가 볼 곳</a></li><li><a href="hadong.html#year">열두 달 축제와 제철 먹거리</a></li><li><a href="hadong.html#eat">꼭 먹어 볼 것</a></li></ul></div><div style="--m:var(--y)"><a href="library.html">자료실·문의</a><ul><li><a href="library.html#all">자료실</a></li><li><a href="board.html">공지와 탐방 일정</a></li><li><a href="library.html#smat">SMAT 학습</a></li><li><a href="library.html#ask">문의와 탐방 신청</a></li></ul></div></nav><a class="lg" id="lg" href="mypage.html" aria-current="page">이용 코드</a></div></header><!--/shell-head-->
 
-<div class="ph"><div><h1 id="heroTitle">회원 <em>로그인</em></h1><p id="heroDesc">로그인하거나 회원가입을 신청하세요.</p><div id="mobNav" hidden></div></div><figure><img src="images/site/walk.jpg" alt="깃발을 들고 걷는 백의종군로 탐방 참가자들" style="object-position:50% 72%"></figure></div>
+<div class="ph"><div><h1 id="heroTitle">이용 코드</h1><p id="heroDesc">가입하지 않아도, 코드 하나로 학습과 자료가 열려요.</p><div id="mobNav" hidden></div></div><figure><img src="images/site/walk.jpg" alt="깃발을 들고 걷는 백의종군로 탐방 참가자들" style="object-position:50% 72%"></figure></div>
 <span id="main"></span><div class="main" id="mainArea">
 
-  <!-- ══════ 비로그인 화면 ══════ -->
+  <!-- ══════ 이용 코드 화면 ══════ -->
   <div id="guestArea">
-    <div class="tabs">
-      <button class="tab active" id="tab-login" onclick="switchAuthTab('login')">로그인</button>
-      <button class="tab" id="tab-signup" onclick="switchAuthTab('signup')">회원가입 신청</button>
+    <div class="kg">
+      <section class="kc" aria-labelledby="kcT">
+        <div id="kcOff">
+          <h2 id="kcT">받은 코드를 넣어 주세요</h2>
+          <p>학교나 반마다 하나씩 드려요. 이름과 전화번호는 묻지 않아요.</p>
+          <form id="kcForm">
+            <label for="kcIn">이용 코드 여덟 자리</label>
+            <input id="kcIn" type="text" placeholder="ABCD-2345" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="14">
+            <p class="ke" id="kcErr" role="alert" hidden></p>
+            <button class="kb" id="kcBtn">학습과 자료 열기</button>
+          </form>
+          <p class="ks">코드가 없으신가요? <a href="library.html#ask">연구원에 문의하기</a></p>
+        </div>
+        <div id="kcOn" hidden>
+          <h2><span id="kcLabel"></span> 코드로 열려 있어요</h2>
+          <p><span id="kcUntil"></span>까지 이 기기에서 그대로 쓸 수 있어요.</p>
+          <ul class="kl"><li><a href="smat.html"><b>SMAT 학습</b><span>핵심노트와 모의고사 10회</span></a></li><li><a href="board.html?tab=archive"><b>자료실</b><span>수업 자료와 행사 기록</span></a></li><li><a href="board.html"><b>공지와 첨부 파일</b><span>일정표와 안내문</span></a></li></ul>
+          <p class="ks">함께 쓰는 컴퓨터라면 <button type="button" class="kt" id="kcClose">이 기기에서 닫기</button></p>
+        </div>
+      </section>
+      <section class="kc" aria-labelledby="knT">
+        <h2 id="knT">내 학습 번호</h2>
+        <p>집과 학교에서 형광펜과 시험 진도를 이어 가는 번호예요.</p>
+        <div id="knHas" hidden>
+          <output class="kn" id="knNo"></output>
+          <p class="ks">다른 기기에서 이 번호를 넣으면 이어져요. 사진을 찍거나 적어 두세요. <button type="button" class="kt" id="knCopy">번호 복사</button></p>
+        </div>
+        <div id="knNone">
+          <button type="button" class="kb" id="knMake">새 번호 만들기</button>
+          <form id="knForm"><label for="knIn">이미 번호가 있다면</label><div class="kr"><input id="knIn" type="text" inputmode="numeric" placeholder="1234 5678 9012" autocomplete="off" maxlength="16"><button class="kb w">이어 하기</button></div></form>
+        </div>
+        <p class="ke" id="knErr" role="alert" hidden></p>
+        <p class="ks" id="knWait">먼저 이용 코드를 넣으면 번호를 만들 수 있어요.</p>
+      </section>
     </div>
-
-    <!-- 로그인 -->
-    <div class="panel active" id="panel-login">
-      <div class="form-card">
-        <div class="form-card-head">
-          <h2>로그인</h2>
-          <p>가입 승인된 회원만 로그인 가능합니다.</p>
-        </div>
-        <div class="form-card-body">
-          <div class="fgroup">
-            <label class="flabel">이메일</label>
-            <input class="finput" type="email" id="loginEmail" placeholder="이메일 주소" autocomplete="email">
-          </div>
-          <div class="fgroup">
-            <label class="flabel">비밀번호</label>
-            <input class="finput" type="password" id="loginPw" placeholder="비밀번호" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
-            <div class="ferr" id="loginErr">이메일 또는 비밀번호가 올바르지 않거나 승인 대기 중입니다.</div>
-          </div>
-          <button class="btn-primary" id="btnLogin" onclick="doLogin()">로그인</button>
-          <hr class="form-divider">
-          <p class="form-link">아직 회원이 아니신가요? <a onclick="switchAuthTab('signup')">회원가입 신청 →</a></p>
-        </div>
+    <dl class="kq">
+      <div><dt>회원 로그인은 어떻게 되었나요?</dt><dd>2026년 12월 31일부터 이용 코드로 바뀌었어요. 새로 가입하지 않아도 되고, 전에 쓰던 비밀번호도 필요 없어요.</dd></div>
+      <div><dt>학습 번호는 꼭 있어야 하나요?</dt><dd>아니요. 한 기기에서만 공부하면 없어도 기록이 그 기기에 남아요.</dd></div>
+      <div><dt>번호를 잊었다면요?</dt><dd>쓰던 기기에서 이 화면을 열면 다시 보여요. 이름을 받지 않아서 연구원도 번호를 찾아 드릴 수 없어요.</dd></div>
+    </dl>
+    <details class="ka"><summary>연구원 관리자 로그인</summary>
+      <div class="form-card-body">
+        <div class="fgroup"><label class="flabel" for="loginEmail">이메일</label><input class="finput" type="email" id="loginEmail" autocomplete="email"></div>
+        <div class="fgroup"><label class="flabel" for="loginPw">비밀번호</label><input class="finput" type="password" id="loginPw" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"><div class="ferr" id="loginErr">관리자 이메일과 비밀번호를 확인해 주세요. 회원은 이용 코드로 여시면 돼요.</div></div>
+        <button class="btn-primary" id="btnLogin" onclick="doLogin()">로그인</button>
       </div>
-    </div>
-
-    <!-- 회원가입 -->
-    <div class="panel" id="panel-signup">
-      <div class="form-card">
-        <div class="form-card-head">
-          <h2>회원가입 신청</h2>
-          <p>관리자 승인 후 로그인이 가능합니다.</p>
-        </div>
-        <div class="form-card-body">
-          <div class="fgroup">
-            <label class="flabel">이름 *</label>
-            <input class="finput" type="text" id="signName" placeholder="실명 입력">
-            <div class="ferr" id="signNameErr">이름을 입력해 주세요.</div>
-          </div>
-          <div class="fgroup">
-            <label class="flabel">이메일 *</label>
-            <input class="finput" type="email" id="signEmail" placeholder="로그인에 사용할 이메일">
-            <div class="ferr" id="signEmailErr">올바른 이메일을 입력해 주세요.</div>
-          </div>
-          <div class="fgroup">
-            <label class="flabel">비밀번호 * (6자 이상)</label>
-            <input class="finput" type="password" id="signPw" placeholder="비밀번호 설정" autocomplete="new-password">
-            <div class="ferr" id="signPwErr">비밀번호는 6자 이상이어야 합니다.</div>
-          </div>
-          <div class="fgroup">
-            <label class="flabel">비밀번호 확인 *</label>
-            <input class="finput" type="password" id="signPw2" placeholder="비밀번호 재입력" autocomplete="new-password">
-            <div class="ferr" id="signPw2Err">비밀번호가 일치하지 않습니다.</div>
-          </div>
-          <div class="fgroup">
-            <label class="flabel">연락처</label>
-            <input class="finput" type="tel" id="signPhone" placeholder="010-0000-0000">
-          </div>
-          <div class="fgroup">
-            <label class="flabel">소속 기관·학교</label>
-            <input class="finput" type="text" id="signOrg" placeholder="소속 기관 또는 학교명">
-          </div>
-          <div class="fgroup">
-            <label class="flabel">직위</label>
-            <input class="finput" type="text" id="signPosition" placeholder="예) 교사, 연구원, 학생 등">
-          </div>
-          <div class="fgroup">
-            <label class="flabel">가입 인사</label>
-            <textarea class="finput" id="signGreeting" placeholder="가입 인사 또는 가입 목적을 간단히 적어주세요." style="min-height:80px;resize:vertical;line-height:1.7;"></textarea>
-            <p class="fhint">관리자 승인 시 참고됩니다.</p>
-          </div>
-          <button class="btn-primary" id="btnSignup" onclick="doSignup()">가입 신청하기</button>
-          <hr class="form-divider">
-          <p class="form-link">이미 회원이신가요? <a onclick="switchAuthTab('login')">로그인 →</a></p>
-        </div>
-      </div>
-    </div>
+    </details>
   </div><!-- /guestArea -->
 
   <!-- ══════ 로그인 후 화면 ══════ -->
   <div id="memberArea" style="display:none">
-
-    <!-- 승인 대기 안내 -->
-    <div id="pendingArea" style="display:none">
-      <div class="status-card">
-        <div class="status-icon"></div>
-        <div class="status-title">가입 승인 대기 중</div>
-        <div class="status-desc">
-          회원가입 신청이 완료되었습니다.<br>
-          관리자 검토 후 승인되면 모든 기능을 이용하실 수 있습니다.<br>
-          승인 문의 : <a href="tel:010-2786-7822" style="color:var(--hadon);font-weight:700;">전화 문의</a>
-        </div>
-        <span class="status-badge badge-pending">승인 대기</span>
-        <br><br>
-        <button class="btn-outline" onclick="doLogout()" style="width:auto;margin-top:4px;">로그아웃</button>
-      </div>
-    </div>
 
     <!-- 마이페이지 (승인 회원 / 관리자) -->
     <div id="mypageArea" style="display:none">
@@ -354,13 +324,14 @@ const ADMIN_EMAIL = 'kbe@daum.net';
           <div class="mp-profile">
             <div class="mp-avatar"></div>
             <div class="mp-name" id="mpName">-</div>
-            <div><span class="mp-role" id="mpRole">회원</span></div>
+            <div><span class="mp-role" id="mpRole">관리자</span></div>
           </div>
           <div class="mp-menu">
-            <div class="mp-menu-item active" id="mpMenu-info" onclick="mpSwitch('info')">내 정보</div>
+            <div class="mp-menu-item active" id="mpMenu-codes" onclick="mpSwitch('codes')">이용 코드</div>
+            <div class="mp-menu-item" id="mpMenu-info" onclick="mpSwitch('info')">내 정보</div>
             <div class="mp-menu-item" id="mpMenu-pw" onclick="mpSwitch('pw')">비밀번호 변경</div>
             <div class="mp-menu-sep"></div>
-            <div class="mp-menu-item" id="mpMenu-admin" style="display:none" onclick="mpSwitch('admin')">회원 관리</div>
+            <div class="mp-menu-item" id="mpMenu-admin" style="display:none" onclick="mpSwitch('admin')">예전 회원 명단</div>
             <div class="mp-menu-sep" id="mpSep-admin" style="display:none"></div>
             <div class="mp-menu-item" onclick="window.location.href='board.html'">공지·자료실</div>
             <div class="mp-menu-sep"></div>
@@ -372,7 +343,15 @@ const ADMIN_EMAIL = 'kbe@daum.net';
         <div class="mypage-content">
 
           <!-- 내 정보 수정 -->
-          <div class="mp-section active" id="sec-info">
+          <div class="mp-section active" id="sec-codes">
+            <div class="mp-section-head"><h3>이용 코드</h3><p>학교나 반마다 하나씩 만들고, 학기가 바뀌면 새로 만들어요.</p></div>
+            <div class="mp-section-body">
+              <form class="cf" id="cdForm"><label>쓸 곳<input class="mp-input" id="cdLabel" maxlength="60" placeholder="예: 하동중학교 2학년" required></label><label>끝나는 날<input class="mp-input" id="cdUntil" type="date" required></label><button class="btn-save">코드 만들기</button></form>
+              <ul class="cl" id="cdList"></ul>
+            </div>
+          </div>
+
+          <div class="mp-section" id="sec-info">
             <div class="mp-section-head">
               <h3>내 정보 수정</h3>
               <p>이름, 연락처, 소속을 변경할 수 있습니다.</p>
@@ -443,8 +422,8 @@ const ADMIN_EMAIL = 'kbe@daum.net';
           <!-- 관리자 — 회원 관리 -->
           <div class="mp-section" id="sec-admin">
             <div class="mp-section-head">
-              <h3>회원 관리</h3>
-              <p>가입 신청을 승인하거나 회원 정보를 관리합니다.</p>
+              <h3>예전 회원 명단</h3>
+              <p>회원제를 쓰던 때의 명단이에요. 새 가입은 받지 않아요.</p>
             </div>
             <div class="mp-section-body">
               <div class="mp-toolbar">
@@ -505,7 +484,7 @@ const ADMIN_EMAIL = 'kbe@daum.net';
 
 <div class="toast" id="toast"></div>
 
-<!--shell-foot--><footer id="f"><div class="w"><div><b>사단법인 한국관광교육연구원</b><p>대표 팽현호 · 설립허가 제2010-1호(경상남도지사) · <span>고유번호 608-82-14416</span> · <span>법인등록번호 190121-0003174</span><br>경남 하동군 옥종면 옥종중앙길 132 (옥종관 1층) · <a href="tel:010-2786-7822">전화 문의</a> · <a href="mailto:phyunhoo@naver.com">phyunhoo@naver.com</a></p></div><div class="fl"><a href="library.html#ask">문의하기</a><a href="mypage.html">회원 가입</a><a href="library.html#credit">그림과 사진 출처</a></div></div></footer><nav id="tb" aria-label="아래 메뉴"><a href="index.html" style="--m:var(--ink)">처음</a><a href="about.html" style="--m:var(--g)">연구회</a><a href="yi.html" style="--m:var(--n)">이순신</a><a href="oksan.html" style="--m:var(--o)">옥산서원</a><a href="hadong.html" style="--m:var(--p)">하동</a><a href="library.html" style="--m:var(--y)">자료·문의</a></nav><div id="t" role="status"></div><!--/shell-foot-->
+<!--shell-foot--><footer id="f"><div class="w"><div><b>사단법인 한국관광교육연구원</b><p>대표 팽현호 · 설립허가 제2010-1호(경상남도지사) · <span>고유번호 608-82-14416</span> · <span>법인등록번호 190121-0003174</span><br>경남 하동군 옥종면 옥종중앙길 132 (옥종관 1층) · <a href="tel:010-2786-7822">전화 문의</a> · <a href="mailto:phyunhoo@naver.com">phyunhoo@naver.com</a></p></div><div class="fl"><a href="library.html#ask">문의하기</a><a href="mypage.html">이용 코드</a><a href="library.html#credit">그림과 사진 출처</a></div></div></footer><nav id="tb" aria-label="아래 메뉴"><a href="index.html" style="--m:var(--ink)">처음</a><a href="about.html" style="--m:var(--g)">연구회</a><a href="yi.html" style="--m:var(--n)">이순신</a><a href="oksan.html" style="--m:var(--o)">옥산서원</a><a href="hadong.html" style="--m:var(--p)">하동</a><a href="library.html" style="--m:var(--y)">자료·문의</a></nav><div id="t" role="status"></div><!--/shell-foot-->
 
 <script>
 /* ══════════════════════════════════
@@ -513,9 +492,7 @@ const ADMIN_EMAIL = 'kbe@daum.net';
 ══════════════════════════════════ */
 const { createClient } = supabase;
 const db = createClient(SUPA_URL, SUPA_KEY);
-const DEVICE_KEY = 'ktea_study_device_id';
-function getStudyDeviceId() { let id = localStorage.getItem(DEVICE_KEY); if (!id) { id = crypto.randomUUID(); localStorage.setItem(DEVICE_KEY, id); } return id; }
-function getStudyDeviceType() { return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ? 'mobile' : 'pc'; }
+KC.use(db);
 
 /* ══════════════════════════════════
    STATE
@@ -533,60 +510,6 @@ async function sha256(str) {
 }
 
 /* ══════════════════════════════════
-   AUTH TAB SWITCH
-══════════════════════════════════ */
-function switchAuthTab(tab) {
-  ['login','signup'].forEach(t => {
-    document.getElementById('panel-'+t).classList.toggle('active', t===tab);
-    document.getElementById('tab-'+t).classList.toggle('active', t===tab);
-  });
-}
-
-/* ══════════════════════════════════
-   SIGNUP
-══════════════════════════════════ */
-async function doSignup() {
-  const name     = document.getElementById('signName').value.trim();
-  const email    = document.getElementById('signEmail').value.trim();
-  const pw       = document.getElementById('signPw').value;
-  const pw2      = document.getElementById('signPw2').value;
-  const phone    = document.getElementById('signPhone').value.trim();
-  const org      = document.getElementById('signOrg').value.trim();
-  const position = document.getElementById('signPosition').value.trim();
-  const greeting = document.getElementById('signGreeting').value.trim();
-
-  let valid = true;
-  const setErr = (id, show) => { document.getElementById(id).classList.toggle('show', show); if(show) valid=false; };
-  setErr('signNameErr',  !name);
-  setErr('signEmailErr', !email || !email.includes('@'));
-  setErr('signPwErr',    pw.length < 6);
-  setErr('signPw2Err',   pw !== pw2);
-  if (!valid) return;
-
-  const btn = document.getElementById('btnSignup');
-  btn.innerHTML = '<span class="spin-sm"></span>처리 중...'; btn.disabled = true;
-
-  try {
-    const pwHash = await sha256(pw);
-    const { error } = await db.rpc('ktm_join', {
-      p_name: name, p_email: email, p_phone: phone, p_org: org,
-      p_position: position, p_greeting: greeting, p_pw_hash: pwHash
-    });
-    if (error) {
-      if (error.code === '23505') showToast('이미 가입된 이메일입니다.', true);
-      else showToast('오류: ' + error.message, true);
-      return;
-    }
-
-    // 자동 로그인
-    const { data: me } = await db.rpc('ktm_login', { p_email: email, p_pw_hash: pwHash });
-    if (me) { curUser = me; saveSession(); showMemberArea(); }
-    showToast('가입 신청이 완료되었습니다. 관리자 승인을 기다려 주세요.');
-  } catch(e) { showToast('오류: ' + e.message, true); }
-  finally { btn.innerHTML = '가입 신청하기'; btn.disabled = false; }
-}
-
-/* ══════════════════════════════════
    LOGIN
 ══════════════════════════════════ */
 async function doLogin() {
@@ -600,11 +523,9 @@ async function doLogin() {
 
   try {
     const pwHash = await sha256(pw);
-    const { data: memberSession } = await db.rpc('login_member_with_device_session', { p_email: email, p_pw_hash: pwHash, p_device_id: getStudyDeviceId(), p_device_type: getStudyDeviceType(), p_device_name: navigator.userAgent.slice(0, 200) });
-    if (!memberSession) { err.classList.add('show'); document.getElementById('loginPw').value = ''; return; }
     const { data: me } = await db.rpc('ktm_login', { p_email: email, p_pw_hash: pwHash });
     if (!me) { err.classList.add('show'); document.getElementById('loginPw').value = ''; return; }
-    curUser = { ...me, study_token: memberSession.study_token };
+    curUser = me;
     err.classList.remove('show');
     saveSession();
     showMemberArea();
@@ -626,7 +547,7 @@ function loadSession()  {
     const s = localStorage.getItem(SESSION_KEY);
     if (!s) return;
     const { user, ts } = JSON.parse(s);
-    if (Date.now() - ts < SESSION_TTL && user.login_token) { curUser = user; }
+    if (Date.now() - ts < SESSION_TTL && user.login_token && user.role === 'admin') { curUser = user; }
     else localStorage.removeItem(SESSION_KEY);
   } catch(e) {}
 }
@@ -647,14 +568,6 @@ function showMemberArea() {
   document.getElementById('guestArea').style.display  = 'none';
   document.getElementById('memberArea').style.display = 'block';
 
-  if (curUser.role === 'pending') {
-    document.getElementById('pendingArea').style.display  = 'block';
-    document.getElementById('mypageArea').style.display   = 'none';
-    updateHero(true, '승인 대기', '관리자 승인 후 이용 가능합니다.');
-    return;
-  }
-
-  document.getElementById('pendingArea').style.display  = 'none';
   document.getElementById('mypageArea').style.display   = 'block';
 
   // fill profile
@@ -675,13 +588,14 @@ function showMemberArea() {
   document.getElementById('mpMenu-admin').style.display = isAdm ? '' : 'none';
   document.getElementById('mpSep-admin').style.display  = isAdm ? '' : 'none';
 
-  updateHero(true, curUser.name + '님 마이페이지', curUser.org || curUser.email);
+  updateHero(true, '관리자 화면', '이용 코드를 만들고 끄는 곳이에요.');
+  loadCodes();
 }
 
 function updateHero(loggedIn, title, desc) {
   document.getElementById('heroTitle').innerHTML = loggedIn
-    ? `<em>${title}</em>` : '회원 <em>로그인</em>';
-  document.getElementById('heroDesc').textContent = desc || '로그인하거나 회원가입을 신청하세요.';
+    ? esc(title) : '이용 코드';
+  document.getElementById('heroDesc').textContent = desc || '가입하지 않아도, 코드 하나로 학습과 자료가 열려요.';
 }
 
 /* ══════════════════════════════════
@@ -693,6 +607,7 @@ function mpSwitch(sec) {
   document.getElementById('sec-'+sec).classList.add('active');
   document.getElementById('mpMenu-'+sec)?.classList.add('active');
   if (sec === 'admin') loadMembers();
+  if (sec === 'codes') loadCodes();
 }
 
 /* ══════════════════════════════════
@@ -761,6 +676,8 @@ function filterMembers(f) {
   renderMembers();
 }
 
+const esc = s => String(s??'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const memoOf = id => allMembers.find(m => m.id === id)?.memo || '';
 function renderMembers() {
   const filtered = curFilter==='all' ? allMembers : allMembers.filter(m=>m.role===curFilter);
   document.getElementById('memberTotal').textContent = filtered.length;
@@ -782,31 +699,31 @@ function renderMembers() {
       acts = `<div class="act-btns">
         <button class="btn-approve" onclick="approveMember(${m.id})">승인</button>
         <button class="btn-reject"  onclick="rejectMember(${m.id})">거절·삭제</button>
-        <button class="btn-memo"    onclick="resetStudyDevices(${m.id},'${(m.name||'회원').replace(/'/g,"\\'")}')">학습기기 초기화</button><button class="btn-memo" onclick="openMemo(${m.id},'${(m.memo||'').replace(/'/g,"\\'")}')">메모</button>
+        <button class="btn-memo" onclick="openMemo(${m.id},memoOf(${m.id}))">메모</button>
       </div>`;
     } else if (m.role === 'member') {
       acts = `<div class="act-btns">
         <button class="btn-approve" onclick="setAdminRole(${m.id},'admin')" title="관리자로 승급">관리자 승급</button>
         <button class="btn-reject"  onclick="rejectMember(${m.id})">삭제</button>
-        <button class="btn-memo"    onclick="resetStudyDevices(${m.id},'${(m.name||'회원').replace(/'/g,"\\'")}')">학습기기 초기화</button><button class="btn-memo" onclick="openMemo(${m.id},'${(m.memo||'').replace(/'/g,"\\'")}')">메모</button>
+        <button class="btn-memo" onclick="openMemo(${m.id},memoOf(${m.id}))">메모</button>
       </div>`;
     } else if (m.role === 'admin') {
       acts = `<div class="act-btns">
         <button class="btn-memo" style="background:#faeeda;color:#633806;border:1px solid rgba(201,168,76,.3);" onclick="setAdminRole(${m.id},'member')" title="일반 회원으로 강등">회원 강등</button>
         <button class="btn-reject" onclick="rejectMember(${m.id})">삭제</button>
-        <button class="btn-memo"   onclick="openMemo(${m.id},'${(m.memo||'').replace(/'/g,"\\'")}')">메모</button>
+        <button class="btn-memo"   onclick="openMemo(${m.id},memoOf(${m.id}))">메모</button>
       </div>`;
     }
     html += `<tr>
       <td class="tc">${i+1}</td>
-      <td><strong>${m.name}</strong>${m.memo?` <span style="font-size:10px;color:var(--ink-soft)">📝</span>`:''}</td>
-      <td style="font-size:12.5px">${m.email}</td>
-      <td style="font-size:12.5px">${m.org||'-'}</td>
-      <td style="font-size:12.5px">${m.position||'-'}</td>
-      <td style="font-size:12.5px">${m.phone||'-'}</td>
+      <td><strong>${esc(m.name)}</strong>${m.memo?` <span style="font-size:10px;color:var(--ink-soft)">📝</span>`:''}</td>
+      <td style="font-size:12.5px">${esc(m.email)}</td>
+      <td style="font-size:12.5px">${esc(m.org||'-')}</td>
+      <td style="font-size:12.5px">${esc(m.position||'-')}</td>
+      <td style="font-size:12.5px">${esc(m.phone||'-')}</td>
       <td><span class="status-pill ${roleMap[m.role]||'sp-member'}">${roleLabel[m.role]||m.role}</span></td>
       <td class="tc" style="font-size:11.5px">${date}</td>
-      <td style="font-size:12px;color:var(--ink-soft);max-width:180px;padding:12px 13px;">${m.greeting ? `<span title="${m.greeting}">${m.greeting.length>30?m.greeting.slice(0,30)+'…':m.greeting}</span>` : '-'}</td>
+      <td style="font-size:12px;color:var(--ink-soft);max-width:180px;padding:12px 13px;">${m.greeting ? `<span title="${esc(m.greeting)}">${esc(m.greeting.length>30?m.greeting.slice(0,30)+'…':m.greeting)}</span>` : '-'}</td>
       <td>${acts}</td>
     </tr>`;
   });
@@ -829,14 +746,6 @@ async function approveMember(id) {
   if (error) { showToast('오류: '+error.message, true); return; }
   showToast('승인되었습니다.');
   loadMembers();
-}
-
-async function resetStudyDevices(id, name) {
-  if (!confirm(`${name} 회원의 등록된 PC·모바일 학습기기를 모두 초기화할까요?`)) return;
-  if (!curUser?.study_token) { showToast('관리자 계정에서 로그아웃 후 다시 로그인해 주세요.', true); return; }
-  const { error } = await db.rpc('reset_member_study_devices', { p_token: curUser.study_token, p_member_id: id });
-  if (error) { showToast('초기화 오류: ' + error.message, true); return; }
-  showToast('학습 기기가 초기화되었습니다.');
 }
 
 async function rejectMember(id) {
@@ -881,9 +790,54 @@ document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeModal('memoM
 /* ══════════════════════════════════
    BOOT — 세션 복원 (24시간 유지)
 ══════════════════════════════════ */
+/* ══════════════════════════════════
+   이용 코드와 내 학습 번호
+══════════════════════════════════ */
+const el = i => document.getElementById(i);
+const day = d => d ? `${+d.slice(0,4)}년 ${+d.slice(5,7)}월 ${+d.slice(8,10)}일` : '';
+const say = (i, m) => { el(i).hidden = !m; el(i).textContent = m || ''; };
+function drawCode() {
+  const p = KC.pass(), no = KC.study().no;
+  el('kcOff').hidden = !!p; el('kcOn').hidden = !p;
+  if (p) { el('kcLabel').textContent = p.label; el('kcUntil').textContent = day(p.until); }
+  el('knHas').hidden = !no; el('knNone').hidden = !!no || !p; el('knWait').hidden = !!no || !!p; el('knNo').textContent = KC.fmt(no);
+}
+el('kcForm').addEventListener('submit', async e => {
+  e.preventDefault(); say('kcErr'); el('kcBtn').disabled = true;
+  try { const r = await KC.open(el('kcIn').value); if (r !== true) { say('kcErr', r); el('kcIn').focus(); return; }
+    drawCode(); showToast('열렸어요. 학습과 자료를 볼 수 있어요.'); KC.sync().catch(() => {}); }
+  catch (x) { say('kcErr', '연결이 고르지 않아요. 잠시 뒤 다시 넣어 주세요.'); } finally { el('kcBtn').disabled = false; }
+});
+el('kcClose').addEventListener('click', () => { KC.close(); localStorage.removeItem('ktc_study'); drawCode(); showToast('이 기기에서 닫았어요.'); });
+el('knMake').addEventListener('click', async () => { say('knErr'); try { await KC.make(); drawCode(); showToast('번호를 만들었어요. 적어 두세요.'); } catch (x) { say('knErr', x.message); } });
+el('knForm').addEventListener('submit', async e => { e.preventDefault(); say('knErr'); try { const r = await KC.link(el('knIn').value); if (r !== true) { say('knErr', r); return; } drawCode(); showToast('학습 기록을 이어 왔어요.'); } catch (x) { say('knErr', x.message); } });
+el('knCopy').addEventListener('click', () => navigator.clipboard.writeText(KC.fmt(KC.study().no)).then(() => showToast('번호를 복사했어요.'), () => showToast('번호를 길게 눌러 복사해 주세요.', true)));
+
+/* 관리자: 이용 코드 만들기와 끄기 */
+let codes = [];
+async function loadCodes() {
+  const { data, error } = await db.rpc('ktc_codes', { p_token: curUser.login_token });
+  if (error) { showToast('오류: ' + error.message, true); return; }
+  codes = data || []; const now = new Date(Date.now() + 9*36e5).toISOString().slice(0,10);
+  el('cdList').innerHTML = codes.map(c => { const on = c.active && c.until >= now;
+    return `<li class="${on ? '' : 'off'}"><b class="cc">${KC.fc(esc(c.code))}</b><div><strong>${esc(c.label)}</strong><span>${on ? day(c.until) + '까지' : c.active ? '기간이 끝났어요' : '꺼 두었어요'} · ${c.opened}번 열림</span></div><div class="ca"><button class="btn-memo" onclick="copyCode(${c.id})">안내 글 복사</button><button class="${c.active ? 'btn-reject' : 'btn-approve'}" onclick="turnCode(${c.id},${!c.active})">${c.active ? '끄기' : '다시 켜기'}</button></div></li>`; }).join('') || '<li class="off"><div>아직 만든 코드가 없어요. 위에서 하나 만들어 보세요.</div></li>';
+}
+el('cdForm').addEventListener('submit', async e => { e.preventDefault();
+  const { data, error } = await db.rpc('ktc_make', { p_token: curUser.login_token, p_label: el('cdLabel').value, p_until: el('cdUntil').value });
+  if (error) { showToast('오류: ' + error.message, true); return; }
+  el('cdLabel').value = ''; showToast(`코드 ${KC.fc(data.code)}를 만들었어요.`); loadCodes(); });
+async function turnCode(id, on) {
+  if (!on && !confirm('이 코드를 끄면 이 코드로 연 기기가 모두 바로 닫혀요. 끌까요?')) return;
+  const { error } = await db.rpc('ktc_set', { p_token: curUser.login_token, p_id: id, p_active: on, p_until: null });
+  if (error) { showToast('오류: ' + error.message, true); return; } loadCodes(); }
+function copyCode(id) { const c = codes.find(x => x.id === id);
+  navigator.clipboard.writeText(`한국관광교육연구원 홈페이지 이용 코드입니다.\n\n${c.label}: ${KC.fc(c.code)}\n${day(c.until)}까지 쓸 수 있습니다.\n\nhttps://ktedu.or.kr/mypage.html 에서 코드를 넣으면 SMAT 학습과 자료실이 열립니다. 가입하지 않으셔도 됩니다.`).then(() => showToast('안내 글을 복사했어요.'), () => showToast('복사하지 못했어요.', true)); }
+{ const n = new Date(Date.now() + 9*36e5), m = n.getUTCMonth(), y = n.getUTCFullYear(); el('cdUntil').value = m < 2 ? `${y}-08-31` : m < 8 ? `${y}-08-31` : `${y+1}-02-28`; }
+
 loadSession();
 if (curUser) showMemberArea();
+drawCode(); KC.check().then(drawCode).then(() => KC.sync()).catch(() => {});
 </script>
-<script src="assets/shell.js?v=2c297c48"></script>
+<script src="assets/shell.js?v=94c248e0"></script>
 </body>
 </html>
