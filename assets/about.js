@@ -71,7 +71,7 @@ dig($('ab3'),'신청하기 전에 견주어 보기',[
 {
 const AR=[["2010-04-27","경남매일","경남도, 전국 공무원에 ‘이순신 리더십’ 교육","https://www.gnmaeil.com/news/articleView.html?idxno=149595","start"],
 ["2010-07-18","경남매일","‘백의종군로’ 관광 상품화 모색","https://www.gnmaeil.com/news/articleView.html?idxno=155823","start"],
-["2010-08-05","국제신문","이순신 백의종군로","http://www.kookje.co.kr/news2011/asp/newsbody.asp?code=1600&key=20100806.22018193412","start"],
+["2010-08-05","국제신문","이순신 백의종군로","https://www.kookje.co.kr/news2011/asp/newsbody.asp?code=1600&key=20100806.22018193412","start"],
 ["2010-08-16","한국일보","경남도 '이순신 상설 아카데미' 운영","https://www.hankookilbo.com/news/article/201008161225953778","start"],
 ["2010-08-19","경남도민일보","남해안 관광 활성화 경남-전남 공동 노력","https://www.idomin.com/news/articleView.html?idxno=324857","guide"],
 ["2010-08-19","경남매일","역사 발길따라 '이순신 관광' 활성화","https://www.gnmaeil.com/news/articleView.html?idxno=158336","guide"],
@@ -108,7 +108,7 @@ const AR=[["2010-04-27","경남매일","경남도, 전국 공무원에 ‘이순
 ["2015-07-19","경남일보","대아고, 국토사랑 백의종군로 탐방 체험","https://www.gnnews.co.kr/news/articleView.html?idxno=245795","da"],
 ["2015-07-20","하동신문","이순신 백의종군로 활성화 워크숍","https://www.hadongsinmoon.com/news/articleView.html?idxno=38181","ws15"],
 ["2015-08-18","경남매일","여중생 하동서 100㎞ 행군 극기정신 기른다","https://www.gnmaeil.com/news/articleView.html?idxno=288437","hw2"],
-["2015-08-18","경남연합일보","여중생, 이순신 장군 '백의종군로' 대장정!","http://www.gnynews.co.kr/news/articleView.html?idxno=215008","hw2"],
+["2015-08-18","경남연합일보","여중생, 이순신 장군 '백의종군로' 대장정!","https://www.gnynews.co.kr/news/articleView.html?idxno=215008","hw2"],
 ["2015-08-18","경남일보","부산 해운대여중 백의종군로 100㎞ 대장정","https://www.gnnews.co.kr/news/articleView.html?idxno=248182","hw2"],
 ["2015-08-18","뉴데일리","하동군, 해운대여중 \"이순신 장군 백의종군로 100㎞ 도전\"","https://pk.newdaily.co.kr/site/data/html/2015/08/18/2015081800145.html","hw2"],
 ["2015-08-18","뉴스경남","여중생들, 백의종군로 100km 대장정","https://www.newsgn.com/news/articleView.html?idxno=99265","hw2"],
